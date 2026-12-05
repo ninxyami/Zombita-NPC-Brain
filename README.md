@@ -1,6 +1,6 @@
 # Zombita NPC System: the NPC Brain
 
-The NPC Brain for the [Zombita NPC System](https://steamcommunity.com/sharedfiles/filedetails/?id=3832748369) mod for Project Zomboid (Build 42).
+The NPC Brain for the [Zombita NPC System](https://steamcommunity.com/sharedfiles/filedetails/?id=3851162363) mod for Project Zomboid (Build 42).
 
 It's a small program that runs next to the game and does the NPCs' thinking: what to do next, who they like, when a
 fight isn't worth it, and what they remember about you. The game still runs their reflexes, so the NPCs work without
@@ -104,4 +104,4 @@ folder: delete that too if you want them to start fresh.
 ## Licence
 
 Free to use in single player and on your own server. Please don't reupload it or pass it off as your own. See
-[LICENSE.md](LICENSE.md). Want to build on it? Just ask on the [Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3832748369).
+[LICENSE.md](LICENSE.md). Want to build on it? Just ask on the [Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3851162363).
