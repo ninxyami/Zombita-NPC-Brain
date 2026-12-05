@@ -1,0 +1,511 @@
+{
+ "rooms": [
+  {
+   "where": "garage",
+   "fights": 65,
+   "hurt": 0.108,
+   "died": 0.0,
+   "vs_average": 5.15
+  },
+  {
+   "where": "bedroom",
+   "fights": 67,
+   "hurt": 0.06,
+   "died": 0.015,
+   "vs_average": 2.86
+  },
+  {
+   "where": "livingroom",
+   "fights": 300,
+   "hurt": 0.05,
+   "died": 0.003,
+   "vs_average": 2.38
+  },
+  {
+   "where": "hallway",
+   "fights": 78,
+   "hurt": 0.038,
+   "died": 0.013,
+   "vs_average": 1.81
+  },
+  {
+   "where": "kitchen",
+   "fights": 115,
+   "hurt": 0.035,
+   "died": 0.0,
+   "vs_average": 1.67
+  },
+  {
+   "where": "gunstore",
+   "fights": 72,
+   "hurt": 0.028,
+   "died": 0.0,
+   "vs_average": 1.34
+  },
+  {
+   "where": "unknown",
+   "fights": 847,
+   "hurt": 0.026,
+   "died": 0.0,
+   "vs_average": 1.24
+  },
+  {
+   "where": "armysurplus",
+   "fights": 80,
+   "hurt": 0.025,
+   "died": 0.0,
+   "vs_average": 1.19
+  },
+  {
+   "where": "hall",
+   "fights": 477,
+   "hurt": 0.023,
+   "died": 0.0,
+   "vs_average": 1.1
+  },
+  {
+   "where": "outdoors",
+   "fights": 31779,
+   "hurt": 0.021,
+   "died": 0.002,
+   "vs_average": 1.0
+  },
+  {
+   "where": "garagestorage",
+   "fights": 106,
+   "hurt": 0.019,
+   "died": 0.0,
+   "vs_average": 0.91
+  },
+  {
+   "where": "storage",
+   "fights": 61,
+   "hurt": 0.016,
+   "died": 0.0,
+   "vs_average": 0.76
+  },
+  {
+   "where": "toolstore",
+   "fights": 71,
+   "hurt": 0.014,
+   "died": 0.0,
+   "vs_average": 0.67
+  },
+  {
+   "where": "gigamart",
+   "fights": 91,
+   "hurt": 0.011,
+   "died": 0.0,
+   "vs_average": 0.52
+  },
+  {
+   "where": "office",
+   "fights": 96,
+   "hurt": 0.01,
+   "died": 0.0,
+   "vs_average": 0.48
+  },
+  {
+   "where": "Sugarcane",
+   "fights": 65,
+   "hurt": 0.0,
+   "died": 0.0,
+   "vs_average": 0.0
+  },
+  {
+   "where": "warehouse",
+   "fights": 66,
+   "hurt": 0.0,
+   "died": 0.0,
+   "vs_average": 0.0
+  },
+  {
+   "where": "mechanic",
+   "fights": 60,
+   "hurt": 0.0,
+   "died": 0.0,
+   "vs_average": 0.0
+  }
+ ],
+ "building_kinds": [],
+ "areas": [
+  {
+   "where": "13200,4800",
+   "fights": 75,
+   "hurt": 0.147,
+   "died": 0.0,
+   "vs_average": 7.01
+  },
+  {
+   "where": "10800,8700",
+   "fights": 61,
+   "hurt": 0.131,
+   "died": 0.016,
+   "vs_average": 6.25
+  },
+  {
+   "where": "12300,3900",
+   "fights": 89,
+   "hurt": 0.112,
+   "died": 0.0,
+   "vs_average": 5.34
+  },
+  {
+   "where": "13500,1500",
+   "fights": 81,
+   "hurt": 0.111,
+   "died": 0.012,
+   "vs_average": 5.29
+  },
+  {
+   "where": "13800,3000",
+   "fights": 152,
+   "hurt": 0.086,
+   "died": 0.0,
+   "vs_average": 4.1
+  },
+  {
+   "where": "5400,10800",
+   "fights": 83,
+   "hurt": 0.084,
+   "died": 0.0,
+   "vs_average": 4.01
+  },
+  {
+   "where": "12000,2100",
+   "fights": 61,
+   "hurt": 0.066,
+   "died": 0.0,
+   "vs_average": 3.15
+  },
+  {
+   "where": "10500,12900",
+   "fights": 62,
+   "hurt": 0.065,
+   "died": 0.0,
+   "vs_average": 3.1
+  },
+  {
+   "where": "12300,2400",
+   "fights": 98,
+   "hurt": 0.061,
+   "died": 0.0,
+   "vs_average": 2.91
+  },
+  {
+   "where": "12000,11400",
+   "fights": 72,
+   "hurt": 0.056,
+   "died": 0.0,
+   "vs_average": 2.67
+  },
+  {
+   "where": "7800,12300",
+   "fights": 112,
+   "hurt": 0.054,
+   "died": 0.009,
+   "vs_average": 2.57
+  },
+  {
+   "where": "13800,4800",
+   "fights": 102,
+   "hurt": 0.049,
+   "died": 0.0,
+   "vs_average": 2.34
+  },
+  {
+   "where": "9600,9600",
+   "fights": 315,
+   "hurt": 0.048,
+   "died": 0.0,
+   "vs_average": 2.29
+  },
+  {
+   "where": "12300,1200",
+   "fights": 547,
+   "hurt": 0.048,
+   "died": 0.005,
+   "vs_average": 2.29
+  },
+  {
+   "where": "12300,3000",
+   "fights": 107,
+   "hurt": 0.047,
+   "died": 0.0,
+   "vs_average": 2.24
+  },
+  {
+   "where": "14100,4800",
+   "fights": 486,
+   "hurt": 0.047,
+   "died": 0.008,
+   "vs_average": 2.24
+  },
+  {
+   "where": "10800,9900",
+   "fights": 224,
+   "hurt": 0.045,
+   "died": 0.009,
+   "vs_average": 2.15
+  },
+  {
+   "where": "6300,5400",
+   "fights": 311,
+   "hurt": 0.045,
+   "died": 0.0,
+   "vs_average": 2.15
+  },
+  {
+   "where": "6300,9600",
+   "fights": 88,
+   "hurt": 0.045,
+   "died": 0.011,
+   "vs_average": 2.15
+  },
+  {
+   "where": "5400,9600",
+   "fights": 68,
+   "hurt": 0.044,
+   "died": 0.0,
+   "vs_average": 2.1
+  },
+  {
+   "where": "12600,2100",
+   "fights": 71,
+   "hurt": 0.042,
+   "died": 0.014,
+   "vs_average": 2.0
+  },
+  {
+   "where": "6600,10500",
+   "fights": 212,
+   "hurt": 0.042,
+   "died": 0.0,
+   "vs_average": 2.0
+  },
+  {
+   "where": "7800,12000",
+   "fights": 72,
+   "hurt": 0.042,
+   "died": 0.014,
+   "vs_average": 2.0
+  },
+  {
+   "where": "6300,10200",
+   "fights": 393,
+   "hurt": 0.041,
+   "died": 0.005,
+   "vs_average": 1.95
+  },
+  {
+   "where": "13800,4500",
+   "fights": 77,
+   "hurt": 0.039,
+   "died": 0.0,
+   "vs_average": 1.86
+  },
+  {
+   "where": "10800,6900",
+   "fights": 52,
+   "hurt": 0.038,
+   "died": 0.019,
+   "vs_average": 1.81
+  },
+  {
+   "where": "10800,9000",
+   "fights": 209,
+   "hurt": 0.038,
+   "died": 0.0,
+   "vs_average": 1.81
+  },
+  {
+   "where": "13500,5700",
+   "fights": 55,
+   "hurt": 0.036,
+   "died": 0.0,
+   "vs_average": 1.72
+  },
+  {
+   "where": "5400,9300",
+   "fights": 144,
+   "hurt": 0.035,
+   "died": 0.0,
+   "vs_average": 1.67
+  },
+  {
+   "where": "6600,9300",
+   "fights": 512,
+   "hurt": 0.035,
+   "died": 0.0,
+   "vs_average": 1.67
+  }
+ ],
+ "indoors_outdoors": [
+  {
+   "where": "indoors",
+   "fights": 4315,
+   "hurt": 0.024,
+   "died": 0.001,
+   "vs_average": 1.14
+  },
+  {
+   "where": "outdoors",
+   "fights": 31779,
+   "hurt": 0.021,
+   "died": 0.002,
+   "vs_average": 1.0
+  }
+ ],
+ "area_size_tiles": 300,
+ "deaths_by_room": [
+  [
+   "outdoors/unknown",
+   140
+  ],
+  [
+   "livingroom",
+   5
+  ],
+  [
+   "bedroom",
+   3
+  ],
+  [
+   "hall",
+   3
+  ],
+  [
+   "construction",
+   2
+  ],
+  [
+   "kitchen",
+   2
+  ],
+  [
+   "closet",
+   2
+  ],
+  [
+   "office",
+   1
+  ],
+  [
+   "lobby",
+   1
+  ],
+  [
+   "diningroom",
+   1
+  ],
+  [
+   "hallway",
+   1
+  ],
+  [
+   "gasstore",
+   1
+  ],
+  [
+   "bookstore",
+   1
+  ],
+  [
+   "bathroom",
+   1
+  ],
+  [
+   "warehouse",
+   1
+  ],
+  [
+   "garagestorage",
+   1
+  ]
+ ],
+ "deaths_by_area": [
+  [
+   "6600,9300",
+   13
+  ],
+  [
+   "9900,7200",
+   11
+  ],
+  [
+   "14100,4800",
+   7
+  ],
+  [
+   "6300,10200",
+   7
+  ],
+  [
+   "7800,11100",
+   6
+  ],
+  [
+   "10200,7200",
+   5
+  ],
+  [
+   "10500,9300",
+   5
+  ],
+  [
+   "10800,9600",
+   4
+  ],
+  [
+   "10800,9900",
+   4
+  ],
+  [
+   "12300,1200",
+   4
+  ],
+  [
+   "12600,1200",
+   4
+  ],
+  [
+   "9900,7500",
+   4
+  ],
+  [
+   "7800,11400",
+   3
+  ],
+  [
+   "8100,11100",
+   3
+  ],
+  [
+   "11700,6600",
+   3
+  ],
+  [
+   "6300,5100",
+   3
+  ],
+  [
+   "6300,5400",
+   3
+  ],
+  [
+   "10500,9900",
+   3
+  ],
+  [
+   "13500,1500",
+   2
+  ],
+  [
+   "6900,9300",
+   2
+  ]
+ ],
+ "how": "hurt = the fight cost health; vs_average = this place's hurt rate / everywhere's; areas are 300 x 300 tiles named by their north-west corner; places with 50+ fights only",
+ "format": "zns_pulse_danger",
+ "version": 1
+}

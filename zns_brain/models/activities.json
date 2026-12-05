@@ -1,0 +1,9265 @@
+{
+ "format": "zns_pulse_activities",
+ "version": 1,
+ "days": [
+  "2026-11-04",
+  "2026-11-05",
+  "2026-11-06",
+  "2026-11-07",
+  "2026-11-08",
+  "2026-11-09",
+  "2026-11-10",
+  "2026-11-11",
+  "2026-11-12",
+  "2026-11-13",
+  "2026-11-14",
+  "2026-11-15",
+  "2026-11-16"
+ ],
+ "people": 2231,
+ "hours_played": 3219.22,
+ "rules": {
+  "bout_gap_s": 120,
+  "chain_gap_s": 900,
+  "enough": {
+   "bouts": 300,
+   "people": 30
+  }
+ },
+ "activities": {
+  "vehicle": {
+   "events": 122274,
+   "bouts": 26332,
+   "people": 1726,
+   "share_of_players": 0.774,
+   "per_played_hour": 37.982,
+   "hours": [
+    5598,
+    4412,
+    4101,
+    4062,
+    4508,
+    4551,
+    4610,
+    4787,
+    5125,
+    5250,
+    5103,
+    4767,
+    5053,
+    5667,
+    5651,
+    5424,
+    5484,
+    5297,
+    5536,
+    5445,
+    5535,
+    5432,
+    5572,
+    5304
+   ],
+   "peak_hours": [
+    13,
+    14,
+    0,
+    22
+   ],
+   "needs": {
+    "hun": 0.13,
+    "thi": 0.06,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.893,
+   "rooms": [
+    [
+     "garage",
+     2647,
+     0.512
+    ],
+    [
+     "lobby",
+     707,
+     0.137
+    ],
+    [
+     "garagestorage",
+     615,
+     0.119
+    ],
+    [
+     "empty",
+     429,
+     0.083
+    ],
+    [
+     "warehouse",
+     262,
+     0.051
+    ],
+    [
+     "mechanic",
+     194,
+     0.038
+    ]
+   ],
+   "rain": 0.078,
+   "temp": 11.0,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 140,
+   "seconds_each": 21.1,
+   "bout_actions": 3.0,
+   "bout_minutes": 0.1,
+   "before": [
+    [
+     "weapon",
+     8775,
+     0.342
+    ],
+    [
+     "clothing",
+     3769,
+     0.147
+    ],
+    [
+     "vehicle",
+     3618,
+     0.141
+    ],
+    [
+     "other",
+     1890,
+     0.074
+    ],
+    [
+     "sleep",
+     885,
+     0.035
+    ],
+    [
+     "power",
+     786,
+     0.031
+    ]
+   ],
+   "after": [
+    [
+     "weapon",
+     9705,
+     0.379
+    ],
+    [
+     "clothing",
+     4219,
+     0.165
+    ],
+    [
+     "vehicle",
+     3618,
+     0.141
+    ],
+    [
+     "other",
+     1645,
+     0.064
+    ],
+    [
+     "smithing",
+     716,
+     0.028
+    ],
+    [
+     "power",
+     705,
+     0.028
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.LightBulb",
+     776,
+     0.129
+    ],
+    [
+     "Base.BlowTorch",
+     450,
+     0.075
+    ],
+    [
+     "Base.TirePump",
+     340,
+     0.057
+    ],
+    [
+     "Base.Wrench",
+     206,
+     0.034
+    ],
+    [
+     "Base.Ratchet",
+     191,
+     0.032
+    ],
+    [
+     "Base.PetrolCan",
+     173,
+     0.029
+    ],
+    [
+     "Base.CarBattery2",
+     120,
+     0.02
+    ],
+    [
+     "Base.ModernSuspension2",
+     117,
+     0.019
+    ]
+   ],
+   "actions": [
+    [
+     "ISOpenVehicleDoor",
+     55074,
+     0.45
+    ],
+    [
+     "ISCloseVehicleDoor",
+     48306,
+     0.395
+    ],
+    [
+     "ISUninstallVehiclePart",
+     5067,
+     0.041
+    ],
+    [
+     "ISShutOffVehicleEngine",
+     4614,
+     0.038
+    ],
+    [
+     "ISInstallVehiclePart",
+     4252,
+     0.035
+    ],
+    [
+     "ISUnlockVehicleDoor",
+     1717,
+     0.014
+    ],
+    [
+     "ISRemoveBurntVehicle",
+     450,
+     0.004
+    ],
+    [
+     "ISOpenCloseVehicleWindow",
+     353,
+     0.003
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "archery_shot": {
+   "events": 52755,
+   "bouts": 2464,
+   "people": 333,
+   "share_of_players": 0.149,
+   "per_played_hour": 16.388,
+   "hours": [
+    1635,
+    1274,
+    1838,
+    2351,
+    2383,
+    2695,
+    2624,
+    2120,
+    1828,
+    2063,
+    2423,
+    2067,
+    1497,
+    1879,
+    2133,
+    1513,
+    1788,
+    2646,
+    2864,
+    2887,
+    3383,
+    2940,
+    2183,
+    1741
+   ],
+   "peak_hours": [
+    20,
+    21,
+    19,
+    18
+   ],
+   "needs": {
+    "hun": 0.08,
+    "thi": 0.05,
+    "fat": 0,
+    "endu": 1,
+    "hp": 100
+   },
+   "outdoors": 0.847,
+   "rooms": [
+    [
+     "hall",
+     266,
+     0.333
+    ],
+    [
+     "livingroom",
+     97,
+     0.121
+    ],
+    [
+     "warehouse",
+     35,
+     0.044
+    ],
+    [
+     "gunstore",
+     33,
+     0.041
+    ],
+    [
+     "carsupply",
+     29,
+     0.036
+    ],
+    [
+     "loggingfactory",
+     28,
+     0.035
+    ]
+   ],
+   "rain": 0.072,
+   "temp": 14.8,
+   "light": 0.83,
+   "others_near": 0,
+   "max_time": 7,
+   "seconds_each": 1.5,
+   "bout_actions": 7.0,
+   "bout_minutes": 0.3,
+   "before": [
+    [
+     "weapon",
+     1925,
+     0.786
+    ],
+    [
+     "vehicle",
+     257,
+     0.105
+    ],
+    [
+     "clothing",
+     51,
+     0.021
+    ],
+    [
+     "other",
+     44,
+     0.018
+    ],
+    [
+     "archery_shot",
+     33,
+     0.013
+    ],
+    [
+     "fletching",
+     26,
+     0.011
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     1380,
+     0.568
+    ],
+    [
+     "vehicle",
+     361,
+     0.148
+    ],
+    [
+     "weapon",
+     299,
+     0.123
+    ],
+    [
+     "other",
+     93,
+     0.038
+    ],
+    [
+     "read",
+     38,
+     0.016
+    ],
+    [
+     "archery_shot",
+     33,
+     0.014
+    ]
+   ],
+   "recipes": [],
+   "items": [],
+   "actions": [
+    [
+     "ZBWNockAction",
+     52755,
+     1.0
+    ]
+   ],
+   "modded_share": 1.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "clothing": {
+   "events": 52414,
+   "bouts": 43534,
+   "people": 2032,
+   "share_of_players": 0.911,
+   "per_played_hour": 16.282,
+   "hours": [
+    2028,
+    2011,
+    1899,
+    1857,
+    1999,
+    2080,
+    1974,
+    2266,
+    2286,
+    2313,
+    2150,
+    2358,
+    2247,
+    2304,
+    2531,
+    2524,
+    2144,
+    2378,
+    2241,
+    2344,
+    2287,
+    2188,
+    1995,
+    2010
+   ],
+   "peak_hours": [
+    14,
+    15,
+    17,
+    11
+   ],
+   "needs": {
+    "hun": 0.12,
+    "thi": 0.06,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.658,
+   "rooms": [
+    [
+     "kitchen",
+     2163,
+     0.148
+    ],
+    [
+     "livingroom",
+     1737,
+     0.119
+    ],
+    [
+     "bedroom",
+     1554,
+     0.106
+    ],
+    [
+     "bathroom",
+     1205,
+     0.082
+    ],
+    [
+     "hall",
+     1060,
+     0.072
+    ],
+    [
+     "garage",
+     949,
+     0.065
+    ]
+   ],
+   "rain": 0.072,
+   "temp": 14.3,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 20.0,
+   "seconds_each": 26.9,
+   "bout_actions": 1.0,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "weapon",
+     20442,
+     0.475
+    ],
+    [
+     "vehicle",
+     4219,
+     0.098
+    ],
+    [
+     "other",
+     3655,
+     0.085
+    ],
+    [
+     "eat",
+     3206,
+     0.075
+    ],
+    [
+     "archery_shot",
+     1380,
+     0.032
+    ],
+    [
+     "reloading",
+     1284,
+     0.03
+    ]
+   ],
+   "after": [
+    [
+     "weapon",
+     23044,
+     0.535
+    ],
+    [
+     "other",
+     4931,
+     0.114
+    ],
+    [
+     "vehicle",
+     3769,
+     0.087
+    ],
+    [
+     "eat",
+     3448,
+     0.08
+    ],
+    [
+     "drink",
+     1318,
+     0.031
+    ],
+    [
+     "cleaning",
+     1137,
+     0.026
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Skateboard.Skateboard",
+     12008,
+     0.229
+    ],
+    [
+     "Base.Hat_GasMask",
+     2929,
+     0.056
+    ],
+    [
+     "ZBW.CompoundBow",
+     1615,
+     0.031
+    ],
+    [
+     "Base.WeldingMask",
+     1530,
+     0.029
+    ],
+    [
+     "Base.BaseballBat",
+     1307,
+     0.025
+    ],
+    [
+     "Base.Hat_BuildersRespirator",
+     1167,
+     0.022
+    ],
+    [
+     "Base.Neon_Vandals_GasMask-M80",
+     844,
+     0.016
+    ],
+    [
+     "Base.DPM-95_Camo_GasMask-M17",
+     788,
+     0.015
+    ]
+   ],
+   "actions": [
+    [
+     "ISUnequipAction",
+     37898,
+     0.723
+    ],
+    [
+     "ISWearClothing",
+     14504,
+     0.277
+    ],
+    [
+     "ISB42QOLLynxWearSpiffomonAction",
+     12,
+     0.0
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "weapon": {
+   "events": 52129,
+   "bouts": 47035,
+   "people": 2059,
+   "share_of_players": 0.923,
+   "per_played_hour": 16.193,
+   "hours": [
+    1979,
+    1888,
+    1930,
+    1710,
+    1997,
+    2062,
+    1982,
+    2210,
+    2226,
+    2152,
+    2210,
+    2315,
+    2301,
+    2342,
+    2462,
+    2174,
+    2228,
+    2339,
+    2484,
+    2347,
+    2378,
+    2073,
+    2163,
+    2177
+   ],
+   "peak_hours": [
+    18,
+    14,
+    20,
+    19
+   ],
+   "needs": {
+    "hun": 0.12,
+    "thi": 0.06,
+    "fat": 0,
+    "endu": 1,
+    "hp": 100
+   },
+   "outdoors": 0.789,
+   "rooms": [
+    [
+     "garage",
+     1409,
+     0.17
+    ],
+    [
+     "livingroom",
+     1055,
+     0.127
+    ],
+    [
+     "hall",
+     709,
+     0.085
+    ],
+    [
+     "kitchen",
+     550,
+     0.066
+    ],
+    [
+     "bedroom",
+     479,
+     0.058
+    ],
+    [
+     "garagestorage",
+     370,
+     0.045
+    ]
+   ],
+   "rain": 0.074,
+   "temp": 14.6,
+   "light": 0.83,
+   "others_near": 0,
+   "max_time": 20,
+   "seconds_each": 31.3,
+   "bout_actions": 1,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "clothing",
+     23044,
+     0.496
+    ],
+    [
+     "vehicle",
+     9705,
+     0.209
+    ],
+    [
+     "other",
+     3387,
+     0.073
+    ],
+    [
+     "sleep",
+     1776,
+     0.038
+    ],
+    [
+     "weapon",
+     700,
+     0.015
+    ],
+    [
+     "smithing",
+     700,
+     0.015
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     20442,
+     0.438
+    ],
+    [
+     "vehicle",
+     8775,
+     0.188
+    ],
+    [
+     "other",
+     2802,
+     0.06
+    ],
+    [
+     "sleep",
+     2562,
+     0.055
+    ],
+    [
+     "archery_shot",
+     1925,
+     0.041
+    ],
+    [
+     "reloading",
+     1911,
+     0.041
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Skateboard.Skateboard",
+     13103,
+     0.251
+    ],
+    [
+     "Base.Screwdriver",
+     2576,
+     0.049
+    ],
+    [
+     "Base.BaseballBat",
+     2188,
+     0.042
+    ],
+    [
+     "Base.BlowTorch",
+     2124,
+     0.041
+    ],
+    [
+     "ZBW.CompoundBow",
+     2075,
+     0.04
+    ],
+    [
+     "Base.Ratchet",
+     1164,
+     0.022
+    ],
+    [
+     "Base.Wrench",
+     1121,
+     0.022
+    ],
+    [
+     "Base.BaseballBat_ScrapSheet",
+     946,
+     0.018
+    ]
+   ],
+   "actions": [
+    [
+     "ISEquipWeaponAction",
+     52129,
+     1.0
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "other": {
+   "events": 35475,
+   "bouts": 13551,
+   "people": 1816,
+   "share_of_players": 0.814,
+   "per_played_hour": 11.02,
+   "hours": [
+    1694,
+    1710,
+    1765,
+    1970,
+    1566,
+    1438,
+    1520,
+    1445,
+    1437,
+    1484,
+    1314,
+    1465,
+    1180,
+    1418,
+    1477,
+    1451,
+    1179,
+    1015,
+    1312,
+    1310,
+    1282,
+    1727,
+    1551,
+    1765
+   ],
+   "peak_hours": [
+    3,
+    2,
+    23,
+    21
+   ],
+   "needs": {
+    "hun": 0.13,
+    "thi": 0.06,
+    "fat": 0,
+    "endu": 1,
+    "hp": 100
+   },
+   "outdoors": 0.476,
+   "rooms": [
+    [
+     "livingroom",
+     5603,
+     0.368
+    ],
+    [
+     "bedroom",
+     2134,
+     0.14
+    ],
+    [
+     "kitchen",
+     1149,
+     0.076
+    ],
+    [
+     "hall",
+     1070,
+     0.07
+    ],
+    [
+     "garage",
+     1022,
+     0.067
+    ],
+    [
+     "farmstorage",
+     784,
+     0.052
+    ]
+   ],
+   "rain": 0.075,
+   "temp": 12.4,
+   "light": 0.83,
+   "others_near": 0,
+   "max_time": 30,
+   "seconds_each": 4.1,
+   "bout_actions": 1,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "clothing",
+     4931,
+     0.371
+    ],
+    [
+     "weapon",
+     2802,
+     0.211
+    ],
+    [
+     "vehicle",
+     1645,
+     0.124
+    ],
+    [
+     "read",
+     399,
+     0.03
+    ],
+    [
+     "other",
+     375,
+     0.028
+    ],
+    [
+     "sleep",
+     314,
+     0.024
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     3655,
+     0.276
+    ],
+    [
+     "weapon",
+     3387,
+     0.256
+    ],
+    [
+     "vehicle",
+     1890,
+     0.143
+    ],
+    [
+     "sleep",
+     488,
+     0.037
+    ],
+    [
+     "read",
+     480,
+     0.036
+    ],
+    [
+     "other",
+     375,
+     0.028
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Skateboard.Skateboard",
+     1396,
+     0.066
+    ],
+    [
+     "Base.Plank",
+     878,
+     0.042
+    ],
+    [
+     "Base.SkillRecoveryBoundJournal",
+     687,
+     0.033
+    ],
+    [
+     "Base.Sapling",
+     557,
+     0.026
+    ],
+    [
+     "Base.Stone2",
+     488,
+     0.023
+    ],
+    [
+     "Base.PetrolCan",
+     386,
+     0.018
+    ],
+    [
+     "Base.HandTorch",
+     365,
+     0.017
+    ],
+    [
+     "Base.Bag_DuffelBag_LB",
+     323,
+     0.015
+    ]
+   ],
+   "actions": [
+    [
+     "ISDropWorldItemAction",
+     10745,
+     0.303
+    ],
+    [
+     "ISAttachItemHotbar",
+     5035,
+     0.142
+    ],
+    [
+     "ISConsolidateDrainable",
+     3760,
+     0.106
+    ],
+    [
+     "ISClothingExtraAction",
+     3364,
+     0.095
+    ],
+    [
+     "ISDestroyStuffAction",
+     2496,
+     0.07
+    ],
+    [
+     "ISZombitaPushCarAction",
+     2448,
+     0.069
+    ],
+    [
+     "ISDeviceMediaAction",
+     1869,
+     0.053
+    ],
+    [
+     "ISRadioAction",
+     1594,
+     0.045
+    ]
+   ],
+   "modded_share": 0.143,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "reloading": {
+   "events": 30697,
+   "bouts": 2684,
+   "people": 574,
+   "share_of_players": 0.257,
+   "per_played_hour": 9.536,
+   "hours": [
+    920,
+    1056,
+    1096,
+    1320,
+    1450,
+    1037,
+    1162,
+    790,
+    1366,
+    1158,
+    1373,
+    1080,
+    1559,
+    1445,
+    1556,
+    1548,
+    1801,
+    1854,
+    2048,
+    1486,
+    1069,
+    945,
+    866,
+    712
+   ],
+   "peak_hours": [
+    18,
+    17,
+    16,
+    12
+   ],
+   "needs": {
+    "hun": 0.1,
+    "thi": 0.05,
+    "fat": 0,
+    "endu": 1,
+    "hp": 100
+   },
+   "outdoors": 0.741,
+   "rooms": [
+    [
+     "livingroom",
+     1839,
+     0.421
+    ],
+    [
+     "diningroom",
+     534,
+     0.122
+    ],
+    [
+     "bedroom",
+     470,
+     0.108
+    ],
+    [
+     "Sugarcane",
+     372,
+     0.085
+    ],
+    [
+     "kitchen",
+     330,
+     0.076
+    ],
+    [
+     "hall",
+     264,
+     0.06
+    ]
+   ],
+   "rain": 0.079,
+   "temp": 12.4,
+   "light": 0.84,
+   "others_near": 0,
+   "max_time": null,
+   "seconds_each": 5.5,
+   "bout_actions": 3.0,
+   "bout_minutes": 0.1,
+   "before": [
+    [
+     "weapon",
+     1911,
+     0.715
+    ],
+    [
+     "vehicle",
+     320,
+     0.12
+    ],
+    [
+     "ammo_making",
+     205,
+     0.077
+    ],
+    [
+     "clothing",
+     70,
+     0.026
+    ],
+    [
+     "other",
+     25,
+     0.009
+    ],
+    [
+     "medical",
+     24,
+     0.009
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     1284,
+     0.484
+    ],
+    [
+     "weapon",
+     463,
+     0.175
+    ],
+    [
+     "vehicle",
+     405,
+     0.153
+    ],
+    [
+     "ammo_making",
+     180,
+     0.068
+    ],
+    [
+     "other",
+     83,
+     0.031
+    ],
+    [
+     "read",
+     37,
+     0.014
+    ]
+   ],
+   "recipes": [],
+   "items": [],
+   "actions": [
+    [
+     "ISRackFirearm",
+     17052,
+     0.555
+    ],
+    [
+     "ISReloadWeaponAction",
+     6558,
+     0.214
+    ],
+    [
+     "ISLoadBulletsInMagazine",
+     2019,
+     0.066
+    ],
+    [
+     "ISEjectMagazine",
+     1670,
+     0.054
+    ],
+    [
+     "ISInsertMagazine",
+     1581,
+     0.052
+    ],
+    [
+     "ISUnloadBulletsFromFirearm",
+     1209,
+     0.039
+    ],
+    [
+     "ISUnloadBulletsFromMagazine",
+     608,
+     0.02
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "cleaning": {
+   "events": 16914,
+   "bouts": 3285,
+   "people": 926,
+   "share_of_players": 0.415,
+   "per_played_hour": 5.254,
+   "hours": [
+    881,
+    776,
+    707,
+    748,
+    817,
+    659,
+    576,
+    616,
+    605,
+    572,
+    612,
+    627,
+    675,
+    770,
+    743,
+    559,
+    683,
+    629,
+    593,
+    824,
+    641,
+    787,
+    831,
+    983
+   ],
+   "peak_hours": [
+    23,
+    0,
+    22,
+    19
+   ],
+   "needs": {
+    "hun": 0.14,
+    "thi": 0.05,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.59,
+   "rooms": [
+    [
+     "bathroom",
+     1321,
+     0.26
+    ],
+    [
+     "kitchen",
+     1069,
+     0.21
+    ],
+    [
+     "livingroom",
+     759,
+     0.149
+    ],
+    [
+     "garage",
+     368,
+     0.072
+    ],
+    [
+     "construction",
+     313,
+     0.062
+    ],
+    [
+     "hall",
+     312,
+     0.061
+    ]
+   ],
+   "rain": 0.07,
+   "temp": 13.6,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 236.0,
+   "seconds_each": 7.8,
+   "bout_actions": 1,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "clothing",
+     1137,
+     0.352
+    ],
+    [
+     "medical",
+     544,
+     0.169
+    ],
+    [
+     "weapon",
+     343,
+     0.106
+    ],
+    [
+     "drink",
+     302,
+     0.094
+    ],
+    [
+     "other",
+     223,
+     0.069
+    ],
+    [
+     "vehicle",
+     172,
+     0.053
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     1274,
+     0.396
+    ],
+    [
+     "medical",
+     492,
+     0.153
+    ],
+    [
+     "weapon",
+     290,
+     0.09
+    ],
+    [
+     "vehicle",
+     210,
+     0.065
+    ],
+    [
+     "drink",
+     190,
+     0.059
+    ],
+    [
+     "other",
+     185,
+     0.058
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.RippedSheetsDirty",
+     2399,
+     0.183
+    ],
+    [
+     "Base.BandageDirty",
+     1505,
+     0.115
+    ],
+    [
+     "Base.LeatherStripsDirty",
+     379,
+     0.029
+    ],
+    [
+     "Base.DenimStripsDirty",
+     213,
+     0.016
+    ],
+    [
+     "Base.Vest_DefaultTEXTURE_TINT",
+     168,
+     0.013
+    ],
+    [
+     "Base.Socks_Ankle",
+     153,
+     0.012
+    ],
+    [
+     "Base.Neon_Vandals_Boots",
+     135,
+     0.01
+    ],
+    [
+     "Base.Neon_Vandals_Gloves",
+     128,
+     0.01
+    ]
+   ],
+   "actions": [
+    [
+     "ISWashClothing",
+     12112,
+     0.716
+    ],
+    [
+     "CleanRoomAction",
+     2371,
+     0.14
+    ],
+    [
+     "ISWringClothing",
+     918,
+     0.054
+    ],
+    [
+     "ISWashYourself",
+     663,
+     0.039
+    ],
+    [
+     "ISCleanBurn",
+     351,
+     0.021
+    ],
+    [
+     "LSFlushToilet",
+     112,
+     0.007
+    ],
+    [
+     "ISDryMyself",
+     79,
+     0.005
+    ],
+    [
+     "ZombitaRVCleanRenewables",
+     65,
+     0.004
+    ]
+   ],
+   "modded_share": 0.017,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "read": {
+   "events": 14272,
+   "bouts": 3137,
+   "people": 1042,
+   "share_of_players": 0.467,
+   "per_played_hour": 4.433,
+   "hours": [
+    607,
+    631,
+    967,
+    505,
+    421,
+    810,
+    923,
+    508,
+    425,
+    429,
+    686,
+    539,
+    575,
+    474,
+    591,
+    558,
+    277,
+    596,
+    1048,
+    503,
+    638,
+    305,
+    584,
+    672
+   ],
+   "peak_hours": [
+    18,
+    2,
+    6,
+    5
+   ],
+   "needs": {
+    "hun": 0.1,
+    "thi": 0.05,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.064,
+   "rooms": [
+    [
+     "livingroom",
+     4308,
+     0.342
+    ],
+    [
+     "bedroom",
+     1868,
+     0.148
+    ],
+    [
+     "hall",
+     1789,
+     0.142
+    ],
+    [
+     "garage",
+     1070,
+     0.085
+    ],
+    [
+     "lobby",
+     599,
+     0.047
+    ],
+    [
+     "diningroom",
+     374,
+     0.03
+    ]
+   ],
+   "rain": 0.061,
+   "temp": 12.1,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 2.0,
+   "seconds_each": 1.9,
+   "bout_actions": 1,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "clothing",
+     508,
+     0.166
+    ],
+    [
+     "other",
+     480,
+     0.157
+    ],
+    [
+     "weapon",
+     464,
+     0.151
+    ],
+    [
+     "vehicle",
+     414,
+     0.135
+    ],
+    [
+     "sleep",
+     207,
+     0.068
+    ],
+    [
+     "eat",
+     122,
+     0.04
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     538,
+     0.175
+    ],
+    [
+     "vehicle",
+     413,
+     0.135
+    ],
+    [
+     "weapon",
+     410,
+     0.134
+    ],
+    [
+     "other",
+     399,
+     0.13
+    ],
+    [
+     "sleep",
+     324,
+     0.106
+    ],
+    [
+     "drink",
+     115,
+     0.038
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.ComicBook_Retail",
+     196,
+     0.014
+    ],
+    [
+     "Base.Book",
+     167,
+     0.012
+    ],
+    [
+     "Base.ComicBook",
+     127,
+     0.009
+    ],
+    [
+     "Base.SewingPattern",
+     115,
+     0.008
+    ],
+    [
+     "Base.BookTracking1",
+     107,
+     0.007
+    ],
+    [
+     "Base.BookGlassmaking1",
+     102,
+     0.007
+    ],
+    [
+     "Lifestyle.BookCleaning1",
+     98,
+     0.007
+    ],
+    [
+     "Base.BookButchering1",
+     97,
+     0.007
+    ]
+   ],
+   "actions": [
+    [
+     "ISReadABook",
+     14059,
+     0.985
+    ],
+    [
+     "ISResearchRecipe",
+     213,
+     0.015
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "smithing": {
+   "events": 13778,
+   "bouts": 2158,
+   "people": 573,
+   "share_of_players": 0.257,
+   "per_played_hour": 4.28,
+   "hours": [
+    662,
+    723,
+    665,
+    574,
+    530,
+    530,
+    521,
+    539,
+    502,
+    625,
+    573,
+    470,
+    534,
+    615,
+    629,
+    551,
+    467,
+    484,
+    506,
+    565,
+    638,
+    645,
+    597,
+    633
+   ],
+   "peak_hours": [
+    1,
+    2,
+    0,
+    21
+   ],
+   "needs": {
+    "hun": 0.15,
+    "thi": 0.06,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.23,
+   "rooms": [
+    [
+     "kitchen",
+     2544,
+     0.387
+    ],
+    [
+     "livingroom",
+     920,
+     0.14
+    ],
+    [
+     "bathroom",
+     505,
+     0.077
+    ],
+    [
+     "bedroom",
+     429,
+     0.065
+    ],
+    [
+     "kidsbedroom",
+     379,
+     0.058
+    ],
+    [
+     "garage",
+     297,
+     0.045
+    ]
+   ],
+   "rain": 0.103,
+   "temp": 10.2,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 1000.0,
+   "seconds_each": 20.3,
+   "bout_actions": 1.0,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "vehicle",
+     716,
+     0.339
+    ],
+    [
+     "clothing",
+     307,
+     0.145
+    ],
+    [
+     "weapon",
+     234,
+     0.111
+    ],
+    [
+     "other",
+     161,
+     0.076
+    ],
+    [
+     "sleep",
+     152,
+     0.072
+    ],
+    [
+     "smithing",
+     121,
+     0.057
+    ]
+   ],
+   "after": [
+    [
+     "weapon",
+     700,
+     0.334
+    ],
+    [
+     "vehicle",
+     412,
+     0.197
+    ],
+    [
+     "clothing",
+     164,
+     0.078
+    ],
+    [
+     "sleep",
+     146,
+     0.07
+    ],
+    [
+     "craft_other",
+     142,
+     0.068
+    ],
+    [
+     "smithing",
+     121,
+     0.058
+    ]
+   ],
+   "recipes": [
+    [
+     "scrap_jewellery",
+     3886,
+     0.282
+    ],
+    [
+     "Scrap_Gold_Jewellery",
+     2475,
+     0.18
+    ],
+    [
+     "Forge_Nails",
+     1443,
+     0.105
+    ],
+    [
+     "RefillBlowTorch",
+     1359,
+     0.099
+    ],
+    [
+     "Scrap_Smallest_Gold_Object",
+     961,
+     0.07
+    ],
+    [
+     "Scrap_Silver_Jewellery",
+     546,
+     0.04
+    ],
+    [
+     "Forge_Coins",
+     238,
+     0.017
+    ],
+    [
+     "ExtractIronFromMediumItem",
+     234,
+     0.017
+    ],
+    [
+     "CastSteelBar",
+     214,
+     0.016
+    ],
+    [
+     "CutBar",
+     167,
+     0.012
+    ],
+    [
+     "ForgeRodIntoBar",
+     149,
+     0.011
+    ],
+    [
+     "MakeEnginePartsWeld",
+     115,
+     0.008
+    ]
+   ],
+   "items": [],
+   "actions": [
+    [
+     "ISHandcraftAction",
+     13778,
+     1.0
+    ]
+   ],
+   "modded_share": 0.003,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "ammo_making": {
+   "events": 11504,
+   "bouts": 970,
+   "people": 399,
+   "share_of_players": 0.179,
+   "per_played_hour": 3.574,
+   "hours": [
+    514,
+    487,
+    687,
+    638,
+    541,
+    538,
+    516,
+    461,
+    453,
+    514,
+    415,
+    298,
+    328,
+    396,
+    308,
+    455,
+    585,
+    586,
+    532,
+    439,
+    487,
+    297,
+    549,
+    480
+   ],
+   "peak_hours": [
+    2,
+    3,
+    17,
+    16
+   ],
+   "needs": {
+    "hun": 0.12,
+    "thi": 0.06,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.188,
+   "rooms": [
+    [
+     "livingroom",
+     6491,
+     0.771
+    ],
+    [
+     "bedroom",
+     848,
+     0.101
+    ],
+    [
+     "storage",
+     317,
+     0.038
+    ],
+    [
+     "kitchen",
+     140,
+     0.017
+    ],
+    [
+     "lobby",
+     115,
+     0.014
+    ],
+    [
+     "closet",
+     99,
+     0.012
+    ]
+   ],
+   "rain": 0.059,
+   "temp": 13.3,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 220.0,
+   "seconds_each": 6.1,
+   "bout_actions": 2.0,
+   "bout_minutes": 0.1,
+   "before": [
+    [
+     "reloading",
+     180,
+     0.189
+    ],
+    [
+     "weapon",
+     140,
+     0.147
+    ],
+    [
+     "vehicle",
+     127,
+     0.134
+    ],
+    [
+     "clothing",
+     100,
+     0.105
+    ],
+    [
+     "other",
+     78,
+     0.082
+    ],
+    [
+     "craft_mechanics",
+     59,
+     0.062
+    ]
+   ],
+   "after": [
+    [
+     "reloading",
+     205,
+     0.216
+    ],
+    [
+     "weapon",
+     167,
+     0.176
+    ],
+    [
+     "clothing",
+     136,
+     0.143
+    ],
+    [
+     "vehicle",
+     132,
+     0.139
+    ],
+    [
+     "other",
+     69,
+     0.073
+    ],
+    [
+     "ammo_making",
+     38,
+     0.04
+    ]
+   ],
+   "recipes": [
+    [
+     "OpenBoxOfBullets20",
+     1388,
+     0.121
+    ],
+    [
+     "ZGN_PullApart_Casing357",
+     900,
+     0.078
+    ],
+    [
+     "ZGN_PullApart_Casing38",
+     719,
+     0.062
+    ],
+    [
+     "OpenBoxOfBullets50",
+     697,
+     0.061
+    ],
+    [
+     "ZGN_MeltBrassPistol",
+     627,
+     0.055
+    ],
+    [
+     "ZGN_Reload_Casing556",
+     567,
+     0.049
+    ],
+    [
+     "OpenBoxOfShotgunShells",
+     511,
+     0.044
+    ],
+    [
+     "ZGN_FormCasings_Casing762x39",
+     470,
+     0.041
+    ],
+    [
+     "ZGN_PullApart_Casing45",
+     430,
+     0.037
+    ],
+    [
+     "GatherGunpowder",
+     413,
+     0.036
+    ],
+    [
+     "ZGN_GunPowderFromCharcoal",
+     375,
+     0.033
+    ],
+    [
+     "ZGN_ReloadAP_AP762x39",
+     279,
+     0.024
+    ]
+   ],
+   "items": [],
+   "actions": [
+    [
+     "ISHandcraftAction",
+     11504,
+     1.0
+    ]
+   ],
+   "modded_share": 0.716,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "forage": {
+   "events": 11209,
+   "bouts": 1668,
+   "people": 448,
+   "share_of_players": 0.201,
+   "per_played_hour": 3.482,
+   "hours": [
+    194,
+    205,
+    348,
+    320,
+    434,
+    613,
+    371,
+    353,
+    364,
+    358,
+    473,
+    360,
+    563,
+    546,
+    559,
+    676,
+    1009,
+    627,
+    301,
+    386,
+    640,
+    607,
+    614,
+    288
+   ],
+   "peak_hours": [
+    16,
+    15,
+    20,
+    17
+   ],
+   "needs": {
+    "hun": 0.14,
+    "thi": 0.06,
+    "fat": 0,
+    "endu": 0.99,
+    "hp": 100
+   },
+   "outdoors": 0.979,
+   "rooms": [
+    [
+     "factory",
+     82,
+     0.443
+    ],
+    [
+     "construction",
+     29,
+     0.157
+    ],
+    [
+     "garagestorage",
+     16,
+     0.086
+    ],
+    [
+     "livingroom",
+     12,
+     0.065
+    ],
+    [
+     "bar",
+     6,
+     0.032
+    ],
+    [
+     "loggingfactory",
+     6,
+     0.032
+    ]
+   ],
+   "rain": 0.048,
+   "temp": 13.3,
+   "light": 0.84,
+   "others_near": 0,
+   "max_time": 50,
+   "seconds_each": 4.2,
+   "bout_actions": 2.0,
+   "bout_minutes": 0.2,
+   "before": [
+    [
+     "weapon",
+     792,
+     0.48
+    ],
+    [
+     "vehicle",
+     220,
+     0.133
+    ],
+    [
+     "clothing",
+     126,
+     0.076
+    ],
+    [
+     "forage",
+     80,
+     0.048
+    ],
+    [
+     "other",
+     71,
+     0.043
+    ],
+    [
+     "eat",
+     50,
+     0.03
+    ]
+   ],
+   "after": [
+    [
+     "weapon",
+     411,
+     0.25
+    ],
+    [
+     "clothing",
+     301,
+     0.183
+    ],
+    [
+     "vehicle",
+     269,
+     0.163
+    ],
+    [
+     "craft_woodwork",
+     137,
+     0.083
+    ],
+    [
+     "other",
+     92,
+     0.056
+    ],
+    [
+     "craft_stone_clay",
+     92,
+     0.056
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.LeafRake",
+     2,
+     0.667
+    ],
+    [
+     "Base.Rake",
+     1,
+     0.333
+    ]
+   ],
+   "actions": [
+    [
+     "ISRemoveGrass",
+     4468,
+     0.399
+    ],
+    [
+     "ISChopTreeAction",
+     2926,
+     0.261
+    ],
+    [
+     "ISForageAction",
+     1674,
+     0.149
+    ],
+    [
+     "ISRemoveBush",
+     1120,
+     0.1
+    ],
+    [
+     "ISPickUpGroundCoverItem",
+     453,
+     0.04
+    ],
+    [
+     "ISTakeBricks",
+     308,
+     0.027
+    ],
+    [
+     "ISPickAxeGroundCoverItem",
+     257,
+     0.023
+    ],
+    [
+     "ISPickupDung",
+     3,
+     0.0
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "craft_woodwork": {
+   "events": 10608,
+   "bouts": 1166,
+   "people": 422,
+   "share_of_players": 0.189,
+   "per_played_hour": 3.295,
+   "hours": [
+    504,
+    582,
+    472,
+    386,
+    431,
+    341,
+    317,
+    326,
+    512,
+    415,
+    424,
+    444,
+    516,
+    460,
+    480,
+    446,
+    455,
+    422,
+    283,
+    302,
+    424,
+    555,
+    638,
+    473
+   ],
+   "peak_hours": [
+    22,
+    1,
+    21,
+    12
+   ],
+   "needs": {
+    "hun": 0.15,
+    "thi": 0.06,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 91.57
+   },
+   "outdoors": 0.583,
+   "rooms": [
+    [
+     "livingroom",
+     535,
+     0.229
+    ],
+    [
+     "kitchen",
+     529,
+     0.227
+    ],
+    [
+     "garage",
+     401,
+     0.172
+    ],
+    [
+     "storage",
+     199,
+     0.085
+    ],
+    [
+     "bedroom",
+     162,
+     0.069
+    ],
+    [
+     "hall",
+     128,
+     0.055
+    ]
+   ],
+   "rain": 0.08,
+   "temp": 15.4,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 600.0,
+   "seconds_each": 12.6,
+   "bout_actions": 5.0,
+   "bout_minutes": 0.8,
+   "before": [
+    [
+     "clothing",
+     173,
+     0.152
+    ],
+    [
+     "forage",
+     137,
+     0.12
+    ],
+    [
+     "weapon",
+     137,
+     0.12
+    ],
+    [
+     "other",
+     118,
+     0.104
+    ],
+    [
+     "vehicle",
+     116,
+     0.102
+    ],
+    [
+     "craft_woodwork",
+     73,
+     0.064
+    ]
+   ],
+   "after": [
+    [
+     "weapon",
+     249,
+     0.22
+    ],
+    [
+     "other",
+     107,
+     0.094
+    ],
+    [
+     "vehicle",
+     98,
+     0.086
+    ],
+    [
+     "clothing",
+     88,
+     0.078
+    ],
+    [
+     "sleep",
+     85,
+     0.075
+    ],
+    [
+     "craft_woodwork",
+     73,
+     0.064
+    ]
+   ],
+   "recipes": [
+    [
+     "B42QOLLynxSawLog",
+     4317,
+     0.407
+    ],
+    [
+     "SawLogs",
+     2113,
+     0.199
+    ],
+    [
+     "MakeWoodCharcoal",
+     840,
+     0.079
+    ],
+    [
+     "SawLargeBranch",
+     495,
+     0.047
+    ],
+    [
+     "MakeWoodCharcoalLarge",
+     396,
+     0.037
+    ],
+    [
+     "ZMW_SawOffLongPipe",
+     368,
+     0.035
+    ],
+    [
+     "ZMW_CarvePlankSpear",
+     216,
+     0.02
+    ],
+    [
+     "CarveLongStick",
+     209,
+     0.02
+    ],
+    [
+     "CarveDice",
+     199,
+     0.019
+    ],
+    [
+     "CarveWoodenSpoon",
+     176,
+     0.017
+    ],
+    [
+     "CarveLongHandle",
+     165,
+     0.016
+    ],
+    [
+     "CarvePipe",
+     162,
+     0.015
+    ]
+   ],
+   "items": [],
+   "actions": [
+    [
+     "ISHandcraftAction",
+     6447,
+     0.608
+    ],
+    [
+     "B42QOLLynxWoodSawAction",
+     4161,
+     0.392
+    ]
+   ],
+   "modded_share": 0.47,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "craft_tailoring": {
+   "events": 9444,
+   "bouts": 934,
+   "people": 375,
+   "share_of_players": 0.168,
+   "per_played_hour": 2.934,
+   "hours": [
+    463,
+    328,
+    278,
+    385,
+    461,
+    452,
+    532,
+    488,
+    392,
+    482,
+    569,
+    600,
+    386,
+    372,
+    436,
+    396,
+    361,
+    215,
+    300,
+    287,
+    294,
+    241,
+    339,
+    387
+   ],
+   "peak_hours": [
+    11,
+    10,
+    6,
+    7
+   ],
+   "needs": {
+    "hun": 0.17,
+    "thi": 0.06,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.458,
+   "rooms": [
+    [
+     "bedroom",
+     616,
+     0.163
+    ],
+    [
+     "storage",
+     568,
+     0.151
+    ],
+    [
+     "kitchen",
+     521,
+     0.138
+    ],
+    [
+     "closet",
+     458,
+     0.121
+    ],
+    [
+     "livingroom",
+     412,
+     0.109
+    ],
+    [
+     "hall",
+     294,
+     0.078
+    ]
+   ],
+   "rain": 0.055,
+   "temp": 13.8,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 200.0,
+   "seconds_each": 8.2,
+   "bout_actions": 2.0,
+   "bout_minutes": 0.3,
+   "before": [
+    [
+     "other",
+     128,
+     0.141
+    ],
+    [
+     "clothing",
+     126,
+     0.138
+    ],
+    [
+     "weapon",
+     86,
+     0.095
+    ],
+    [
+     "vehicle",
+     83,
+     0.091
+    ],
+    [
+     "sleep",
+     54,
+     0.059
+    ],
+    [
+     "craft_other",
+     46,
+     0.051
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     118,
+     0.13
+    ],
+    [
+     "other",
+     88,
+     0.097
+    ],
+    [
+     "weapon",
+     87,
+     0.096
+    ],
+    [
+     "vehicle",
+     74,
+     0.082
+    ],
+    [
+     "medical",
+     69,
+     0.076
+    ],
+    [
+     "sleep",
+     63,
+     0.069
+    ]
+   ],
+   "recipes": [
+    [
+     "RipClothing",
+     5010,
+     0.53
+    ],
+    [
+     "PickThread",
+     2072,
+     0.219
+    ],
+    [
+     "RipDenimClothing",
+     1007,
+     0.107
+    ],
+    [
+     "SewRagBandana",
+     712,
+     0.075
+    ],
+    [
+     "PickAramidThread",
+     146,
+     0.015
+    ],
+    [
+     "ShortenSkirt",
+     64,
+     0.007
+    ],
+    [
+     "RipSheets",
+     61,
+     0.006
+    ],
+    [
+     "QolcSewSheet",
+     57,
+     0.006
+    ],
+    [
+     "CraftSheetRope",
+     34,
+     0.004
+    ],
+    [
+     "TanLeather",
+     28,
+     0.003
+    ],
+    [
+     "SheetMetalWeapon",
+     24,
+     0.003
+    ],
+    [
+     "SpinThreadFromWool",
+     24,
+     0.003
+    ]
+   ],
+   "items": [],
+   "actions": [
+    [
+     "ISHandcraftAction",
+     9444,
+     1.0
+    ]
+   ],
+   "modded_share": 0.009,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "cooking": {
+   "events": 7252,
+   "bouts": 2250,
+   "people": 888,
+   "share_of_players": 0.398,
+   "per_played_hour": 2.253,
+   "hours": [
+    297,
+    307,
+    243,
+    365,
+    308,
+    401,
+    327,
+    267,
+    211,
+    182,
+    263,
+    287,
+    279,
+    387,
+    301,
+    219,
+    303,
+    264,
+    273,
+    385,
+    460,
+    320,
+    351,
+    252
+   ],
+   "peak_hours": [
+    20,
+    5,
+    13,
+    19
+   ],
+   "needs": {
+    "hun": 0.12,
+    "thi": 0.05,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.079,
+   "rooms": [
+    [
+     "kitchen",
+     3056,
+     0.741
+    ],
+    [
+     "lobby",
+     478,
+     0.116
+    ],
+    [
+     "livingroom",
+     211,
+     0.051
+    ],
+    [
+     "garage",
+     106,
+     0.026
+    ],
+    [
+     "hall",
+     41,
+     0.01
+    ],
+    [
+     "bedroom",
+     35,
+     0.008
+    ]
+   ],
+   "rain": 0.086,
+   "temp": 14.2,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 75.0,
+   "seconds_each": 5.9,
+   "bout_actions": 1.0,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "clothing",
+     616,
+     0.282
+    ],
+    [
+     "vehicle",
+     206,
+     0.094
+    ],
+    [
+     "drink",
+     202,
+     0.092
+    ],
+    [
+     "eat",
+     182,
+     0.083
+    ],
+    [
+     "other",
+     155,
+     0.071
+    ],
+    [
+     "weapon",
+     105,
+     0.048
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     736,
+     0.331
+    ],
+    [
+     "eat",
+     536,
+     0.241
+    ],
+    [
+     "weapon",
+     99,
+     0.045
+    ],
+    [
+     "other",
+     98,
+     0.044
+    ],
+    [
+     "drink",
+     93,
+     0.042
+    ],
+    [
+     "cooking",
+     83,
+     0.037
+    ]
+   ],
+   "recipes": [
+    [
+     "OpenCannedFood",
+     702,
+     0.395
+    ],
+    [
+     "OpenJarOfFood",
+     196,
+     0.11
+    ],
+    [
+     "VFX_PrepareMinceMeat",
+     86,
+     0.048
+    ],
+    [
+     "OpenCannedFood2",
+     81,
+     0.046
+    ],
+    [
+     "SliceHead",
+     73,
+     0.041
+    ],
+    [
+     "OpenCannedFoodWithKnifeOrSharpStoneFlake",
+     69,
+     0.039
+    ],
+    [
+     "SliceFillet",
+     56,
+     0.031
+    ],
+    [
+     "Pierce_Chunk",
+     52,
+     0.029
+    ],
+    [
+     "churn_butter",
+     51,
+     0.029
+    ],
+    [
+     "Pierce_Block",
+     48,
+     0.027
+    ],
+    [
+     "VFX_PreparePatty",
+     35,
+     0.02
+    ],
+    [
+     "VFX_OpenSnackCakeBox",
+     31,
+     0.017
+    ]
+   ],
+   "items": [
+    [
+     "Base.Twigs",
+     33,
+     0.208
+    ],
+    [
+     "Base.CharcoalCrafted",
+     32,
+     0.201
+    ],
+    [
+     "Base.TreeBranch2",
+     32,
+     0.201
+    ],
+    [
+     "Base.Pinecone",
+     12,
+     0.075
+    ],
+    [
+     "Base.Splinters",
+     8,
+     0.05
+    ],
+    [
+     "Base.LargeBranch",
+     8,
+     0.05
+    ],
+    [
+     "Base.UnusableWood",
+     5,
+     0.031
+    ],
+    [
+     "Base.Log",
+     4,
+     0.025
+    ]
+   ],
+   "actions": [
+    [
+     "ISAddItemInRecipe",
+     4114,
+     0.567
+    ],
+    [
+     "ISHandcraftAction",
+     1779,
+     0.245
+    ],
+    [
+     "ISToggleStoveAction",
+     1140,
+     0.157
+    ],
+    [
+     "ISBBQAddFuel",
+     142,
+     0.02
+    ],
+    [
+     "ISBBQRemovePropaneTank",
+     29,
+     0.004
+    ],
+    [
+     "ISBBQToggle",
+     18,
+     0.002
+    ],
+    [
+     "ISBBQLightFromLiterature",
+     15,
+     0.002
+    ],
+    [
+     "ISBBQExtinguish",
+     7,
+     0.001
+    ]
+   ],
+   "modded_share": 0.039,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "medical": {
+   "events": 6930,
+   "bouts": 2623,
+   "people": 703,
+   "share_of_players": 0.315,
+   "per_played_hour": 2.153,
+   "hours": [
+    265,
+    288,
+    239,
+    283,
+    284,
+    267,
+    332,
+    292,
+    339,
+    373,
+    307,
+    322,
+    241,
+    317,
+    243,
+    256,
+    328,
+    370,
+    231,
+    271,
+    270,
+    295,
+    255,
+    262
+   ],
+   "peak_hours": [
+    9,
+    17,
+    8,
+    6
+   ],
+   "needs": {
+    "hun": 0.12,
+    "thi": 0.05,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 95.5
+   },
+   "outdoors": 0.441,
+   "rooms": [
+    [
+     "garage",
+     716,
+     0.235
+    ],
+    [
+     "kitchen",
+     600,
+     0.197
+    ],
+    [
+     "livingroom",
+     356,
+     0.117
+    ],
+    [
+     "hall",
+     284,
+     0.093
+    ],
+    [
+     "lobby",
+     178,
+     0.058
+    ],
+    [
+     "bedroom",
+     176,
+     0.058
+    ]
+   ],
+   "rain": 0.077,
+   "temp": 13.3,
+   "light": 0.84,
+   "others_near": 0.0,
+   "max_time": 112,
+   "seconds_each": 6.0,
+   "bout_actions": 2,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "clothing",
+     553,
+     0.216
+    ],
+    [
+     "cleaning",
+     492,
+     0.192
+    ],
+    [
+     "weapon",
+     300,
+     0.117
+    ],
+    [
+     "vehicle",
+     249,
+     0.097
+    ],
+    [
+     "other",
+     173,
+     0.068
+    ],
+    [
+     "eat",
+     114,
+     0.044
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     661,
+     0.259
+    ],
+    [
+     "cleaning",
+     544,
+     0.213
+    ],
+    [
+     "vehicle",
+     280,
+     0.11
+    ],
+    [
+     "weapon",
+     236,
+     0.092
+    ],
+    [
+     "other",
+     152,
+     0.06
+    ],
+    [
+     "drink",
+     77,
+     0.03
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.Bandage",
+     1454,
+     0.425
+    ],
+    [
+     "Base.RippedSheets",
+     490,
+     0.143
+    ],
+    [
+     "Base.AlcoholBandage",
+     471,
+     0.138
+    ],
+    [
+     "Base.Pills",
+     354,
+     0.104
+    ],
+    [
+     "Base.PillsBeta",
+     95,
+     0.028
+    ],
+    [
+     "Base.Bandaid",
+     72,
+     0.021
+    ],
+    [
+     "Base.PlantainCataplasm",
+     66,
+     0.019
+    ],
+    [
+     "Base.BandageDirty",
+     65,
+     0.019
+    ]
+   ],
+   "actions": [
+    [
+     "ISApplyBandage",
+     5314,
+     0.767
+    ],
+    [
+     "ISTakePillAction",
+     586,
+     0.085
+    ],
+    [
+     "ISDisinfect",
+     475,
+     0.069
+    ],
+    [
+     "ISRemoveGlass",
+     194,
+     0.028
+    ],
+    [
+     "ISStitch",
+     133,
+     0.019
+    ],
+    [
+     "ISSplint",
+     125,
+     0.018
+    ],
+    [
+     "ISPlantainCataplasm",
+     66,
+     0.01
+    ],
+    [
+     "ISComfreyCataplasm",
+     29,
+     0.004
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "eat": {
+   "events": 6496,
+   "bouts": 5712,
+   "people": 1638,
+   "share_of_players": 0.734,
+   "per_played_hour": 2.018,
+   "hours": [
+    264,
+    258,
+    218,
+    277,
+    243,
+    267,
+    257,
+    307,
+    254,
+    313,
+    286,
+    300,
+    275,
+    313,
+    290,
+    315,
+    229,
+    280,
+    278,
+    248,
+    271,
+    252,
+    268,
+    233
+   ],
+   "peak_hours": [
+    15,
+    9,
+    13,
+    7
+   ],
+   "needs": {
+    "hun": 0.17,
+    "thi": 0.05,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.337,
+   "rooms": [
+    [
+     "kitchen",
+     1351,
+     0.39
+    ],
+    [
+     "garage",
+     362,
+     0.104
+    ],
+    [
+     "livingroom",
+     261,
+     0.075
+    ],
+    [
+     "lobby",
+     188,
+     0.054
+    ],
+    [
+     "hall",
+     140,
+     0.04
+    ],
+    [
+     "bedroom",
+     117,
+     0.034
+    ]
+   ],
+   "rain": 0.072,
+   "temp": 13.1,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 290.0,
+   "seconds_each": 16.4,
+   "bout_actions": 1.0,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "clothing",
+     3448,
+     0.611
+    ],
+    [
+     "cooking",
+     536,
+     0.095
+    ],
+    [
+     "vehicle",
+     310,
+     0.055
+    ],
+    [
+     "weapon",
+     248,
+     0.044
+    ],
+    [
+     "other",
+     225,
+     0.04
+    ],
+    [
+     "drink",
+     148,
+     0.026
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     3206,
+     0.571
+    ],
+    [
+     "vehicle",
+     525,
+     0.094
+    ],
+    [
+     "weapon",
+     396,
+     0.071
+    ],
+    [
+     "other",
+     226,
+     0.04
+    ],
+    [
+     "cooking",
+     182,
+     0.032
+    ],
+    [
+     "drink",
+     174,
+     0.031
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.CigaretteSingle",
+     221,
+     0.034
+    ],
+    [
+     "Base.Crisps",
+     166,
+     0.026
+    ],
+    [
+     "Base.Crisps4",
+     145,
+     0.022
+    ],
+    [
+     "Base.Crisps3",
+     134,
+     0.021
+    ],
+    [
+     "Base.Crisps2",
+     115,
+     0.018
+    ],
+    [
+     "Base.BeefJerky",
+     115,
+     0.018
+    ],
+    [
+     "Base.Egg",
+     98,
+     0.015
+    ],
+    [
+     "Base.CompanionDogsDogMeat",
+     93,
+     0.014
+    ]
+   ],
+   "actions": [
+    [
+     "ISEatFoodAction",
+     6496,
+     1.0
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "build": {
+   "events": 5335,
+   "bouts": 2097,
+   "people": 592,
+   "share_of_players": 0.265,
+   "per_played_hour": 1.657,
+   "hours": [
+    286,
+    303,
+    237,
+    229,
+    250,
+    193,
+    217,
+    180,
+    240,
+    231,
+    217,
+    154,
+    181,
+    211,
+    181,
+    271,
+    268,
+    235,
+    235,
+    190,
+    179,
+    175,
+    196,
+    276
+   ],
+   "peak_hours": [
+    1,
+    0,
+    23,
+    15
+   ],
+   "needs": {
+    "hun": 0.15,
+    "thi": 0.05,
+    "fat": 0,
+    "endu": 1,
+    "hp": 94.89
+   },
+   "outdoors": 0.43,
+   "rooms": [
+    [
+     "livingroom",
+     334,
+     0.138
+    ],
+    [
+     "bedroom",
+     204,
+     0.084
+    ],
+    [
+     "hall",
+     179,
+     0.074
+    ],
+    [
+     "kitchen",
+     162,
+     0.067
+    ],
+    [
+     "gunstorestorage",
+     155,
+     0.064
+    ],
+    [
+     "bathroom",
+     130,
+     0.054
+    ]
+   ],
+   "rain": 0.082,
+   "temp": 12.9,
+   "light": 0.83,
+   "others_near": 0,
+   "max_time": 100.0,
+   "seconds_each": 11.8,
+   "bout_actions": 1,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "weapon",
+     916,
+     0.444
+    ],
+    [
+     "clothing",
+     248,
+     0.12
+    ],
+    [
+     "vehicle",
+     242,
+     0.117
+    ],
+    [
+     "other",
+     139,
+     0.067
+    ],
+    [
+     "power",
+     85,
+     0.041
+    ],
+    [
+     "build",
+     56,
+     0.027
+    ]
+   ],
+   "after": [
+    [
+     "weapon",
+     679,
+     0.331
+    ],
+    [
+     "clothing",
+     378,
+     0.184
+    ],
+    [
+     "vehicle",
+     291,
+     0.142
+    ],
+    [
+     "other",
+     159,
+     0.078
+    ],
+    [
+     "power",
+     72,
+     0.035
+    ],
+    [
+     "build",
+     56,
+     0.027
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.carpentry_01_16",
+     214,
+     0.111
+    ],
+    [
+     "Base.Moveable",
+     141,
+     0.073
+    ],
+    [
+     "Base.HandShovel",
+     101,
+     0.052
+    ],
+    [
+     "Base.Shovel",
+     73,
+     0.038
+    ],
+    [
+     "Base.lighting_outdoor_01_49",
+     31,
+     0.016
+    ],
+    [
+     "Base.location_military_generic_01_8",
+     31,
+     0.016
+    ],
+    [
+     "Base.vegetation_farm_01_12",
+     30,
+     0.016
+    ],
+    [
+     "Base.Mov_LightGreenBarrel",
+     26,
+     0.014
+    ]
+   ],
+   "actions": [
+    [
+     "ISMoveablesAction",
+     4963,
+     0.93
+    ],
+    [
+     "ISShovelAction",
+     206,
+     0.039
+    ],
+    [
+     "ISShovelGround",
+     116,
+     0.022
+    ],
+    [
+     "ISPlumbItem",
+     48,
+     0.009
+    ],
+    [
+     "ISFillGrave",
+     2,
+     0.0
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "drink": {
+   "events": 5208,
+   "bouts": 3831,
+   "people": 1365,
+   "share_of_players": 0.612,
+   "per_played_hour": 1.618,
+   "hours": [
+    238,
+    197,
+    198,
+    204,
+    208,
+    201,
+    197,
+    225,
+    174,
+    215,
+    205,
+    179,
+    235,
+    221,
+    211,
+    258,
+    192,
+    274,
+    190,
+    230,
+    259,
+    233,
+    219,
+    245
+   ],
+   "peak_hours": [
+    17,
+    20,
+    15,
+    23
+   ],
+   "needs": {
+    "hun": 0.12,
+    "thi": 0.07,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.403,
+   "rooms": [
+    [
+     "kitchen",
+     808,
+     0.318
+    ],
+    [
+     "bathroom",
+     717,
+     0.282
+    ],
+    [
+     "hall",
+     130,
+     0.051
+    ],
+    [
+     "office",
+     111,
+     0.044
+    ],
+    [
+     "garage",
+     99,
+     0.039
+    ],
+    [
+     "livingroom",
+     95,
+     0.037
+    ]
+   ],
+   "rain": 0.073,
+   "temp": 14.0,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 130.0,
+   "seconds_each": 6.2,
+   "bout_actions": 1,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "clothing",
+     1318,
+     0.352
+    ],
+    [
+     "vehicle",
+     405,
+     0.108
+    ],
+    [
+     "weapon",
+     337,
+     0.09
+    ],
+    [
+     "other",
+     323,
+     0.086
+    ],
+    [
+     "cleaning",
+     190,
+     0.051
+    ],
+    [
+     "eat",
+     174,
+     0.046
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     1095,
+     0.292
+    ],
+    [
+     "weapon",
+     456,
+     0.122
+    ],
+    [
+     "vehicle",
+     456,
+     0.122
+    ],
+    [
+     "cleaning",
+     302,
+     0.081
+    ],
+    [
+     "other",
+     233,
+     0.062
+    ],
+    [
+     "cooking",
+     202,
+     0.054
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.WaterBottle",
+     1144,
+     0.258
+    ],
+    [
+     "Base.CanteenMilitary",
+     480,
+     0.108
+    ],
+    [
+     "Base.CanteenCowboy",
+     469,
+     0.106
+    ],
+    [
+     "Base.Bucket",
+     262,
+     0.059
+    ],
+    [
+     "Base.Canteen",
+     253,
+     0.057
+    ],
+    [
+     "ESHF.GugaBackpack_T3",
+     215,
+     0.048
+    ],
+    [
+     "Base.CanteenMilitaryFull",
+     134,
+     0.03
+    ],
+    [
+     "Base.Pot",
+     109,
+     0.025
+    ]
+   ],
+   "actions": [
+    [
+     "ISTakeWaterAction",
+     4030,
+     0.774
+    ],
+    [
+     "ISDrinkFluidAction",
+     1090,
+     0.209
+    ],
+    [
+     "ZombitaRVTakeWater",
+     88,
+     0.017
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "sleep": {
+   "events": 5192,
+   "bouts": 4805,
+   "people": 945,
+   "share_of_players": 0.424,
+   "per_played_hour": 1.613,
+   "hours": [
+    245,
+    238,
+    229,
+    244,
+    218,
+    174,
+    169,
+    197,
+    213,
+    233,
+    201,
+    205,
+    163,
+    196,
+    190,
+    202,
+    182,
+    286,
+    270,
+    232,
+    232,
+    181,
+    238,
+    254
+   ],
+   "peak_hours": [
+    17,
+    18,
+    23,
+    0
+   ],
+   "needs": {
+    "hun": 0.14,
+    "thi": 0.06,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.592,
+   "rooms": [
+    [
+     "garage",
+     374,
+     0.202
+    ],
+    [
+     "livingroom",
+     229,
+     0.123
+    ],
+    [
+     "kitchen",
+     218,
+     0.117
+    ],
+    [
+     "warehouse",
+     132,
+     0.071
+    ],
+    [
+     "bedroom",
+     130,
+     0.07
+    ],
+    [
+     "diningroom",
+     53,
+     0.029
+    ]
+   ],
+   "rain": 0.095,
+   "temp": 11.4,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 1,
+   "seconds_each": 25.9,
+   "bout_actions": 1,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "weapon",
+     2562,
+     0.536
+    ],
+    [
+     "other",
+     488,
+     0.102
+    ],
+    [
+     "read",
+     324,
+     0.068
+    ],
+    [
+     "clothing",
+     255,
+     0.053
+    ],
+    [
+     "vehicle",
+     169,
+     0.035
+    ],
+    [
+     "smithing",
+     146,
+     0.031
+    ]
+   ],
+   "after": [
+    [
+     "weapon",
+     1776,
+     0.375
+    ],
+    [
+     "vehicle",
+     885,
+     0.187
+    ],
+    [
+     "clothing",
+     640,
+     0.135
+    ],
+    [
+     "other",
+     314,
+     0.066
+    ],
+    [
+     "read",
+     207,
+     0.044
+    ],
+    [
+     "smithing",
+     152,
+     0.032
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.Screwdriver",
+     388,
+     0.129
+    ],
+    [
+     "Base.Ratchet",
+     381,
+     0.127
+    ],
+    [
+     "Base.Wrench",
+     264,
+     0.088
+    ],
+    [
+     "Base.BlowTorch",
+     242,
+     0.081
+    ],
+    [
+     "Base.LugWrench",
+     119,
+     0.04
+    ],
+    [
+     "Base.BaseballBat",
+     94,
+     0.031
+    ],
+    [
+     "ZMW.BaseballBatBarbedWire",
+     90,
+     0.03
+    ],
+    [
+     "Base.Multitool",
+     79,
+     0.026
+    ]
+   ],
+   "actions": [
+    [
+     "P4RestoreAction",
+     2487,
+     0.479
+    ],
+    [
+     "P4RestoreFloorAction",
+     2124,
+     0.409
+    ],
+    [
+     "ISRestAction",
+     581,
+     0.112
+    ]
+   ],
+   "modded_share": 0.888,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "power": {
+   "events": 4253,
+   "bouts": 2830,
+   "people": 992,
+   "share_of_players": 0.445,
+   "per_played_hour": 1.321,
+   "hours": [
+    211,
+    218,
+    199,
+    245,
+    267,
+    196,
+    204,
+    160,
+    138,
+    218,
+    128,
+    124,
+    140,
+    134,
+    134,
+    172,
+    148,
+    99,
+    139,
+    117,
+    170,
+    236,
+    227,
+    229
+   ],
+   "peak_hours": [
+    4,
+    3,
+    21,
+    23
+   ],
+   "needs": {
+    "hun": 0.13,
+    "thi": 0.05,
+    "fat": 0,
+    "endu": 1,
+    "hp": 100
+   },
+   "outdoors": 0.398,
+   "rooms": [
+    [
+     "bedroom",
+     193,
+     0.14
+    ],
+    [
+     "livingroom",
+     182,
+     0.132
+    ],
+    [
+     "bathroom",
+     145,
+     0.105
+    ],
+    [
+     "kitchen",
+     140,
+     0.102
+    ],
+    [
+     "hall",
+     104,
+     0.075
+    ],
+    [
+     "garagestorage",
+     74,
+     0.054
+    ]
+   ],
+   "rain": 0.082,
+   "temp": 10.8,
+   "light": 0.82,
+   "others_near": 0,
+   "max_time": 30,
+   "seconds_each": 13.6,
+   "bout_actions": 1.0,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "vehicle",
+     705,
+     0.256
+    ],
+    [
+     "clothing",
+     420,
+     0.153
+    ],
+    [
+     "fuel",
+     410,
+     0.149
+    ],
+    [
+     "weapon",
+     336,
+     0.122
+    ],
+    [
+     "other",
+     258,
+     0.094
+    ],
+    [
+     "build",
+     72,
+     0.026
+    ]
+   ],
+   "after": [
+    [
+     "vehicle",
+     786,
+     0.286
+    ],
+    [
+     "weapon",
+     566,
+     0.206
+    ],
+    [
+     "clothing",
+     422,
+     0.154
+    ],
+    [
+     "other",
+     193,
+     0.07
+    ],
+    [
+     "fuel",
+     103,
+     0.037
+    ],
+    [
+     "build",
+     85,
+     0.031
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.LightBulb",
+     17,
+     0.5
+    ],
+    [
+     "CandleCollection.AmethystIrisCandle",
+     5,
+     0.147
+    ],
+    [
+     "CandleCollection.BasiliskGardenCandleLit",
+     4,
+     0.118
+    ],
+    [
+     "Base.LightBulbGreen",
+     2,
+     0.059
+    ],
+    [
+     "CandleCollection.CelestialPegasusCandle",
+     2,
+     0.059
+    ],
+    [
+     "Base.LightBulbPink",
+     1,
+     0.029
+    ],
+    [
+     "Base.WaterDispenserBottle",
+     1,
+     0.029
+    ],
+    [
+     "Base.LightBulbRed",
+     1,
+     0.029
+    ]
+   ],
+   "actions": [
+    [
+     "ISToggleLightAction",
+     1844,
+     0.434
+    ],
+    [
+     "ISActivateGenerator",
+     1784,
+     0.419
+    ],
+    [
+     "ISTakeGenerator",
+     207,
+     0.049
+    ],
+    [
+     "ISPlugGenerator",
+     151,
+     0.036
+    ],
+    [
+     "ISB42QOLLynxFlashlightBatteryAction",
+     123,
+     0.029
+    ],
+    [
+     "ISLightActions",
+     67,
+     0.016
+    ],
+    [
+     "ISDeviceBatteryAction",
+     22,
+     0.005
+    ],
+    [
+     "ISActivateCarBatteryChargerAction",
+     13,
+     0.003
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "craft": {
+   "events": 3957,
+   "bouts": 528,
+   "people": 189,
+   "share_of_players": 0.085,
+   "per_played_hour": 1.229,
+   "hours": [
+    90,
+    117,
+    137,
+    298,
+    259,
+    331,
+    316,
+    314,
+    219,
+    174,
+    142,
+    50,
+    102,
+    78,
+    96,
+    153,
+    321,
+    238,
+    38,
+    29,
+    162,
+    146,
+    83,
+    64
+   ],
+   "peak_hours": [
+    5,
+    16,
+    6,
+    7
+   ],
+   "needs": {
+    "hun": 0.11,
+    "thi": 0.05,
+    "fat": 0,
+    "endu": 1,
+    "hp": 100
+   },
+   "outdoors": 0.176,
+   "rooms": [
+    [
+     "bedroom",
+     506,
+     0.211
+    ],
+    [
+     "livingroom",
+     441,
+     0.184
+    ],
+    [
+     "storage",
+     354,
+     0.147
+    ],
+    [
+     "closet",
+     264,
+     0.11
+    ],
+    [
+     "kidsbedroom",
+     172,
+     0.072
+    ],
+    [
+     "kitchen",
+     144,
+     0.06
+    ]
+   ],
+   "rain": 0.07,
+   "temp": 8.8,
+   "light": 0.83,
+   "others_near": 0,
+   "max_time": 126,
+   "seconds_each": 5.0,
+   "bout_actions": 1.0,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "weapon",
+     294,
+     0.563
+    ],
+    [
+     "clothing",
+     48,
+     0.092
+    ],
+    [
+     "craft_tailoring",
+     47,
+     0.09
+    ],
+    [
+     "other",
+     22,
+     0.042
+    ],
+    [
+     "vehicle",
+     20,
+     0.038
+    ],
+    [
+     "cleaning",
+     19,
+     0.036
+    ]
+   ],
+   "after": [
+    [
+     "weapon",
+     235,
+     0.455
+    ],
+    [
+     "clothing",
+     53,
+     0.103
+    ],
+    [
+     "other",
+     43,
+     0.083
+    ],
+    [
+     "craft_tailoring",
+     39,
+     0.076
+    ],
+    [
+     "vehicle",
+     32,
+     0.062
+    ],
+    [
+     "cleaning",
+     20,
+     0.039
+    ]
+   ],
+   "recipes": [],
+   "items": [],
+   "actions": [
+    [
+     "ISRepairClothing",
+     2337,
+     0.591
+    ],
+    [
+     "ISRemovePatch",
+     1302,
+     0.329
+    ],
+    [
+     "ISUpgradeWeapon",
+     222,
+     0.056
+    ],
+    [
+     "ISRemoveWeaponUpgrade",
+     96,
+     0.024
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "craft_mechanics": {
+   "events": 3342,
+   "bouts": 1148,
+   "people": 535,
+   "share_of_players": 0.24,
+   "per_played_hour": 1.038,
+   "hours": [
+    151,
+    130,
+    81,
+    94,
+    128,
+    86,
+    116,
+    179,
+    148,
+    127,
+    120,
+    195,
+    73,
+    81,
+    151,
+    202,
+    172,
+    196,
+    318,
+    77,
+    66,
+    107,
+    193,
+    151
+   ],
+   "peak_hours": [
+    18,
+    15,
+    17,
+    11
+   ],
+   "needs": {
+    "hun": 0.13,
+    "thi": 0.06,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.384,
+   "rooms": [
+    [
+     "livingroom",
+     306,
+     0.164
+    ],
+    [
+     "hall",
+     199,
+     0.107
+    ],
+    [
+     "farmstorage",
+     189,
+     0.101
+    ],
+    [
+     "bedroom",
+     181,
+     0.097
+    ],
+    [
+     "kitchen",
+     161,
+     0.086
+    ],
+    [
+     "garage",
+     131,
+     0.07
+    ]
+   ],
+   "rain": 0.071,
+   "temp": 10.2,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 255.0,
+   "seconds_each": 8.4,
+   "bout_actions": 1.0,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "vehicle",
+     342,
+     0.304
+    ],
+    [
+     "weapon",
+     149,
+     0.133
+    ],
+    [
+     "clothing",
+     140,
+     0.125
+    ],
+    [
+     "other",
+     140,
+     0.125
+    ],
+    [
+     "sleep",
+     95,
+     0.085
+    ],
+    [
+     "ammo_making",
+     25,
+     0.022
+    ]
+   ],
+   "after": [
+    [
+     "vehicle",
+     328,
+     0.291
+    ],
+    [
+     "weapon",
+     155,
+     0.137
+    ],
+    [
+     "clothing",
+     116,
+     0.103
+    ],
+    [
+     "other",
+     116,
+     0.103
+    ],
+    [
+     "sleep",
+     105,
+     0.093
+    ],
+    [
+     "ammo_making",
+     59,
+     0.052
+    ]
+   ],
+   "recipes": [
+    [
+     "DismantleElectronics",
+     1582,
+     0.473
+    ],
+    [
+     "Place12BoxesInCarton",
+     276,
+     0.083
+    ],
+    [
+     "InsertBattery",
+     214,
+     0.064
+    ],
+    [
+     "DismantleElectronicsDevice",
+     149,
+     0.045
+    ],
+    [
+     "MakeEnginePartsElec",
+     117,
+     0.035
+    ],
+    [
+     "RemoveBattery",
+     114,
+     0.034
+    ],
+    [
+     "damnCraftDismantleTire",
+     104,
+     0.031
+    ],
+    [
+     "damnCraftDismantleTireVanilla",
+     99,
+     0.03
+    ],
+    [
+     "damnCraftRepairTire",
+     99,
+     0.03
+    ],
+    [
+     "OpenCarton12",
+     84,
+     0.025
+    ],
+    [
+     "damnCraftMakeLargeVehicleHinge",
+     67,
+     0.02
+    ],
+    [
+     "CutUpTire",
+     65,
+     0.019
+    ]
+   ],
+   "items": [],
+   "actions": [
+    [
+     "ISHandcraftAction",
+     3342,
+     1.0
+    ]
+   ],
+   "modded_share": 0.138,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "fletching": {
+   "events": 3340,
+   "bouts": 287,
+   "people": 147,
+   "share_of_players": 0.066,
+   "per_played_hour": 1.038,
+   "hours": [
+    224,
+    248,
+    187,
+    165,
+    142,
+    192,
+    141,
+    155,
+    88,
+    82,
+    87,
+    137,
+    94,
+    94,
+    90,
+    141,
+    136,
+    99,
+    109,
+    135,
+    123,
+    146,
+    123,
+    202
+   ],
+   "peak_hours": [
+    1,
+    0,
+    23,
+    5
+   ],
+   "needs": {
+    "hun": 0.09,
+    "thi": 0.05,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.244,
+   "rooms": [
+    [
+     "livingroom",
+     294,
+     0.356
+    ],
+    [
+     "hall",
+     151,
+     0.183
+    ],
+    [
+     "bedroom",
+     123,
+     0.149
+    ],
+    [
+     "laundry",
+     66,
+     0.08
+    ],
+    [
+     "barstorage",
+     48,
+     0.058
+    ],
+    [
+     "bar",
+     40,
+     0.048
+    ]
+   ],
+   "rain": 0.053,
+   "temp": 15.5,
+   "light": 0.81,
+   "others_near": 0.0,
+   "max_time": 550.0,
+   "seconds_each": 11.2,
+   "bout_actions": 3,
+   "bout_minutes": 0.2,
+   "before": [
+    [
+     "craft_woodwork",
+     50,
+     0.18
+    ],
+    [
+     "clothing",
+     38,
+     0.137
+    ],
+    [
+     "archery_shot",
+     32,
+     0.115
+    ],
+    [
+     "weapon",
+     27,
+     0.097
+    ],
+    [
+     "ammo_making",
+     26,
+     0.094
+    ],
+    [
+     "vehicle",
+     22,
+     0.079
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     40,
+     0.145
+    ],
+    [
+     "sleep",
+     38,
+     0.138
+    ],
+    [
+     "weapon",
+     37,
+     0.135
+    ],
+    [
+     "vehicle",
+     31,
+     0.113
+    ],
+    [
+     "archery_shot",
+     26,
+     0.095
+    ],
+    [
+     "other",
+     23,
+     0.084
+    ]
+   ],
+   "recipes": [
+    [
+     "ZBW_CarveWoodenArrows",
+     2686,
+     0.804
+    ],
+    [
+     "ZBW_OpenArrowWoodBundle",
+     233,
+     0.07
+    ],
+    [
+     "ZBW_PackArrowWoodBundle",
+     209,
+     0.063
+    ],
+    [
+     "ZBW_OpenArrowSteelBundle",
+     65,
+     0.019
+    ],
+    [
+     "ZBW_PackArrowSteelBundle",
+     54,
+     0.016
+    ],
+    [
+     "ZBW_FileScrapArrowhead",
+     40,
+     0.012
+    ],
+    [
+     "BoltBat",
+     22,
+     0.007
+    ],
+    [
+     "ZBW_TwistBowstringTwine",
+     14,
+     0.004
+    ],
+    [
+     "ZBW_CarveArrowShafts",
+     10,
+     0.003
+    ],
+    [
+     "ZBW_SewHandStraps",
+     3,
+     0.001
+    ],
+    [
+     "ZBW_TwistBowstringSinew",
+     2,
+     0.001
+    ],
+    [
+     "ZBW_CarveLongbow",
+     1,
+     0.0
+    ]
+   ],
+   "items": [],
+   "actions": [
+    [
+     "ISHandcraftAction",
+     3340,
+     1.0
+    ]
+   ],
+   "modded_share": 0.993,
+   "enough_data": false,
+   "more_days_needed": 1
+  },
+  "door": {
+   "events": 3227,
+   "bouts": 2168,
+   "people": 897,
+   "share_of_players": 0.402,
+   "per_played_hour": 1.002,
+   "hours": [
+    133,
+    151,
+    123,
+    100,
+    115,
+    132,
+    128,
+    126,
+    112,
+    125,
+    135,
+    102,
+    145,
+    128,
+    135,
+    155,
+    136,
+    131,
+    158,
+    114,
+    146,
+    133,
+    186,
+    178
+   ],
+   "peak_hours": [
+    22,
+    23,
+    18,
+    15
+   ],
+   "needs": {
+    "hun": 0.12,
+    "thi": 0.05,
+    "fat": 0,
+    "endu": 1,
+    "hp": 100
+   },
+   "outdoors": 0.381,
+   "rooms": [
+    [
+     "livingroom",
+     261,
+     0.167
+    ],
+    [
+     "bedroom",
+     249,
+     0.159
+    ],
+    [
+     "bathroom",
+     186,
+     0.119
+    ],
+    [
+     "hall",
+     185,
+     0.118
+    ],
+    [
+     "kitchen",
+     135,
+     0.086
+    ],
+    [
+     "garagestorage",
+     50,
+     0.032
+    ]
+   ],
+   "rain": 0.082,
+   "temp": 11.8,
+   "light": 0.83,
+   "others_near": 0,
+   "max_time": 1,
+   "seconds_each": 5.5,
+   "bout_actions": 1.0,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "vehicle",
+     484,
+     0.229
+    ],
+    [
+     "weapon",
+     354,
+     0.167
+    ],
+    [
+     "clothing",
+     328,
+     0.155
+    ],
+    [
+     "other",
+     232,
+     0.11
+    ],
+    [
+     "read",
+     76,
+     0.036
+    ],
+    [
+     "power",
+     66,
+     0.031
+    ]
+   ],
+   "after": [
+    [
+     "vehicle",
+     508,
+     0.242
+    ],
+    [
+     "weapon",
+     345,
+     0.165
+    ],
+    [
+     "clothing",
+     335,
+     0.16
+    ],
+    [
+     "other",
+     236,
+     0.113
+    ],
+    [
+     "read",
+     79,
+     0.038
+    ],
+    [
+     "drink",
+     76,
+     0.036
+    ]
+   ],
+   "recipes": [],
+   "items": [],
+   "actions": [
+    [
+     "ISOpenCloseDoor",
+     1809,
+     0.561
+    ],
+    [
+     "ISOpenCloseWindow",
+     618,
+     0.192
+    ],
+    [
+     "ISOpenCloseCurtain",
+     304,
+     0.094
+    ],
+    [
+     "ISLockDoors",
+     237,
+     0.073
+    ],
+    [
+     "ISSmashWindow",
+     155,
+     0.048
+    ],
+    [
+     "ISPadlockByCodeAction",
+     62,
+     0.019
+    ],
+    [
+     "ISLockDoor",
+     39,
+     0.012
+    ],
+    [
+     "ISThrowCorpseThroughWindow",
+     3,
+     0.001
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "craft_other": {
+   "events": 2308,
+   "bouts": 1102,
+   "people": 486,
+   "share_of_players": 0.218,
+   "per_played_hour": 0.717,
+   "hours": [
+    86,
+    99,
+    91,
+    115,
+    102,
+    80,
+    101,
+    55,
+    113,
+    106,
+    110,
+    131,
+    62,
+    86,
+    106,
+    94,
+    96,
+    99,
+    145,
+    71,
+    105,
+    106,
+    77,
+    72
+   ],
+   "peak_hours": [
+    18,
+    11,
+    3,
+    8
+   ],
+   "needs": {
+    "hun": 0.13,
+    "thi": 0.06,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.361,
+   "rooms": [
+    [
+     "kitchen",
+     283,
+     0.271
+    ],
+    [
+     "garagestorage",
+     83,
+     0.08
+    ],
+    [
+     "garage",
+     79,
+     0.076
+    ],
+    [
+     "bedroom",
+     70,
+     0.067
+    ],
+    [
+     "empty",
+     68,
+     0.065
+    ],
+    [
+     "livingroom",
+     65,
+     0.062
+    ]
+   ],
+   "rain": 0.057,
+   "temp": 15.5,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 500.0,
+   "seconds_each": 22.1,
+   "bout_actions": 1.0,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "vehicle",
+     163,
+     0.151
+    ],
+    [
+     "smithing",
+     142,
+     0.132
+    ],
+    [
+     "other",
+     110,
+     0.102
+    ],
+    [
+     "clothing",
+     81,
+     0.075
+    ],
+    [
+     "cooking",
+     67,
+     0.062
+    ],
+    [
+     "drink",
+     57,
+     0.053
+    ]
+   ],
+   "after": [
+    [
+     "vehicle",
+     209,
+     0.194
+    ],
+    [
+     "other",
+     139,
+     0.129
+    ],
+    [
+     "weapon",
+     136,
+     0.126
+    ],
+    [
+     "clothing",
+     84,
+     0.078
+    ],
+    [
+     "sleep",
+     72,
+     0.067
+    ],
+    [
+     "smithing",
+     59,
+     0.055
+    ]
+   ],
+   "recipes": [
+    [
+     "CollectSeeds",
+     219,
+     0.095
+    ],
+    [
+     "CutUpBelt",
+     130,
+     0.056
+    ],
+    [
+     "ScratchTicket",
+     86,
+     0.037
+    ],
+    [
+     "MakeSharpFlintFlake",
+     76,
+     0.033
+    ],
+    [
+     "CraftTwine",
+     73,
+     0.032
+    ],
+    [
+     "BreakGlass",
+     69,
+     0.03
+    ],
+    [
+     "DismantleLongImplement",
+     62,
+     0.027
+    ],
+    [
+     "AssembleBlade",
+     54,
+     0.023
+    ],
+    [
+     "unstack_items",
+     40,
+     0.017
+    ],
+    [
+     "CollectSunflowerSeeds",
+     40,
+     0.017
+    ],
+    [
+     "AssembleLongImplement",
+     37,
+     0.016
+    ],
+    [
+     "CanReinforceLongWeapon",
+     37,
+     0.016
+    ]
+   ],
+   "items": [],
+   "actions": [
+    [
+     "ISHandcraftAction",
+     2308,
+     1.0
+    ]
+   ],
+   "modded_share": 0.097,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "farm": {
+   "events": 2268,
+   "bouts": 455,
+   "people": 111,
+   "share_of_players": 0.05,
+   "per_played_hour": 0.705,
+   "hours": [
+    184,
+    70,
+    48,
+    80,
+    112,
+    138,
+    113,
+    30,
+    27,
+    28,
+    79,
+    59,
+    47,
+    89,
+    109,
+    130,
+    92,
+    62,
+    114,
+    186,
+    178,
+    66,
+    74,
+    153
+   ],
+   "peak_hours": [
+    19,
+    0,
+    20,
+    23
+   ],
+   "needs": {
+    "hun": 0.13,
+    "thi": 0.04,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.998,
+   "rooms": [
+    [
+     "greenhouse",
+     5,
+     1.0
+    ]
+   ],
+   "rain": 0.082,
+   "temp": 13.6,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 100.0,
+   "seconds_each": 4.5,
+   "bout_actions": 2,
+   "bout_minutes": 0.1,
+   "before": [
+    [
+     "weapon",
+     349,
+     0.776
+    ],
+    [
+     "drink",
+     20,
+     0.044
+    ],
+    [
+     "craft_packing",
+     14,
+     0.031
+    ],
+    [
+     "clothing",
+     10,
+     0.022
+    ],
+    [
+     "build",
+     10,
+     0.022
+    ],
+    [
+     "other",
+     8,
+     0.018
+    ]
+   ],
+   "after": [
+    [
+     "weapon",
+     253,
+     0.566
+    ],
+    [
+     "clothing",
+     51,
+     0.114
+    ],
+    [
+     "drink",
+     30,
+     0.067
+    ],
+    [
+     "other",
+     22,
+     0.049
+    ],
+    [
+     "vehicle",
+     14,
+     0.031
+    ],
+    [
+     "craft_packing",
+     8,
+     0.018
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.HandShovel",
+     314,
+     0.201
+    ],
+    [
+     "Base.Scythe",
+     274,
+     0.175
+    ],
+    [
+     "Base.Bucket",
+     157,
+     0.1
+    ],
+    [
+     "Base.EmptySandbag",
+     123,
+     0.079
+    ],
+    [
+     "ZMW.GardenScythe",
+     87,
+     0.056
+    ],
+    [
+     "Base.Shovel",
+     80,
+     0.051
+    ],
+    [
+     "Base.GardenFork_Forged",
+     70,
+     0.045
+    ],
+    [
+     "Base.GardenHoeForged",
+     57,
+     0.036
+    ]
+   ],
+   "actions": [
+    [
+     "ISPlowAction",
+     678,
+     0.299
+    ],
+    [
+     "ISSeedActionNew",
+     467,
+     0.206
+    ],
+    [
+     "ISScything",
+     368,
+     0.162
+    ],
+    [
+     "ISWaterPlantAction",
+     332,
+     0.146
+    ],
+    [
+     "ISHarvestPlantAction",
+     220,
+     0.097
+    ],
+    [
+     "ISGetCompost",
+     124,
+     0.055
+    ],
+    [
+     "ISFertilizeAction",
+     73,
+     0.032
+    ],
+    [
+     "ISAddCompost",
+     6,
+     0.003
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "craft_packing": {
+   "events": 1566,
+   "bouts": 969,
+   "people": 562,
+   "share_of_players": 0.252,
+   "per_played_hour": 0.486,
+   "hours": [
+    58,
+    109,
+    53,
+    74,
+    60,
+    66,
+    36,
+    68,
+    45,
+    39,
+    78,
+    40,
+    84,
+    98,
+    68,
+    108,
+    63,
+    46,
+    60,
+    54,
+    87,
+    55,
+    73,
+    44
+   ],
+   "peak_hours": [
+    1,
+    15,
+    13,
+    20
+   ],
+   "needs": {
+    "hun": 0.13,
+    "thi": 0.05,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.418,
+   "rooms": [
+    [
+     "bedroom",
+     170,
+     0.228
+    ],
+    [
+     "kitchen",
+     156,
+     0.209
+    ],
+    [
+     "livingroom",
+     108,
+     0.145
+    ],
+    [
+     "garage",
+     52,
+     0.07
+    ],
+    [
+     "hall",
+     34,
+     0.046
+    ],
+    [
+     "garagestorage",
+     26,
+     0.035
+    ]
+   ],
+   "rain": 0.094,
+   "temp": 13.5,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 75.0,
+   "seconds_each": 9.5,
+   "bout_actions": 1,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "clothing",
+     168,
+     0.179
+    ],
+    [
+     "vehicle",
+     146,
+     0.155
+    ],
+    [
+     "weapon",
+     120,
+     0.128
+    ],
+    [
+     "other",
+     76,
+     0.081
+    ],
+    [
+     "read",
+     50,
+     0.053
+    ],
+    [
+     "sleep",
+     41,
+     0.044
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     286,
+     0.298
+    ],
+    [
+     "weapon",
+     112,
+     0.117
+    ],
+    [
+     "eat",
+     105,
+     0.109
+    ],
+    [
+     "vehicle",
+     78,
+     0.081
+    ],
+    [
+     "sleep",
+     73,
+     0.076
+    ],
+    [
+     "other",
+     70,
+     0.073
+    ]
+   ],
+   "recipes": [
+    [
+     "TakeACigarette",
+     215,
+     0.137
+    ],
+    [
+     "RemoveGasMaskFilter",
+     169,
+     0.108
+    ],
+    [
+     "TakeAGarbageBag",
+     155,
+     0.099
+    ],
+    [
+     "OpenBox100",
+     125,
+     0.08
+    ],
+    [
+     "PlaceInBox",
+     110,
+     0.07
+    ],
+    [
+     "Open Spiffo Box",
+     84,
+     0.054
+    ],
+    [
+     "PutFilterOnGasMask",
+     68,
+     0.043
+    ],
+    [
+     "MakeStake",
+     64,
+     0.041
+    ],
+    [
+     "EmptySack",
+     62,
+     0.04
+    ],
+    [
+     "UnpackBox12",
+     52,
+     0.033
+    ],
+    [
+     "RemoveRespiratorFilters",
+     46,
+     0.029
+    ],
+    [
+     "UnpackSetOfBooks",
+     32,
+     0.02
+    ]
+   ],
+   "items": [],
+   "actions": [
+    [
+     "ISHandcraftAction",
+     1566,
+     1.0
+    ]
+   ],
+   "modded_share": 0.06,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "animal_care": {
+   "events": 1408,
+   "bouts": 850,
+   "people": 260,
+   "share_of_players": 0.117,
+   "per_played_hour": 0.437,
+   "hours": [
+    85,
+    60,
+    53,
+    81,
+    32,
+    46,
+    64,
+    39,
+    59,
+    54,
+    35,
+    47,
+    43,
+    70,
+    72,
+    91,
+    69,
+    63,
+    40,
+    42,
+    50,
+    68,
+    64,
+    81
+   ],
+   "peak_hours": [
+    15,
+    0,
+    3,
+    23
+   ],
+   "needs": {
+    "hun": 0.12,
+    "thi": 0.05,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.851,
+   "rooms": [
+    [
+     "barn",
+     90,
+     0.6
+    ],
+    [
+     "lobby",
+     21,
+     0.14
+    ],
+    [
+     "garagestorage",
+     15,
+     0.1
+    ],
+    [
+     "hall",
+     6,
+     0.04
+    ],
+    [
+     "bedroom",
+     4,
+     0.027
+    ],
+    [
+     "chickencoop",
+     3,
+     0.02
+    ]
+   ],
+   "rain": 0.054,
+   "temp": 13.1,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 30,
+   "seconds_each": 31.5,
+   "bout_actions": 1.0,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "weapon",
+     255,
+     0.303
+    ],
+    [
+     "clothing",
+     188,
+     0.223
+    ],
+    [
+     "vehicle",
+     142,
+     0.169
+    ],
+    [
+     "fluid",
+     62,
+     0.074
+    ],
+    [
+     "drink",
+     34,
+     0.04
+    ],
+    [
+     "other",
+     22,
+     0.026
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     271,
+     0.323
+    ],
+    [
+     "weapon",
+     186,
+     0.222
+    ],
+    [
+     "vehicle",
+     151,
+     0.18
+    ],
+    [
+     "fluid",
+     62,
+     0.074
+    ],
+    [
+     "door",
+     30,
+     0.036
+    ],
+    [
+     "other",
+     24,
+     0.029
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.WaterBottle",
+     63,
+     0.394
+    ],
+    [
+     "Base.HayTuft",
+     40,
+     0.25
+    ],
+    [
+     "Base.CanteenMilitary",
+     14,
+     0.087
+    ],
+    [
+     "VFX.JarBrusselSproutsOpen",
+     8,
+     0.05
+    ],
+    [
+     "Base.Cabbage",
+     8,
+     0.05
+    ],
+    [
+     "Base.BottleCrafted",
+     6,
+     0.037
+    ],
+    [
+     "VFX.CreamSodaBottle",
+     5,
+     0.031
+    ],
+    [
+     "ESHF.GugaBackpack_T3",
+     3,
+     0.019
+    ]
+   ],
+   "actions": [
+    [
+     "ISPickupAnimal",
+     289,
+     0.205
+    ],
+    [
+     "ISAttachAnimalToPlayer",
+     274,
+     0.195
+    ],
+    [
+     "ISMilkAnimal",
+     223,
+     0.158
+    ],
+    [
+     "ISHutchCleanFloor",
+     116,
+     0.082
+    ],
+    [
+     "ISRemoveAnimalFromTrailer",
+     102,
+     0.072
+    ],
+    [
+     "ISGiveWaterToAnimal",
+     101,
+     0.072
+    ],
+    [
+     "ISAddAnimalInTrailer",
+     81,
+     0.058
+    ],
+    [
+     "ISLureAnimal",
+     59,
+     0.042
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "craft_weapon_care": {
+   "events": 1191,
+   "bouts": 877,
+   "people": 409,
+   "share_of_players": 0.183,
+   "per_played_hour": 0.37,
+   "hours": [
+    46,
+    63,
+    51,
+    31,
+    36,
+    55,
+    63,
+    43,
+    52,
+    47,
+    59,
+    65,
+    51,
+    63,
+    58,
+    28,
+    53,
+    60,
+    56,
+    52,
+    42,
+    55,
+    39,
+    23
+   ],
+   "peak_hours": [
+    11,
+    1,
+    6,
+    13
+   ],
+   "needs": {
+    "hun": 0.1,
+    "thi": 0.06,
+    "fat": 0,
+    "endu": 1,
+    "hp": 100
+   },
+   "outdoors": 0.738,
+   "rooms": [
+    [
+     "livingroom",
+     83,
+     0.335
+    ],
+    [
+     "kitchen",
+     35,
+     0.141
+    ],
+    [
+     "empty",
+     20,
+     0.081
+    ],
+    [
+     "bedroom",
+     20,
+     0.081
+    ],
+    [
+     "garagestorage",
+     13,
+     0.052
+    ],
+    [
+     "farmstorage",
+     12,
+     0.048
+    ]
+   ],
+   "rain": 0.084,
+   "temp": 13.4,
+   "light": 0.83,
+   "others_near": 0,
+   "max_time": 750,
+   "seconds_each": 37.3,
+   "bout_actions": 1,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "weapon",
+     253,
+     0.292
+    ],
+    [
+     "vehicle",
+     153,
+     0.177
+    ],
+    [
+     "clothing",
+     121,
+     0.14
+    ],
+    [
+     "other",
+     66,
+     0.076
+    ],
+    [
+     "craft_other",
+     40,
+     0.046
+    ],
+    [
+     "smithing",
+     39,
+     0.045
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     235,
+     0.273
+    ],
+    [
+     "vehicle",
+     167,
+     0.194
+    ],
+    [
+     "weapon",
+     125,
+     0.145
+    ],
+    [
+     "other",
+     72,
+     0.084
+    ],
+    [
+     "craft_other",
+     31,
+     0.036
+    ],
+    [
+     "craft_weapon_care",
+     28,
+     0.032
+    ]
+   ],
+   "recipes": [
+    [
+     "SharpenBlade",
+     399,
+     0.335
+    ],
+    [
+     "NihontoSharpening",
+     277,
+     0.233
+    ],
+    [
+     "SharpenBladeWithGrindstone",
+     186,
+     0.156
+    ],
+    [
+     "WipeBlade",
+     162,
+     0.136
+    ],
+    [
+     "NihontoGrindstoneSharpening",
+     149,
+     0.125
+    ],
+    [
+     "MakeCrudeWhetstone",
+     8,
+     0.007
+    ],
+    [
+     "SharpenBladePoorlyWithFile",
+     6,
+     0.005
+    ],
+    [
+     "SharpenBone",
+     4,
+     0.003
+    ]
+   ],
+   "items": [],
+   "actions": [
+    [
+     "ISHandcraftAction",
+     1191,
+     1.0
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "lifestyle": {
+   "events": 995,
+   "bouts": 741,
+   "people": 283,
+   "share_of_players": 0.127,
+   "per_played_hour": 0.309,
+   "hours": [
+    56,
+    46,
+    61,
+    57,
+    36,
+    38,
+    33,
+    42,
+    42,
+    46,
+    47,
+    52,
+    44,
+    30,
+    33,
+    22,
+    30,
+    41,
+    37,
+    37,
+    33,
+    40,
+    47,
+    45
+   ],
+   "peak_hours": [
+    2,
+    3,
+    0,
+    11
+   ],
+   "needs": {
+    "hun": 0.13,
+    "thi": 0.05,
+    "fat": 0,
+    "endu": 1,
+    "hp": 100
+   },
+   "outdoors": 0.387,
+   "rooms": [
+    [
+     "livingroom",
+     118,
+     0.252
+    ],
+    [
+     "bedroom",
+     101,
+     0.216
+    ],
+    [
+     "hall",
+     50,
+     0.107
+    ],
+    [
+     "bathroom",
+     44,
+     0.094
+    ],
+    [
+     "lobby",
+     32,
+     0.068
+    ],
+    [
+     "kitchen",
+     31,
+     0.066
+    ]
+   ],
+   "rain": 0.048,
+   "temp": 15.5,
+   "light": 0.83,
+   "others_near": 0,
+   "max_time": 2000,
+   "seconds_each": 91.2,
+   "bout_actions": 1,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "lifestyle",
+     181,
+     0.259
+    ],
+    [
+     "clothing",
+     117,
+     0.167
+    ],
+    [
+     "vehicle",
+     92,
+     0.131
+    ],
+    [
+     "other",
+     57,
+     0.081
+    ],
+    [
+     "read",
+     53,
+     0.076
+    ],
+    [
+     "weapon",
+     44,
+     0.063
+    ]
+   ],
+   "after": [
+    [
+     "lifestyle",
+     181,
+     0.258
+    ],
+    [
+     "vehicle",
+     100,
+     0.143
+    ],
+    [
+     "clothing",
+     94,
+     0.134
+    ],
+    [
+     "read",
+     69,
+     0.098
+    ],
+    [
+     "weapon",
+     61,
+     0.087
+    ],
+    [
+     "other",
+     52,
+     0.074
+    ]
+   ],
+   "recipes": [],
+   "items": [],
+   "actions": [
+    [
+     "LSMeditateAction",
+     659,
+     0.662
+    ],
+    [
+     "LSReactionStinking",
+     187,
+     0.188
+    ],
+    [
+     "LSReactionBadSmell",
+     59,
+     0.059
+    ],
+    [
+     "LSCheckYourself",
+     23,
+     0.023
+    ],
+    [
+     "LSPlushiesTalk",
+     19,
+     0.019
+    ],
+    [
+     "LSSheetBookAction",
+     13,
+     0.013
+    ],
+    [
+     "LSCanvasAction",
+     10,
+     0.01
+    ],
+    [
+     "LSIWAddItems",
+     9,
+     0.009
+    ]
+   ],
+   "modded_share": 1.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "craft_stone_clay": {
+   "events": 944,
+   "bouts": 333,
+   "people": 83,
+   "share_of_players": 0.037,
+   "per_played_hour": 0.293,
+   "hours": [
+    33,
+    25,
+    22,
+    21,
+    19,
+    14,
+    18,
+    43,
+    50,
+    43,
+    46,
+    39,
+    61,
+    58,
+    34,
+    22,
+    67,
+    49,
+    61,
+    95,
+    23,
+    18,
+    59,
+    24
+   ],
+   "peak_hours": [
+    19,
+    16,
+    12,
+    18
+   ],
+   "needs": {
+    "hun": 0.14,
+    "thi": 0.06,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 95.72
+   },
+   "outdoors": 0.713,
+   "rooms": [
+    [
+     "garagestorage",
+     119,
+     0.61
+    ],
+    [
+     "livingroom",
+     49,
+     0.251
+    ],
+    [
+     "laundry",
+     12,
+     0.062
+    ],
+    [
+     "office",
+     7,
+     0.036
+    ],
+    [
+     "kitchen",
+     2,
+     0.01
+    ],
+    [
+     "leatherworkshop",
+     2,
+     0.01
+    ]
+   ],
+   "rain": 0.032,
+   "temp": 13.9,
+   "light": 0.85,
+   "others_near": 0.0,
+   "max_time": 475.0,
+   "seconds_each": 14.3,
+   "bout_actions": 2,
+   "bout_minutes": 0.1,
+   "before": [
+    [
+     "drink",
+     93,
+     0.28
+    ],
+    [
+     "forage",
+     92,
+     0.277
+    ],
+    [
+     "clothing",
+     26,
+     0.078
+    ],
+    [
+     "build",
+     25,
+     0.075
+    ],
+    [
+     "weapon",
+     17,
+     0.051
+    ],
+    [
+     "craft_other",
+     14,
+     0.042
+    ]
+   ],
+   "after": [
+    [
+     "weapon",
+     122,
+     0.371
+    ],
+    [
+     "forage",
+     47,
+     0.143
+    ],
+    [
+     "vehicle",
+     34,
+     0.103
+    ],
+    [
+     "clothing",
+     25,
+     0.076
+    ],
+    [
+     "build",
+     20,
+     0.061
+    ],
+    [
+     "other",
+     19,
+     0.058
+    ]
+   ],
+   "recipes": [
+    [
+     "Make_Stone_Block_from_Stone",
+     377,
+     0.399
+    ],
+    [
+     "MakeBucketOfClayCementFromGrass",
+     208,
+     0.22
+    ],
+    [
+     "Make_Stones_from_Large_Stone",
+     120,
+     0.127
+    ],
+    [
+     "EmptySackClay",
+     96,
+     0.102
+    ],
+    [
+     "MakeStoneBlade",
+     22,
+     0.023
+    ],
+    [
+     "FireClayBarMold",
+     18,
+     0.019
+    ],
+    [
+     "MakeStoneAwl",
+     17,
+     0.018
+    ],
+    [
+     "ZTakeOneClayFromSack",
+     14,
+     0.015
+    ],
+    [
+     "MakeStoneHammer",
+     10,
+     0.011
+    ],
+    [
+     "MakeLargeStoneAxeHead",
+     8,
+     0.008
+    ],
+    [
+     "AssembleStoneMace",
+     6,
+     0.006
+    ],
+    [
+     "MakeStoneMaceHead",
+     5,
+     0.005
+    ]
+   ],
+   "items": [],
+   "actions": [
+    [
+     "ISHandcraftAction",
+     944,
+     1.0
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "craft_medical": {
+   "events": 898,
+   "bouts": 379,
+   "people": 212,
+   "share_of_players": 0.095,
+   "per_played_hour": 0.279,
+   "hours": [
+    43,
+    35,
+    56,
+    48,
+    44,
+    38,
+    13,
+    40,
+    18,
+    35,
+    23,
+    41,
+    25,
+    34,
+    28,
+    61,
+    25,
+    52,
+    48,
+    44,
+    47,
+    51,
+    18,
+    31
+   ],
+   "peak_hours": [
+    15,
+    2,
+    17,
+    21
+   ],
+   "needs": {
+    "hun": 0.09,
+    "thi": 0.05,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.129,
+   "rooms": [
+    [
+     "kitchen",
+     425,
+     0.672
+    ],
+    [
+     "lobby",
+     43,
+     0.068
+    ],
+    [
+     "livingroom",
+     27,
+     0.043
+    ],
+    [
+     "bathroom",
+     27,
+     0.043
+    ],
+    [
+     "hall",
+     25,
+     0.04
+    ],
+    [
+     "bedroom",
+     20,
+     0.032
+    ]
+   ],
+   "rain": 0.081,
+   "temp": 10.8,
+   "light": 0.84,
+   "others_near": 0.0,
+   "max_time": 500.0,
+   "seconds_each": 12.8,
+   "bout_actions": 1,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "medical",
+     72,
+     0.194
+    ],
+    [
+     "drink",
+     43,
+     0.116
+    ],
+    [
+     "cooking",
+     37,
+     0.099
+    ],
+    [
+     "cleaning",
+     36,
+     0.097
+    ],
+    [
+     "clothing",
+     32,
+     0.086
+    ],
+    [
+     "craft_tailoring",
+     27,
+     0.073
+    ]
+   ],
+   "after": [
+    [
+     "medical",
+     92,
+     0.243
+    ],
+    [
+     "drink",
+     53,
+     0.14
+    ],
+    [
+     "clothing",
+     46,
+     0.122
+    ],
+    [
+     "cooking",
+     37,
+     0.098
+    ],
+    [
+     "weapon",
+     20,
+     0.053
+    ],
+    [
+     "vehicle",
+     19,
+     0.05
+    ]
+   ],
+   "recipes": [
+    [
+     "DisinfectBandage",
+     466,
+     0.519
+    ],
+    [
+     "CleanBandage",
+     244,
+     0.272
+    ],
+    [
+     "DisinfectRag",
+     70,
+     0.078
+    ],
+    [
+     "MakeSplint",
+     38,
+     0.042
+    ],
+    [
+     "OpenCanOfBeverage",
+     38,
+     0.042
+    ],
+    [
+     "damnCraftMakeSeatFoamFromPillow",
+     20,
+     0.022
+    ],
+    [
+     "RemoveRagFromImprovisedGasMask",
+     9,
+     0.01
+    ],
+    [
+     "PutRagInImprovisedGasMask",
+     8,
+     0.009
+    ],
+    [
+     "MakeZombitaRVStorageCrate",
+     3,
+     0.003
+    ],
+    [
+     "UnpackBoxOfAdhesiveBandages",
+     1,
+     0.001
+    ],
+    [
+     "FixWithEpoxyAndRags",
+     1,
+     0.001
+    ]
+   ],
+   "items": [],
+   "actions": [
+    [
+     "ISHandcraftAction",
+     898,
+     1.0
+    ]
+   ],
+   "modded_share": 0.022,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "fuel": {
+   "events": 894,
+   "bouts": 893,
+   "people": 398,
+   "share_of_players": 0.178,
+   "per_played_hour": 0.278,
+   "hours": [
+    47,
+    48,
+    27,
+    30,
+    45,
+    31,
+    31,
+    29,
+    48,
+    37,
+    25,
+    43,
+    28,
+    40,
+    37,
+    28,
+    54,
+    35,
+    24,
+    28,
+    32,
+    42,
+    42,
+    63
+   ],
+   "peak_hours": [
+    23,
+    16,
+    1,
+    8
+   ],
+   "needs": {
+    "hun": 0.13,
+    "thi": 0.05,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 99.65
+   },
+   "outdoors": 0.391,
+   "rooms": [
+    [
+     "hall",
+     7,
+     0.778
+    ],
+    [
+     "livingroom",
+     1,
+     0.111
+    ],
+    [
+     "garagestorage",
+     1,
+     0.111
+    ]
+   ],
+   "rain": 0.093,
+   "temp": 11.2,
+   "light": 0.83,
+   "others_near": 0.0,
+   "max_time": 500.0,
+   "seconds_each": 31.9,
+   "bout_actions": 1,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "weapon",
+     753,
+     0.845
+    ],
+    [
+     "power",
+     103,
+     0.116
+    ],
+    [
+     "repair",
+     9,
+     0.01
+    ],
+    [
+     "vehicle",
+     9,
+     0.01
+    ],
+    [
+     "sleep",
+     7,
+     0.008
+    ],
+    [
+     "drink",
+     7,
+     0.008
+    ]
+   ],
+   "after": [
+    [
+     "power",
+     410,
+     0.461
+    ],
+    [
+     "weapon",
+     275,
+     0.309
+    ],
+    [
+     "vehicle",
+     91,
+     0.102
+    ],
+    [
+     "clothing",
+     79,
+     0.089
+    ],
+    [
+     "repair",
+     17,
+     0.019
+    ],
+    [
+     "other",
+     8,
+     0.009
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.Log",
+     1,
+     1.0
+    ]
+   ],
+   "actions": [
+    [
+     "ISAddFuel",
+     494,
+     0.553
+    ],
+    [
+     "ISTakeFuel",
+     399,
+     0.446
+    ],
+    [
+     "ISAddFuelAction",
+     1,
+     0.001
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "fluid": {
+   "events": 675,
+   "bouts": 532,
+   "people": 268,
+   "share_of_players": 0.12,
+   "per_played_hour": 0.21,
+   "hours": [
+    28,
+    11,
+    33,
+    40,
+    37,
+    38,
+    26,
+    24,
+    21,
+    19,
+    17,
+    33,
+    22,
+    24,
+    34,
+    35,
+    27,
+    32,
+    26,
+    23,
+    38,
+    27,
+    31,
+    29
+   ],
+   "peak_hours": [
+    3,
+    5,
+    20,
+    4
+   ],
+   "needs": {
+    "hun": 0.12,
+    "thi": 0.05,
+    "fat": 0,
+    "endu": 1,
+    "hp": 100
+   },
+   "outdoors": 0.447,
+   "rooms": [
+    [
+     "kitchen",
+     199,
+     0.63
+    ],
+    [
+     "garagestorage",
+     17,
+     0.054
+    ],
+    [
+     "bedroom",
+     14,
+     0.044
+    ],
+    [
+     "barn",
+     12,
+     0.038
+    ],
+    [
+     "laundry",
+     10,
+     0.032
+    ],
+    [
+     "mechanic",
+     8,
+     0.025
+    ]
+   ],
+   "rain": 0.07,
+   "temp": 11.4,
+   "light": 0.83,
+   "others_near": 0,
+   "max_time": 42,
+   "seconds_each": 19.9,
+   "bout_actions": 1.0,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "weapon",
+     107,
+     0.203
+    ],
+    [
+     "animal_care",
+     62,
+     0.118
+    ],
+    [
+     "cooking",
+     61,
+     0.116
+    ],
+    [
+     "vehicle",
+     47,
+     0.089
+    ],
+    [
+     "drink",
+     47,
+     0.089
+    ],
+    [
+     "clothing",
+     45,
+     0.086
+    ]
+   ],
+   "after": [
+    [
+     "drink",
+     87,
+     0.165
+    ],
+    [
+     "weapon",
+     85,
+     0.161
+    ],
+    [
+     "clothing",
+     74,
+     0.14
+    ],
+    [
+     "animal_care",
+     62,
+     0.118
+    ],
+    [
+     "other",
+     49,
+     0.093
+    ],
+    [
+     "vehicle",
+     47,
+     0.089
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.PotOfStew",
+     5,
+     0.06
+    ],
+    [
+     "Base.SoupBowl",
+     4,
+     0.048
+    ],
+    [
+     "Base.PotOfSoup",
+     4,
+     0.048
+    ],
+    [
+     "Base.Salad",
+     4,
+     0.048
+    ],
+    [
+     "VFX.ArborioRiceBowl",
+     4,
+     0.048
+    ],
+    [
+     "Base.VFXBoneBrothPot",
+     4,
+     0.048
+    ],
+    [
+     "Base.CannedPotatoOpen",
+     3,
+     0.036
+    ],
+    [
+     "VFX.FrenchCheeseCurdsPot",
+     3,
+     0.036
+    ]
+   ],
+   "actions": [
+    [
+     "ISFluidTransferAction",
+     288,
+     0.427
+    ],
+    [
+     "ISFluidEmptyAction",
+     161,
+     0.239
+    ],
+    [
+     "ISAddFluidFromItemAction",
+     142,
+     0.21
+    ],
+    [
+     "ISDumpContentsAction",
+     84,
+     0.124
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": true,
+   "more_days_needed": null
+  },
+  "repair": {
+   "events": 603,
+   "bouts": 149,
+   "people": 118,
+   "share_of_players": 0.053,
+   "per_played_hour": 0.187,
+   "hours": [
+    36,
+    12,
+    37,
+    50,
+    22,
+    12,
+    60,
+    20,
+    25,
+    17,
+    5,
+    17,
+    39,
+    16,
+    16,
+    1,
+    32,
+    31,
+    23,
+    11,
+    18,
+    42,
+    18,
+    43
+   ],
+   "peak_hours": [
+    6,
+    3,
+    23,
+    21
+   ],
+   "needs": {
+    "hun": 0.11,
+    "thi": 0.06,
+    "fat": 0,
+    "endu": 1,
+    "hp": 100
+   },
+   "outdoors": 0.611,
+   "rooms": [
+    [
+     "garage",
+     8,
+     0.889
+    ],
+    [
+     "livingroom",
+     1,
+     0.111
+    ]
+   ],
+   "rain": 0.068,
+   "temp": 13.3,
+   "light": 0.82,
+   "others_near": 0,
+   "max_time": 132,
+   "seconds_each": 3.0,
+   "bout_actions": 3,
+   "bout_minutes": 0.1,
+   "before": [
+    [
+     "power",
+     67,
+     0.456
+    ],
+    [
+     "fuel",
+     17,
+     0.116
+    ],
+    [
+     "vehicle",
+     14,
+     0.095
+    ],
+    [
+     "clothing",
+     14,
+     0.095
+    ],
+    [
+     "other",
+     11,
+     0.075
+    ],
+    [
+     "weapon",
+     8,
+     0.054
+    ]
+   ],
+   "after": [
+    [
+     "power",
+     69,
+     0.466
+    ],
+    [
+     "weapon",
+     37,
+     0.25
+    ],
+    [
+     "clothing",
+     12,
+     0.081
+    ],
+    [
+     "fuel",
+     9,
+     0.061
+    ],
+    [
+     "other",
+     5,
+     0.034
+    ],
+    [
+     "vehicle",
+     5,
+     0.034
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.pythoncampaxe",
+     10,
+     0.303
+    ],
+    [
+     "ZBW.CompoundBow",
+     7,
+     0.212
+    ],
+    [
+     "Base.roughneckgorillasledgehammer",
+     4,
+     0.121
+    ],
+    [
+     "Base.spydercohatchethawk",
+     4,
+     0.121
+    ],
+    [
+     "ZBW.SteelBow",
+     3,
+     0.091
+    ],
+    [
+     "ZBikes.Bike_Racing_Magenta",
+     2,
+     0.061
+    ],
+    [
+     "ZBW.RecurveBow",
+     1,
+     0.03
+    ],
+    [
+     "ZGN.Mossberg590",
+     1,
+     0.03
+    ]
+   ],
+   "actions": [
+    [
+     "ISFixGenerator",
+     567,
+     0.94
+    ],
+    [
+     "ISFixAction",
+     31,
+     0.051
+    ],
+    [
+     "ZombitaRVFixUVPurifier",
+     3,
+     0.005
+    ],
+    [
+     "ZBikes_RepairAction",
+     2,
+     0.003
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": false,
+   "more_days_needed": 13
+  },
+  "fishing": {
+   "events": 353,
+   "bouts": 166,
+   "people": 32,
+   "share_of_players": 0.014,
+   "per_played_hour": 0.11,
+   "hours": [
+    8,
+    21,
+    41,
+    17,
+    36,
+    14,
+    11,
+    27,
+    16,
+    11,
+    3,
+    7,
+    17,
+    7,
+    19,
+    22,
+    3,
+    2,
+    6,
+    16,
+    22,
+    18,
+    5,
+    4
+   ],
+   "peak_hours": [
+    2,
+    4,
+    7,
+    15
+   ],
+   "needs": {
+    "hun": 0.1,
+    "thi": 0.08,
+    "fat": 0,
+    "endu": 1,
+    "hp": 100
+   },
+   "outdoors": 0.717,
+   "rooms": [
+    [
+     "construction",
+     40,
+     0.408
+    ],
+    [
+     "garagestorage",
+     36,
+     0.367
+    ],
+    [
+     "livingroom",
+     10,
+     0.102
+    ],
+    [
+     "kitchen",
+     6,
+     0.061
+    ],
+    [
+     "garage",
+     3,
+     0.031
+    ],
+    [
+     "bar",
+     3,
+     0.031
+    ]
+   ],
+   "rain": 0.059,
+   "temp": 16.1,
+   "light": 0.83,
+   "others_near": 0,
+   "max_time": 187,
+   "seconds_each": 48.6,
+   "bout_actions": 1.0,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "weapon",
+     130,
+     0.788
+    ],
+    [
+     "fishing",
+     15,
+     0.091
+    ],
+    [
+     "vehicle",
+     6,
+     0.036
+    ],
+    [
+     "read",
+     5,
+     0.03
+    ],
+    [
+     "eat",
+     3,
+     0.018
+    ],
+    [
+     "clothing",
+     2,
+     0.012
+    ]
+   ],
+   "after": [
+    [
+     "weapon",
+     72,
+     0.444
+    ],
+    [
+     "clothing",
+     31,
+     0.191
+    ],
+    [
+     "vehicle",
+     18,
+     0.111
+    ],
+    [
+     "fishing",
+     15,
+     0.093
+    ],
+    [
+     "read",
+     6,
+     0.037
+    ],
+    [
+     "cooking",
+     5,
+     0.031
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.EngineParts",
+     40,
+     0.15
+    ],
+    [
+     "Base.SheetMetal",
+     20,
+     0.075
+    ],
+    [
+     "Base.YellowPerch",
+     13,
+     0.049
+    ],
+    [
+     "Base.Bullets9mmCarton",
+     10,
+     0.038
+    ],
+    [
+     "Base.ShotgunShellsCarton",
+     10,
+     0.038
+    ],
+    [
+     "Base.ChannelCatfish",
+     9,
+     0.034
+    ],
+    [
+     "Base.BaitFish",
+     9,
+     0.034
+    ],
+    [
+     "Base.WaterBottle",
+     8,
+     0.03
+    ]
+   ],
+   "actions": [
+    [
+     "ISPickupFishAction",
+     260,
+     0.737
+    ],
+    [
+     "AIAttachLureAction",
+     75,
+     0.212
+    ],
+    [
+     "AIRemoveLureAction",
+     7,
+     0.02
+    ],
+    [
+     "ISChangeFishingRodEquip",
+     3,
+     0.008
+    ],
+    [
+     "ISPlaceFishingNetAction",
+     3,
+     0.008
+    ],
+    [
+     "CreateChumFromGroundSandAction",
+     3,
+     0.008
+    ],
+    [
+     "ISCheckFishingNetAction",
+     2,
+     0.006
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": false,
+   "more_days_needed": 10
+  },
+  "corpse": {
+   "events": 345,
+   "bouts": 204,
+   "people": 122,
+   "share_of_players": 0.055,
+   "per_played_hour": 0.107,
+   "hours": [
+    16,
+    12,
+    11,
+    7,
+    23,
+    12,
+    19,
+    9,
+    8,
+    8,
+    9,
+    12,
+    1,
+    14,
+    21,
+    11,
+    18,
+    6,
+    28,
+    24,
+    24,
+    26,
+    11,
+    15
+   ],
+   "peak_hours": [
+    18,
+    21,
+    19,
+    20
+   ],
+   "needs": {
+    "hun": 0.1,
+    "thi": 0.05,
+    "fat": 0,
+    "endu": 0.96,
+    "hp": 100
+   },
+   "outdoors": 0.825,
+   "rooms": [
+    [
+     "garage",
+     9,
+     0.196
+    ],
+    [
+     "livingroom",
+     8,
+     0.174
+    ],
+    [
+     "hall",
+     7,
+     0.152
+    ],
+    [
+     "butcher",
+     6,
+     0.13
+    ],
+    [
+     "bathroom",
+     4,
+     0.087
+    ],
+    [
+     "bedroom",
+     3,
+     0.065
+    ]
+   ],
+   "rain": 0.035,
+   "temp": 12.8,
+   "light": 0.83,
+   "others_near": 0,
+   "max_time": 5,
+   "seconds_each": 25.1,
+   "bout_actions": 1.0,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "clothing",
+     155,
+     0.771
+    ],
+    [
+     "vehicle",
+     12,
+     0.06
+    ],
+    [
+     "other",
+     7,
+     0.035
+    ],
+    [
+     "cooking",
+     6,
+     0.03
+    ],
+    [
+     "medical",
+     3,
+     0.015
+    ],
+    [
+     "butchering",
+     3,
+     0.015
+    ]
+   ],
+   "after": [
+    [
+     "clothing",
+     51,
+     0.259
+    ],
+    [
+     "weapon",
+     39,
+     0.198
+    ],
+    [
+     "vehicle",
+     35,
+     0.178
+    ],
+    [
+     "butchering",
+     25,
+     0.127
+    ],
+    [
+     "door",
+     11,
+     0.056
+    ],
+    [
+     "other",
+     8,
+     0.041
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.CorpseAnimal",
+     11,
+     0.846
+    ],
+    [
+     "Base.CorpseMale",
+     1,
+     0.077
+    ],
+    [
+     "Base.CorpseFemale",
+     1,
+     0.077
+    ]
+   ],
+   "actions": [
+    [
+     "ISGrabCorpseAction",
+     320,
+     0.928
+    ],
+    [
+     "ISGrabCorpseItem",
+     13,
+     0.038
+    ],
+    [
+     "ISDropCorpseIntoContainer",
+     6,
+     0.017
+    ],
+    [
+     "ISBuryCorpse",
+     4,
+     0.012
+    ],
+    [
+     "ISThrowCorpseOverFence",
+     2,
+     0.006
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": false,
+   "more_days_needed": 6
+  },
+  "butchering": {
+   "events": 271,
+   "bouts": 167,
+   "people": 79,
+   "share_of_players": 0.035,
+   "per_played_hour": 0.084,
+   "hours": [
+    23,
+    13,
+    16,
+    5,
+    6,
+    9,
+    12,
+    14,
+    9,
+    16,
+    9,
+    14,
+    8,
+    10,
+    5,
+    5,
+    11,
+    10,
+    11,
+    23,
+    12,
+    6,
+    13,
+    11
+   ],
+   "peak_hours": [
+    0,
+    19,
+    2,
+    9
+   ],
+   "needs": {
+    "hun": 0.12,
+    "thi": 0.06,
+    "fat": 0,
+    "endu": 1,
+    "hp": 100
+   },
+   "outdoors": 0.782,
+   "rooms": [
+    [
+     "butcher",
+     27,
+     0.659
+    ],
+    [
+     "kitchen",
+     6,
+     0.146
+    ],
+    [
+     "garagestorage",
+     3,
+     0.073
+    ],
+    [
+     "hall",
+     3,
+     0.073
+    ],
+    [
+     "grocerystorage",
+     2,
+     0.049
+    ]
+   ],
+   "rain": 0.041,
+   "temp": 14.4,
+   "light": 0.83,
+   "others_near": 0,
+   "max_time": 700,
+   "seconds_each": 46.0,
+   "bout_actions": 1,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "weapon",
+     102,
+     0.611
+    ],
+    [
+     "corpse",
+     25,
+     0.15
+    ],
+    [
+     "animal_care",
+     15,
+     0.09
+    ],
+    [
+     "vehicle",
+     9,
+     0.054
+    ],
+    [
+     "door",
+     5,
+     0.03
+    ],
+    [
+     "clothing",
+     4,
+     0.024
+    ]
+   ],
+   "after": [
+    [
+     "weapon",
+     48,
+     0.289
+    ],
+    [
+     "cooking",
+     32,
+     0.193
+    ],
+    [
+     "clothing",
+     27,
+     0.163
+    ],
+    [
+     "vehicle",
+     25,
+     0.151
+    ],
+    [
+     "animal_care",
+     7,
+     0.042
+    ],
+    [
+     "door",
+     6,
+     0.036
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.CorpseAnimal",
+     32,
+     1.0
+    ]
+   ],
+   "actions": [
+    [
+     "ISButcherAnimal",
+     141,
+     0.52
+    ],
+    [
+     "ISDropAnimalCorpseAndThen",
+     32,
+     0.118
+    ],
+    [
+     "ISGetAnimalBones",
+     14,
+     0.052
+    ],
+    [
+     "ISRemoveLeatherFromAnimal",
+     13,
+     0.048
+    ],
+    [
+     "ISRemoveHeadFromAnimal",
+     13,
+     0.048
+    ],
+    [
+     "ISRemoveMeatFromAnimal",
+     13,
+     0.048
+    ],
+    [
+     "ISPutAnimalOnHook",
+     13,
+     0.048
+    ],
+    [
+     "ISCutAnimalOnHook",
+     13,
+     0.048
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": false,
+   "more_days_needed": 10
+  },
+  "barricade": {
+   "events": 225,
+   "bouts": 133,
+   "people": 70,
+   "share_of_players": 0.031,
+   "per_played_hour": 0.07,
+   "hours": [
+    2,
+    6,
+    5,
+    7,
+    12,
+    5,
+    6,
+    7,
+    4,
+    11,
+    31,
+    10,
+    10,
+    8,
+    4,
+    7,
+    4,
+    6,
+    2,
+    3,
+    26,
+    29,
+    16,
+    4
+   ],
+   "peak_hours": [
+    10,
+    21,
+    20,
+    22
+   ],
+   "needs": {
+    "hun": 0.18,
+    "thi": 0.05,
+    "fat": 0,
+    "endu": 1,
+    "hp": 98.23
+   },
+   "outdoors": 0.291,
+   "rooms": [
+    [
+     "kitchen",
+     27,
+     0.209
+    ],
+    [
+     "livingroom",
+     26,
+     0.202
+    ],
+    [
+     "bedroom",
+     19,
+     0.147
+    ],
+    [
+     "hall",
+     13,
+     0.101
+    ],
+    [
+     "closet",
+     10,
+     0.078
+    ],
+    [
+     "greenhouse",
+     9,
+     0.07
+    ]
+   ],
+   "rain": 0.138,
+   "temp": 11.3,
+   "light": 0.84,
+   "others_near": 0,
+   "max_time": 50,
+   "seconds_each": 13.6,
+   "bout_actions": 1,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "weapon",
+     38,
+     0.286
+    ],
+    [
+     "door",
+     22,
+     0.165
+    ],
+    [
+     "clothing",
+     14,
+     0.105
+    ],
+    [
+     "other",
+     14,
+     0.105
+    ],
+    [
+     "craft_tailoring",
+     12,
+     0.09
+    ],
+    [
+     "build",
+     5,
+     0.038
+    ]
+   ],
+   "after": [
+    [
+     "door",
+     34,
+     0.258
+    ],
+    [
+     "weapon",
+     25,
+     0.189
+    ],
+    [
+     "other",
+     13,
+     0.098
+    ],
+    [
+     "craft_tailoring",
+     10,
+     0.076
+    ],
+    [
+     "clothing",
+     9,
+     0.068
+    ],
+    [
+     "craft_woodwork",
+     5,
+     0.038
+    ]
+   ],
+   "recipes": [],
+   "items": [],
+   "actions": [
+    [
+     "ISRemoveSheetAction",
+     59,
+     0.262
+    ],
+    [
+     "ISUnbarricadeAction",
+     53,
+     0.236
+    ],
+    [
+     "ISAddSheetAction",
+     47,
+     0.209
+    ],
+    [
+     "ISAddSheetRope",
+     43,
+     0.191
+    ],
+    [
+     "ISRemoveSheetRope",
+     23,
+     0.102
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": false,
+   "more_days_needed": 16
+  },
+  "groom": {
+   "events": 53,
+   "bouts": 23,
+   "people": 14,
+   "share_of_players": 0.006,
+   "per_played_hour": 0.016,
+   "hours": [
+    1,
+    4,
+    2,
+    7,
+    0,
+    1,
+    0,
+    20,
+    3,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    2,
+    1,
+    8,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "peak_hours": [
+    7,
+    18,
+    3,
+    1
+   ],
+   "needs": {
+    "hun": 0.05,
+    "thi": 0.06,
+    "fat": 0,
+    "endu": 1,
+    "hp": 100
+   },
+   "outdoors": 0.038,
+   "rooms": [
+    [
+     "bathroom",
+     12,
+     0.48
+    ],
+    [
+     "bedroom",
+     7,
+     0.28
+    ],
+    [
+     "corridor",
+     3,
+     0.12
+    ],
+    [
+     "aesthetic",
+     2,
+     0.08
+    ],
+    [
+     "pharmacy",
+     1,
+     0.04
+    ]
+   ],
+   "rain": 0.019,
+   "temp": 17.1,
+   "light": 0.83,
+   "others_near": 0,
+   "max_time": 100,
+   "seconds_each": 9.1,
+   "bout_actions": 2,
+   "bout_minutes": 0.1,
+   "before": [
+    [
+     "clothing",
+     13,
+     0.565
+    ],
+    [
+     "weapon",
+     3,
+     0.13
+    ],
+    [
+     "vehicle",
+     2,
+     0.087
+    ],
+    [
+     "power",
+     1,
+     0.043
+    ],
+    [
+     "door",
+     1,
+     0.043
+    ],
+    [
+     "lifestyle",
+     1,
+     0.043
+    ]
+   ],
+   "after": [
+    [
+     "other",
+     10,
+     0.455
+    ],
+    [
+     "clothing",
+     4,
+     0.182
+    ],
+    [
+     "lifestyle",
+     2,
+     0.091
+    ],
+    [
+     "vehicle",
+     1,
+     0.045
+    ],
+    [
+     "eat",
+     1,
+     0.045
+    ],
+    [
+     "weapon",
+     1,
+     0.045
+    ]
+   ],
+   "recipes": [],
+   "items": [
+    [
+     "Base.ScissorsBluntMedical",
+     28,
+     0.8
+    ],
+    [
+     "Base.MakeupFoundation",
+     3,
+     0.086
+    ],
+    [
+     "Base.Lipstick",
+     2,
+     0.057
+    ],
+    [
+     "Base.StraightRazor",
+     1,
+     0.029
+    ],
+    [
+     "Base.MakeupEyeshadow",
+     1,
+     0.029
+    ]
+   ],
+   "actions": [
+    [
+     "ISCutHair",
+     39,
+     0.736
+    ],
+    [
+     "ISDyeHair",
+     7,
+     0.132
+    ],
+    [
+     "ISApplyMakeUp",
+     6,
+     0.113
+    ],
+    [
+     "ISTrimBeard",
+     1,
+     0.019
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": false,
+   "more_days_needed": 157
+  },
+  "trapping": {
+   "events": 12,
+   "bouts": 9,
+   "people": 5,
+   "share_of_players": 0.002,
+   "per_played_hour": 0.004,
+   "hours": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    1,
+    3,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0
+   ],
+   "peak_hours": [
+    17,
+    12,
+    20,
+    21
+   ],
+   "needs": {
+    "hun": 0.0,
+    "thi": 0.0,
+    "fat": 0.0,
+    "endu": 1.0,
+    "hp": 100.0
+   },
+   "outdoors": 0.583,
+   "rooms": [],
+   "rain": 0.083,
+   "temp": 15.2,
+   "light": 0.86,
+   "others_near": 0.0,
+   "max_time": 1.0,
+   "seconds_each": 126.3,
+   "bout_actions": 1,
+   "bout_minutes": 0.0,
+   "before": [
+    [
+     "other",
+     4,
+     0.5
+    ],
+    [
+     "weapon",
+     1,
+     0.125
+    ],
+    [
+     "trapping",
+     1,
+     0.125
+    ],
+    [
+     "build",
+     1,
+     0.125
+    ],
+    [
+     "medical",
+     1,
+     0.125
+    ]
+   ],
+   "after": [
+    [
+     "other",
+     3,
+     0.333
+    ],
+    [
+     "weapon",
+     2,
+     0.222
+    ],
+    [
+     "vehicle",
+     1,
+     0.111
+    ],
+    [
+     "trapping",
+     1,
+     0.111
+    ],
+    [
+     "build",
+     1,
+     0.111
+    ],
+    [
+     "farm",
+     1,
+     0.111
+    ]
+   ],
+   "recipes": [],
+   "items": [],
+   "actions": [
+    [
+     "ISPlaceTrap",
+     7,
+     0.583
+    ],
+    [
+     "ISTakeTrap",
+     4,
+     0.333
+    ],
+    [
+     "ISRemoveTrapAction",
+     1,
+     0.083
+    ]
+   ],
+   "modded_share": 0.0,
+   "enough_data": false,
+   "more_days_needed": 420
+  }
+ },
+ "hunting": {
+  "hits": 219,
+  "people": 30,
+  "hunts": 52,
+  "weapons": [
+   [
+    "Base.BaseballBat",
+    47,
+    0.215
+   ],
+   [
+    "ZGN.ColtAR15",
+    34,
+    0.155
+   ],
+   [
+    "Base.BaseballBat_Metal",
+    24,
+    0.11
+   ],
+   [
+    "Base.ShortBat",
+    19,
+    0.087
+   ],
+   [
+    "Base.BaseballBat_ScrapSheet",
+    17,
+    0.078
+   ],
+   [
+    "Base.BaseballBat_Can",
+    14,
+    0.064
+   ],
+   [
+    "Base.BaseballBat_RakeHead",
+    7,
+    0.032
+   ],
+   [
+    "Base.Katana",
+    7,
+    0.032
+   ]
+  ],
+  "animals": [
+   [
+    "wolffemale",
+    99,
+    0.452
+   ],
+   [
+    "wolfmale",
+    96,
+    0.438
+   ],
+   [
+    "huskymale",
+    16,
+    0.073
+   ],
+   [
+    "gsfemale",
+    4,
+    0.018
+   ],
+   [
+    "catmale",
+    2,
+    0.009
+   ],
+   [
+    "mouse",
+    1,
+    0.005
+   ],
+   [
+    "sow",
+    1,
+    0.005
+   ]
+  ],
+  "kills": 3,
+  "more_days_needed": 62
+ },
+ "hordes": {
+  "fights": 36094,
+  "bins": {
+   "under 20": {
+    "fights": 32150,
+    "people": 1707,
+    "hurt": 0.022,
+    "died": 0.001,
+    "retreat": 0.472,
+    "kills": 2.0,
+    "seconds": 7.0,
+    "zombies_within_10_max": 2.0,
+    "outdoors": 0.883,
+    "hours": [
+     1048,
+     967,
+     953,
+     910,
+     1012,
+     1168,
+     1380,
+     1301,
+     1378,
+     1343,
+     1520,
+     1465,
+     1568,
+     1549,
+     1491,
+     1448,
+     1521,
+     1490,
+     1597,
+     1481,
+     1560,
+     1476,
+     1324,
+     1200
+    ]
+   },
+   "horde 20-39": {
+    "fights": 1848,
+    "people": 575,
+    "hurt": 0.02,
+    "died": 0.006,
+    "retreat": 0.589,
+    "kills": 7.0,
+    "seconds": 23.0,
+    "zombies_within_10_max": 12.0,
+    "outdoors": 0.89,
+    "hours": [
+     61,
+     54,
+     64,
+     43,
+     58,
+     58,
+     71,
+     81,
+     71,
+     84,
+     99,
+     103,
+     112,
+     86,
+     80,
+     73,
+     82,
+     107,
+     90,
+     72,
+     81,
+     76,
+     82,
+     60
+    ]
+   },
+   "horde 40-79": {
+    "fights": 851,
+    "people": 308,
+    "hurt": 0.011,
+    "died": 0.004,
+    "retreat": 0.598,
+    "kills": 8,
+    "seconds": 21.0,
+    "zombies_within_10_max": 21,
+    "outdoors": 0.851,
+    "hours": [
+     32,
+     31,
+     37,
+     34,
+     38,
+     30,
+     35,
+     34,
+     20,
+     26,
+     41,
+     31,
+     46,
+     48,
+     35,
+     49,
+     29,
+     44,
+     35,
+     44,
+     31,
+     39,
+     28,
+     34
+    ]
+   },
+   "horde 80+": {
+    "fights": 1217,
+    "people": 186,
+    "hurt": 0.014,
+    "died": 0.003,
+    "retreat": 0.392,
+    "kills": 7,
+    "seconds": 19.0,
+    "zombies_within_10_max": 100,
+    "outdoors": 0.83,
+    "hours": [
+     54,
+     46,
+     55,
+     64,
+     61,
+     53,
+     39,
+     28,
+     39,
+     42,
+     49,
+     59,
+     41,
+     52,
+     63,
+     55,
+     63,
+     53,
+     87,
+     43,
+     48,
+     39,
+     41,
+     43
+    ]
+   }
+  },
+  "busiest_hours": [
+   {
+    "utc_hour": "2026-11-15 10:00",
+    "fights_40plus": 107,
+    "people": 4
+   },
+   {
+    "utc_hour": "2026-11-12 16:00",
+    "fights_40plus": 104,
+    "people": 6
+   },
+   {
+    "utc_hour": "2026-11-15 09:00",
+    "fights_40plus": 97,
+    "people": 11
+   },
+   {
+    "utc_hour": "2026-11-12 15:00",
+    "fights_40plus": 78,
+    "people": 10
+   },
+   {
+    "utc_hour": "2026-11-08 17:00",
+    "fights_40plus": 75,
+    "people": 10
+   },
+   {
+    "utc_hour": "2026-11-14 20:00",
+    "fights_40plus": 67,
+    "people": 6
+   },
+   {
+    "utc_hour": "2026-11-13 17:00",
+    "fights_40plus": 65,
+    "people": 5
+   },
+   {
+    "utc_hour": "2026-11-11 14:00",
+    "fights_40plus": 50,
+    "people": 5
+   },
+   {
+    "utc_hour": "2026-11-14 06:00",
+    "fights_40plus": 47,
+    "people": 10
+   },
+   {
+    "utc_hour": "2026-11-14 07:00",
+    "fights_40plus": 46,
+    "people": 10
+   },
+   {
+    "utc_hour": "2026-11-14 12:00",
+    "fights_40plus": 33,
+    "people": 1
+   },
+   {
+    "utc_hour": "2026-11-04 06:00",
+    "fights_40plus": 32,
+    "people": 3
+   }
+  ],
+  "events": [
+   {
+    "name": "likely event 2026-11-04 05:35 UTC",
+    "fights": 122,
+    "people": 10,
+    "big_fights_40plus": 18,
+    "died": 0,
+    "kills": 848
+   },
+   {
+    "name": "likely event 2026-11-05 12:40 UTC",
+    "fights": 34,
+    "people": 7,
+    "big_fights_40plus": 6,
+    "died": 0,
+    "kills": 722
+   },
+   {
+    "name": "likely event 2026-11-06 06:40 UTC",
+    "fights": 35,
+    "people": 4,
+    "big_fights_40plus": 1,
+    "died": 0,
+    "kills": 138
+   },
+   {
+    "name": "likely event 2026-11-06 23:30 UTC",
+    "fights": 20,
+    "people": 2,
+    "big_fights_40plus": 7,
+    "died": 1,
+    "kills": 75
+   },
+   {
+    "name": "likely event 2026-11-07 14:30 UTC",
+    "fights": 93,
+    "people": 9,
+    "big_fights_40plus": 17,
+    "died": 2,
+    "kills": 1392
+   },
+   {
+    "name": "likely event 2026-11-08 03:30 UTC",
+    "fights": 138,
+    "people": 12,
+    "big_fights_40plus": 21,
+    "died": 2,
+    "kills": 3992
+   },
+   {
+    "name": "likely event 2026-11-09 06:10 UTC",
+    "fights": 109,
+    "people": 9,
+    "big_fights_40plus": 14,
+    "died": 0,
+    "kills": 2078
+   },
+   {
+    "name": "likely event 2026-11-09 10:10 UTC",
+    "fights": 59,
+    "people": 10,
+    "big_fights_40plus": 10,
+    "died": 0,
+    "kills": 1375
+   },
+   {
+    "name": "likely event 2026-11-11 12:45 UTC",
+    "fights": 183,
+    "people": 11,
+    "big_fights_40plus": 29,
+    "died": 0,
+    "kills": 3206
+   },
+   {
+    "name": "likely event 2026-11-11 14:05 UTC",
+    "fights": 74,
+    "people": 10,
+    "big_fights_40plus": 20,
+    "died": 0,
+    "kills": 636
+   },
+   {
+    "name": "likely event 2026-11-11 21:05 UTC",
+    "fights": 98,
+    "people": 9,
+    "big_fights_40plus": 29,
+    "died": 0,
+    "kills": 851
+   },
+   {
+    "name": "likely event 2026-11-12 01:45 UTC",
+    "fights": 142,
+    "people": 8,
+    "big_fights_40plus": 26,
+    "died": 1,
+    "kills": 2380
+   },
+   {
+    "name": "likely event 2026-11-12 08:05 UTC",
+    "fights": 90,
+    "people": 11,
+    "big_fights_40plus": 18,
+    "died": 0,
+    "kills": 1012
+   },
+   {
+    "name": "likely event 2026-11-12 15:10 UTC",
+    "fights": 858,
+    "people": 24,
+    "big_fights_40plus": 205,
+    "died": 0,
+    "kills": 8294
+   },
+   {
+    "name": "likely event 2026-11-13 17:40 UTC",
+    "fights": 120,
+    "people": 9,
+    "big_fights_40plus": 52,
+    "died": 2,
+    "kills": 1297
+   },
+   {
+    "name": "likely event 2026-11-13 18:55 UTC",
+    "fights": 16,
+    "people": 5,
+    "big_fights_40plus": 6,
+    "died": 1,
+    "kills": 183
+   },
+   {
+    "name": "likely event 2026-11-14 03:55 UTC",
+    "fights": 229,
+    "people": 12,
+    "big_fights_40plus": 19,
+    "died": 0,
+    "kills": 2884
+   },
+   {
+    "name": "likely event 2026-11-14 06:50 UTC",
+    "fights": 315,
+    "people": 19,
+    "big_fights_40plus": 52,
+    "died": 2,
+    "kills": 3842
+   },
+   {
+    "name": "likely event 2026-11-14 11:35 UTC",
+    "fights": 59,
+    "people": 8,
+    "big_fights_40plus": 28,
+    "died": 0,
+    "kills": 1859
+   },
+   {
+    "name": "likely event 2026-11-14 20:15 UTC",
+    "fights": 100,
+    "people": 6,
+    "big_fights_40plus": 62,
+    "died": 0,
+    "kills": 1614
+   },
+   {
+    "name": "likely event 2026-11-15 09:30 UTC",
+    "fights": 556,
+    "people": 22,
+    "big_fights_40plus": 192,
+    "died": 1,
+    "kills": 5782
+   },
+   {
+    "name": "likely event 2026-11-15 13:55 UTC",
+    "fights": 28,
+    "people": 9,
+    "big_fights_40plus": 9,
+    "died": 0,
+    "kills": 841
+   },
+   {
+    "name": "likely event 2026-11-15 16:35 UTC",
+    "fights": 98,
+    "people": 10,
+    "big_fights_40plus": 32,
+    "died": 0,
+    "kills": 3022
+   }
+  ]
+ }
+}

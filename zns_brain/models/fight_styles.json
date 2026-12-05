@@ -1,0 +1,199 @@
+{
+ "climbs": {
+  "all": {
+   "fence": 0.05,
+   "wall": 0.95
+  },
+  "calm": {
+   "fence": 0.051,
+   "wall": 0.949
+  },
+  "fleeing": {
+   "wall": 1.0
+  },
+  "fleeing_n": 33,
+  "n": 2011
+ },
+ "features": {
+  "backoff": "share of swings followed within 1 s by stepping 0.7+ tiles back from the nearest zombie",
+  "circle": "degrees per second the player moves around the nearest zombie (within 3 tiles)",
+  "flee_at": "zombies within 10 tiles at the worst moment of fights the player backed out of (median)",
+  "hit_rate": "share of swings that hit",
+  "react_ms": "ms from a zombie coming into view to the first action",
+  "shove_dist": "tiles to the nearest zombie when shoving",
+  "shove_rate": "share of swings that are shoves",
+  "spacing": "tiles to the nearest zombie when swinging (melee, not shoves)",
+  "swing_gap": "seconds between swings in a flurry (gaps under 3 s)"
+ },
+ "fight": {
+  "eligible": 1113,
+  "min_swings": 15,
+  "pooled": false,
+  "stretches": 1397,
+  "styles": [
+   {
+    "id": 1,
+    "n": 639,
+    "name": "stands still",
+    "share": 0.574,
+    "swings": 164597,
+    "values": {
+     "backoff": 0.2,
+     "circle": 10.0,
+     "flee_at": 2.0,
+     "hit_rate": 0.92,
+     "react_ms": 326.5,
+     "shove_dist": 0.8,
+     "shove_rate": 0.08,
+     "spacing": 1.2,
+     "swing_gap": 1.17
+    },
+    "z": {
+     "backoff": -0.54,
+     "circle": -0.15,
+     "flee_at": -0.13,
+     "hit_rate": 0.14,
+     "react_ms": 0.12,
+     "shove_dist": -0.14,
+     "shove_rate": -0.0,
+     "spacing": -0.43,
+     "swing_gap": 0.28
+    }
+   },
+   {
+    "id": 2,
+    "n": 389,
+    "name": "backs off, keeps distance",
+    "share": 0.35,
+    "swings": 145842,
+    "values": {
+     "backoff": 0.44,
+     "circle": 15.0,
+     "flee_at": 2.5,
+     "hit_rate": 0.93,
+     "react_ms": 260.0,
+     "shove_dist": 0.8,
+     "shove_rate": 0.03,
+     "spacing": 1.6,
+     "swing_gap": 1.02
+    },
+    "z": {
+     "backoff": 0.96,
+     "circle": 0.15,
+     "flee_at": -0.03,
+     "hit_rate": 0.18,
+     "react_ms": -0.19,
+     "shove_dist": 0.17,
+     "shove_rate": -0.47,
+     "spacing": 0.78,
+     "swing_gap": -0.48
+    }
+   },
+   {
+    "id": 3,
+    "n": 71,
+    "name": "shoves a lot, misses a lot",
+    "share": 0.064,
+    "swings": 5291,
+    "values": {
+     "backoff": 0.23,
+     "circle": 10.0,
+     "flee_at": 1.5,
+     "hit_rate": 0.79,
+     "react_ms": 278.5,
+     "shove_dist": 0.8,
+     "shove_rate": 0.5,
+     "spacing": 1.2,
+     "swing_gap": 1.22
+    },
+    "z": {
+     "backoff": -0.33,
+     "circle": 0.63,
+     "flee_at": -0.1,
+     "hit_rate": -1.93,
+     "react_ms": -0.06,
+     "shove_dist": 0.05,
+     "shove_rate": 2.65,
+     "spacing": -0.46,
+     "swing_gap": 0.41
+    }
+   },
+   {
+    "id": 4,
+    "n": 14,
+    "name": "holds out, shoves early",
+    "share": 0.013,
+    "swings": 5974,
+    "values": {
+     "backoff": 0.18,
+     "circle": 0.0,
+     "flee_at": 87.5,
+     "hit_rate": 0.78,
+     "react_ms": 399.0,
+     "shove_dist": 1.15,
+     "shove_rate": 0.05,
+     "spacing": 1.3,
+     "swing_gap": 0.83
+    },
+    "z": {
+     "backoff": -0.42,
+     "circle": -0.46,
+     "flee_at": 7.28,
+     "hit_rate": -1.26,
+     "react_ms": 0.06,
+     "shove_dist": 1.3,
+     "shove_rate": -0.27,
+     "spacing": 0.36,
+     "swing_gap": -1.27
+    }
+   }
+  ]
+ },
+ "format": "zns_fight_styles",
+ "reactions": {
+  "acts": {
+   "approach": {
+    "ms": 202,
+    "share": 0.549
+   },
+   "attack": {
+    "ms": 864.0,
+    "share": 0.009
+   },
+   "back": {
+    "ms": 932,
+    "share": 0.047
+   },
+   "none": {
+    "ms": 8010,
+    "share": 0.025
+   },
+   "run": {
+    "ms": 0.0,
+    "share": 0.004
+   },
+   "sneak": {
+    "ms": 550,
+    "share": 0.001
+   },
+   "turn": {
+    "ms": 412,
+    "share": 0.366
+   }
+  },
+  "behind_ms": 590,
+  "in_front_ms": 216,
+  "ms": 274.0,
+  "n": 57823
+ },
+ "targets": {
+  "front": 0.974,
+  "gun_aim_error": 8.0,
+  "hit_distance": 1.2,
+  "hits": 293015,
+  "nearest": 0.902,
+  "nearest_when_several": 0.894,
+  "several": 137628
+ },
+ "version": 1
+}

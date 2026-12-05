@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.db
+*.log
+zns_in.txt
+zns_out.txt
