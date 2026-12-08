@@ -35,12 +35,19 @@ MAX_NEED = 16                   # hb.need: NPCs we want a full snapshot of (we g
 PYTHON_DENY = {"FLEE", "FIGHT", "DATE", "JOB", "RIDE_WITH"}   # a date needs the player to ask (ZNS_Dating), never
 # the brain; JOB and RIDE_WITH only come from a player's deal (ZNS_Hiring) or car (ZNS_DriveLife)
 
-LUA_TYPES = {"head", "hb", "snap", "event", "result", "chat", "lifeEnded", "danger", "dangerEnd"}
+LUA_TYPES = {"head", "hb", "snap", "event", "result", "chat", "lifeEnded", "danger", "dangerEnd", "boss", "bossEnd",
+             "defense", "colony"}
 PY_TYPES = {"head", "hb", "intent", "fact", "rel", "say", "reply", "call"}
-CALL_FNS = {"community", "opinion", "news", "rumor", "danger", "loyalty", "traffic", "catchup"}
+CALL_FNS = {"community", "opinion", "news", "rumor", "danger", "loyalty", "traffic", "catchup", "boss", "defense",
+            "colony"}
 DANGER_ENDS = {"fled", "hid", "fought", "hurt", "bitten", "downed"}   # = ZNS_Bridge B.CALLS: the only Lua entry points a call may reach
 TONES = {"warm", "neutral", "rude"}      # reply.tone: how the player treated the NPC in that line
 RESULT_STATUS = {"started", "done", "failed", "rejected", "replaced"}
+# boss fights (mod API 1.6, boss.py, docs/BOSS_BRAIN_2026-12-06.md): how one ended (= ZNS_BossBrain BB.ENDS)
+BOSS_ENDS = {"killed", "escaped", "timeout", "lost", "halt"}
+MAX_BOSS_KEYS = 40              # a boss snapshot's top-level fields at most
+MAX_COLONY_KEYS = 6             # a settlement work line's d fields at most (colony S2: h, men, jobs)
+MAX_DEFENSE_KEYS = 12           # a red alert line's d fields at most (colony S3: cx, cy, kind, n, sx, sy, spots, men)
 
 # type of every intent param name used in intents.DEFS
 PARAM_KIND = {
@@ -252,6 +259,9 @@ def check_ctx(ctx):
     cf = ctx.get("compFull")    # players who can't take a companion now (stage 3, 12-05): a short list of names
     if cf is not None and not (isinstance(cf, list) and len(cf) <= 16 and all(is_str(w, MAX_ID) for w in cf)):
         return False, "ctx.compFull"
+    ak = ctx.get("asked")       # their open question when a typed line wasn't one of its answers (typed answers 12-08)
+    if ak is not None and not is_str(ak, MAX_TEXT):
+        return False, "ctx.asked"
     offers = ctx.get("offers")
     if offers is not None:
         if not isinstance(offers, list) or len(offers) > MAX_OFFERS:
@@ -384,6 +394,39 @@ def check_from_lua(msg):
     if t == "lifeEnded":
         # a player's character died (ZNS_Legacy): the next one is a stranger to every NPC
         return (True, None) if is_str(msg.get("who"), MAX_ID) else (False, "lifeEnded.who")
+    if t == "defense":
+        # a red alert at a base (colony S3, ZNS_Defense): place its defenders. npc = "~def:<base id>"
+        if not is_str(msg.get("npc"), MAX_ID):
+            return False, "defense.npc"
+        if not (is_int(msg.get("aid")) and msg["aid"] >= 1):
+            return False, "defense.aid"
+        d = msg.get("d")
+        if not (isinstance(d, dict) and len(d) <= MAX_DEFENSE_KEYS):
+            return False, "defense.d"
+        return True, None
+    if t == "colony":
+        # a settlement's work board (colony S2, ZNS_SettleWork): who takes which job. npc = "~col:<settlement id>"
+        if not is_str(msg.get("npc"), MAX_ID):
+            return False, "colony.npc"
+        if not (is_int(msg.get("aid")) and msg["aid"] >= 1):
+            return False, "colony.aid"
+        d = msg.get("d")
+        if not (isinstance(d, dict) and len(d) <= MAX_COLONY_KEYS):
+            return False, "colony.d"
+        return True, None
+    if t in ("boss", "bossEnd"):
+        # a boss fight another mod runs (ZNS_BossBrain): a snapshot to plan, later how it ended. npc = the boss's
+        # memory key ("zombita.witch"), fid = this fight
+        if not is_str(msg.get("npc"), MAX_ID) or not is_str(msg.get("fid"), MAX_ID):
+            return False, t + ".npc"
+        if t == "boss":
+            d = msg.get("d")
+            if not (isinstance(d, dict) and len(d) <= MAX_BOSS_KEYS):
+                return False, "boss.d"
+            if msg.get("ask") is not None and not (is_int(msg["ask"]) and msg["ask"] >= 1):
+                return False, "boss.ask"
+            return True, None
+        return (True, None) if msg.get("how") in BOSS_ENDS else (False, "bossEnd.how")
     if t in ("danger", "dangerEnd"):
         # an NPC in danger (ZNS_DangerPlan): what it faces, and later how it went
         if not is_str(msg.get("npc"), MAX_ID):

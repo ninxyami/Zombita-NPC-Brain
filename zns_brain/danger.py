@@ -216,3 +216,141 @@ class DangerBrain:
                         " ON CONFLICT(npc, cx, cy) DO UPDATE SET ok = ok + excluded.ok, bad = bad + excluded.bad, "
                         "gt = excluded.gt", (npc, cx, cy, int(x), int(y), int(z), 1 if good else 0, 0 if good else 1, gt))
         self.db.commit()
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Red alert placement (colony S3, docs/COLONY_S3_DEFENSE_2026-12-08.md). A player calls a red alert at their base; Lua
+# (ZNS_Defense) places its defenders at once with a plain rule (best-facing spots first, nearest man) and sends one
+# `defense` line: { npc = "~def:<base>", aid, d = { cx, cy, kind, n, sx, sy (the threat's side, if a warning gave it),
+# spots = [ { i, x, y, z, inside, k = post | route } ], men = [ { id, w = gun | melee | none, hp, hurt, x, y } ] } }.
+# We answer with call "defense": { aid, v = 1, a = { npc id: spot i | 0 hold | -1 shelter }, why }. Lua checks every
+# entry and keeps its own placement for anything missing. Clarity, not power: we only choose who stands where.
+#   guns      the spots facing the threat, indoors or upstairs (cover and sight lines), a raid more than a horde
+#   melee     ground-floor spots facing it (the doors they come through); against a horde, inside rather than out
+#   hurt      (still armed) the back and the inside: they hold, they don't lead
+#   the back  with 3+ defenders and a known side, one keeps the far side (the one who adds least at the front)
+#   spread    every spot first; extra people double up on the best-facing spots
+DEF_W_FACE = 2.0          # facing the threat (-1..1) weighs this much
+DEF_W_COVER_GUN = 0.6     # a gun indoors
+DEF_W_UP_GUN = 0.8        # a gun upstairs
+DEF_W_DOOR_MELEE = 0.5    # melee on the ground floor outdoors facing them (a doorway, the yard)
+DEF_W_HORDE_INSIDE = 0.7  # melee against a horde: inside walls rather than out
+DEF_W_DIST = 1 / 40.0     # each tile to walk costs this much
+DEF_HURT_HP = 70          # at or under: weak, kept back
+DEF_BACK_FROM = 3
+DEF_MAX_MEN = 12
+
+
+class DefensePlanner:
+    """Places a base's defenders by threat side (pure: no memory, so it runs even without the memory store)."""
+
+    name = "defense"
+
+    @staticmethod
+    def _num(v, d=0.0):
+        return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) else d
+
+    def side(self, d):
+        sx, sy = self._num(d.get("sx")), self._num(d.get("sy"))
+        ln = math.hypot(sx, sy)
+        if ln < 1e-6:
+            return None
+        return sx / ln, sy / ln
+
+    def facing(self, s, cx, cy, side):
+        if side is None:
+            return 0.0
+        dx, dy = s["x"] - cx, s["y"] - cy
+        ln = math.hypot(dx, dy)
+        if ln < 0.5:
+            return 0.0
+        return (dx * side[0] + dy * side[1]) / ln
+
+    def score(self, m, s, face, kind):
+        w, hp = m["w"], m["hp"]
+        weak = m["hurt"] or hp <= DEF_HURT_HP
+        v = DEF_W_FACE * (-face if weak else face)
+        up = s["z"] > 0
+        if w == "gun":
+            if s["inside"]:
+                v += DEF_W_COVER_GUN
+            if up:
+                v += DEF_W_UP_GUN
+            if kind in ("raid", "hostile"):
+                v += 0.3 * face
+        else:
+            if up:
+                v -= DEF_W_UP_GUN
+            if kind == "horde":
+                v += DEF_W_HORDE_INSIDE if s["inside"] else -DEF_W_HORDE_INSIDE
+            elif not s["inside"] and face > 0.3:
+                v += DEF_W_DOOR_MELEE
+        if weak and s["inside"]:
+            v += 0.5
+        v -= DEF_W_DIST * math.hypot(m["x"] - s["x"], m["y"] - s["y"])
+        return v
+
+    def clean(self, d):
+        spots, men = [], []
+        for s in d.get("spots") if isinstance(d.get("spots"), list) else []:
+            if isinstance(s, dict) and isinstance(s.get("i"), int) and not isinstance(s.get("i"), bool):
+                spots.append({"i": s["i"], "x": self._num(s.get("x")), "y": self._num(s.get("y")),
+                              "z": self._num(s.get("z")), "inside": bool(s.get("inside")), "k": s.get("k")})
+        for m in d.get("men") if isinstance(d.get("men"), list) else []:
+            if isinstance(m, dict) and isinstance(m.get("id"), str) and 0 < len(m["id"]) <= 32:
+                men.append({"id": m["id"], "w": m.get("w") if m.get("w") in ("gun", "melee", "none") else "none",
+                            "hp": self._num(m.get("hp"), 100.0), "hurt": bool(m.get("hurt")),
+                            "x": self._num(m.get("x")), "y": self._num(m.get("y"))})
+        return spots, men[:DEF_MAX_MEN]
+
+    def place(self, d):
+        """-> ({ npc id: spot i | 0 | -1 }, why)."""
+        spots, men = self.clean(d)
+        if not men:
+            return {}, "nobody"
+        if not spots:
+            return {m["id"]: (0 if m["w"] != "none" else -1) for m in men}, "hold"
+        cx, cy = self._num(d.get("cx")), self._num(d.get("cy"))
+        side = self.side(d)
+        kind = d.get("kind") if isinstance(d.get("kind"), str) else "unknown"
+        face = {s["i"]: self.facing(s, cx, cy, side) for s in spots}
+        out = {}
+        fighters = [m for m in men if m["w"] != "none"]
+        for m in men:
+            if m["w"] == "none":
+                out[m["id"]] = -1               # Lua sends fighters only; an unarmed one goes to the shelter
+        # the back first: the far spot goes to whoever loses least by standing there
+        taken = set()
+        if side is not None and len(fighters) >= DEF_BACK_FROM and len(spots) >= 2:
+            back = min(spots, key=lambda s: (face[s["i"]], s["i"]))
+            front_best = {m["id"]: max(self.score(m, s, face[s["i"]], kind) for s in spots if s is not back)
+                          for m in fighters}
+            keeper = min(fighters, key=lambda m: (front_best[m["id"]] - self.score(m, back, face[back["i"]], kind),
+                                                  m["id"]))
+            out[keeper["id"]] = back["i"]
+            taken.add(back["i"])
+        # then every free spot once, the best (man, spot) pairs first
+        pairs = sorted(((self.score(m, s, face[s["i"]], kind), m["id"], s["i"]) for m in fighters
+                        for s in spots if m["id"] not in out and s["i"] not in taken), key=lambda p: (-p[0], p[1], p[2]))
+        for v, mid, si in pairs:
+            if mid in out or si in taken:
+                continue
+            out[mid] = si
+            taken.add(si)
+        # more people than spots: they double up where they help most
+        for m in fighters:
+            if m["id"] not in out:
+                best = max(spots, key=lambda s: (self.score(m, s, face[s["i"]], kind), -s["i"]))
+                out[m["id"]] = best["i"]
+        return out, ("side" if side is not None else "spread")
+
+    def on_defense(self, npc, msg):
+        """The `call` args for a `defense` line, or None."""
+        d, aid = msg.get("d"), msg.get("aid")
+        if not isinstance(d, dict) or not isinstance(aid, int) or isinstance(aid, bool):
+            return None
+        a, why = self.place(d)
+        if not a:
+            return None
+        log.debug("%s defense alert %s: %s (%s)", npc, aid, a, why)
+        return {"aid": aid, "v": 1, "a": a, "why": why}

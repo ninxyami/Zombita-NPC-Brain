@@ -206,8 +206,25 @@ def build_prompt(mem, npc, who, text, rec, ctx, gt, named=None):
                  '(about them, people, places, plans), written like "' + who + ' has a sister in Louisville", or "" '
                  "if nothing.")
     system = "\n".join(lines)
-    messages = [{"role": "user", "content": who + ' says to you: "' + text + '"'}]
+    content = who + ' says to you: "' + text + '"'
+    asked = asked_words(ctx.get("asked"))
+    if asked:
+        # the player's client sends it, so it stays in the player's message, never the system prompt (typed answers
+        # 12-08: their line was not one of the question's answers, it may still answer it in other words)
+        content = 'You had just asked ' + who + ': "' + asked + '" (still unanswered). ' + content
+    messages = [{"role": "user", "content": content}]
     return system, messages
+
+
+ASKED_MAX = 160    # = ZNS_TypedData.MAX_TEXT
+
+
+def asked_words(v):
+    """ctx.asked made safe for the prompt: one line, no double quotes, at most ASKED_MAX characters, or ""."""
+    if not isinstance(v, str):
+        return ""
+    s = " ".join(v.replace('"', "'").split())
+    return s[:ASKED_MAX]
 
 
 class ChatService:

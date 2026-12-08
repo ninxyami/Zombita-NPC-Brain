@@ -22,7 +22,9 @@ from . import intents, life, planner, protocol, relations
 from .community import Community
 from .language import Language
 from .offscreen import OffScreen, World
-from .danger import DangerBrain
+from .danger import DangerBrain, DefensePlanner
+from .colony import ColonyPlanner
+from .boss import BossBrain
 from .priors import Priors
 from .social_feed import SocialFeed, day_of, is_player_name
 from .mind import Mind
@@ -83,6 +85,19 @@ class Brain:
             bridge.decides = list(bridge.decides) + ["traffic", "catchup"]   # hb.decide: Lua only asks us then
         # danger plans (danger.py): an NPC in danger gets a plan its reflexes follow for a few seconds
         self.danger = DangerBrain(self.mind) if self.mind is not None else None
+        # boss tactics (boss.py, mod API 1.6): another mod's boss fight (Zombita's Witch) gets a plan every snapshot;
+        # its memory of the players lives in the same file. Lua only asks once our hb.decide names "boss"
+        self.boss = BossBrain(memory.db) if memory is not None else None
+        if self.boss is not None:
+            bridge.decides = list(bridge.decides) + ["boss"]
+        # red alert placement (colony S3, danger.DefensePlanner): a base's defenders by threat side. Pure, so it runs
+        # even without the memory store. Lua only asks once our hb.decide names "defense"
+        self.defense = DefensePlanner()
+        bridge.decides = list(bridge.decides) + ["defense"]
+        # settlement work (colony S2, colony.ColonyPlanner): who takes which job on a settlement's board. Pure too.
+        # Lua only asks once our hb.decide names "colony"; it keeps its own standby rule otherwise
+        self.colony = ColonyPlanner()
+        bridge.decides = list(bridge.decides) + ["colony"]
         # Pulse priors (priors.py): real players' choices weigh ours. The engine loads them (setting pulse_priors);
         # a Brain built without them (tests, the selftest) has none, so its choices don't depend on the model files
         if priors is None or self.mind is None:
@@ -250,6 +265,20 @@ class Brain:
             self.live_danger.pop(npc, None)
             if self.danger is not None:
                 self.danger.on_end(npc, msg, msg["gt"])
+        elif t == "boss":
+            if self.boss is not None:
+                self.boss.on_snap(npc, msg)        # planned in think(): only the newest snapshot of each boss
+        elif t == "bossEnd":
+            if self.boss is not None:
+                self.boss.on_end(npc, msg, msg["gt"])
+        elif t == "colony":
+            plan = self.guarded("settlement work picks", self.colony.on_colony, npc, msg)
+            if plan is not None:
+                self._try("call", self.bridge.send_call, npc, "colony", plan)
+        elif t == "defense":
+            plan = self.guarded("red alert placement", self.defense.on_defense, npc, msg)
+            if plan is not None:
+                self._try("call", self.bridge.send_call, npc, "defense", plan)
         elif t == "lifeEnded" and self.mind is not None:
             old = self.mind.forget_person(msg["who"], msg["gt"])
             log.info("%s's character died: the next one is a stranger (the past kept as %s)", msg["who"], old)
@@ -267,6 +296,10 @@ class Brain:
         if self.social is not None:
             self.social_tick()
         gt = self.bridge.gt
+        if self.boss is not None and (self.boss.waiting or self.boss.fights):
+            # first: a boss plan is wanted within the mod's wait (its own Lua rules run without one)
+            for npc, plan in self.guarded("boss tactics", self.boss.tick, gt) or []:
+                self._try("call", self.bridge.send_call, npc, "boss", plan)
         if self.chat is not None:
             for rep in self.chat.poll():
                 self.guarded("a typed-talk reply", self.send_reply, rep)
