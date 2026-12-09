@@ -11,7 +11,7 @@ It is optional. It needs no account, no API key and no internet.
 > **Please read:** the mod is made for the SoUP server and is in early beta. You can use it in your own game or
 > server, but you may not get every feature, and things can change or break between updates.
 
-Current build: **2026.12.09.1**
+Current build: **2026.12.09.3**
 
 ## Which download do I need?
 

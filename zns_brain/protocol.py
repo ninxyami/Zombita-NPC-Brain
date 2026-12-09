@@ -36,21 +36,21 @@ PYTHON_DENY = {"FLEE", "FIGHT", "DATE", "JOB", "RIDE_WITH"}   # a date needs the
 # the brain; JOB and RIDE_WITH only come from a player's deal (ZNS_Hiring) or car (ZNS_DriveLife)
 
 LUA_TYPES = {"head", "hb", "snap", "event", "result", "chat", "lifeEnded", "danger", "dangerEnd", "boss", "bossEnd",
-             "bandit", "banditEnd",
+             "crow", "crowEnd", "bandit", "banditEnd",     # bandit*: 09.1's kinds (ALIAS: remove after Zombita 1.9.15)
              "defense", "colony"}
 PY_TYPES = {"head", "hb", "intent", "fact", "rel", "say", "reply", "call"}
 CALL_FNS = {"community", "opinion", "news", "rumor", "danger", "loyalty", "traffic", "catchup", "boss", "defense",
-            "colony", "bandit"}
+            "colony", "crow", "bandit"}
 DANGER_ENDS = {"fled", "hid", "fought", "hurt", "bitten", "downed"}   # = ZNS_Bridge B.CALLS: the only Lua entry points a call may reach
 TONES = {"warm", "neutral", "rude"}      # reply.tone: how the player treated the NPC in that line
 RESULT_STATUS = {"started", "done", "failed", "rejected", "replaced"}
 # boss fights (mod API 1.6, boss.py, docs/BOSS_BRAIN_2026-12-06.md): how one ended (= ZNS_BossBrain BB.ENDS)
 BOSS_ENDS = {"killed", "escaped", "timeout", "lost", "halt"}
 MAX_BOSS_KEYS = 40              # a boss snapshot's top-level fields at most
-# bandit squads (mod API 1.9, bandits.py, ZNS_BanditSquad): how one wave ended, and a snapshot's size
-BANDIT_ENDS = {"won", "lost", "draw", "fled", "removed"}
-MAX_BANDIT_KEYS = 32            # a squad snapshot's top-level fields at most
-MAX_BANDIT_END_KEYS = 16
+# crow squads (mod API 1.9, crows.py, ZNS_CrowSquad): how one wave ended, and a snapshot's size
+CROW_ENDS = {"won", "lost", "draw", "fled", "removed"}
+MAX_CROW_KEYS = 32            # a squad snapshot's top-level fields at most
+MAX_CROW_END_KEYS = 16
 MAX_COLONY_KEYS = 6             # a settlement work line's d fields at most (colony S2: h, men, jobs)
 MAX_DEFENSE_KEYS = 12           # a red alert line's d fields at most (colony S3: cx, cy, kind, n, sx, sy, spots, men)
 
@@ -419,20 +419,20 @@ def check_from_lua(msg):
         if not (isinstance(d, dict) and len(d) <= MAX_COLONY_KEYS):
             return False, "colony.d"
         return True, None
-    if t in ("bandit", "banditEnd"):
-        # a bandit squad (ZNS_BanditSquad): a snapshot to plan, later how a wave ended. npc = the squad id ("~bs3")
+    if t in ("crow", "crowEnd", "bandit", "banditEnd"):
+        # a crow squad (ZNS_CrowSquad): a snapshot to plan, later how a wave ended. npc = the squad id ("~cs3")
         if not is_str(msg.get("npc"), MAX_ID):
             return False, t + ".npc"
         d = msg.get("d")
-        if t == "bandit":
-            if not (isinstance(d, dict) and len(d) <= MAX_BANDIT_KEYS):
-                return False, "bandit.d"
+        if t in ("crow", "bandit"):
+            if not (isinstance(d, dict) and len(d) <= MAX_CROW_KEYS):
+                return False, "crow.d"
             if msg.get("ask") is not None and not (is_int(msg["ask"]) and msg["ask"] >= 1):
-                return False, "bandit.ask"
+                return False, "crow.ask"
             return True, None
-        if d is not None and not (isinstance(d, dict) and len(d) <= MAX_BANDIT_END_KEYS):
-            return False, "banditEnd.d"
-        return (True, None) if msg.get("how") in BANDIT_ENDS else (False, "banditEnd.how")
+        if d is not None and not (isinstance(d, dict) and len(d) <= MAX_CROW_END_KEYS):
+            return False, "crowEnd.d"
+        return (True, None) if msg.get("how") in CROW_ENDS else (False, "crowEnd.how")
     if t in ("boss", "bossEnd"):
         # a boss fight another mod runs (ZNS_BossBrain): a snapshot to plan, later how it ended. npc = the boss's
         # memory key ("zombita.witch"), fid = this fight

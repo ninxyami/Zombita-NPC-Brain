@@ -1,21 +1,21 @@
-"""Bandit squads (docs/BANDITS_2026-12-09.md, mod API 1.9): the engine is each squad's tactician, Lua moves them.
+"""Crow squads (docs/CROWS_2026-12-09.md, mod API 1.9): the engine is each squad's tactician, Lua moves them.
 
-Bandits are not townies: they never live in the world. Another mod (Zombita's jobs) or staff spawns a squad (one tag)
-round a player; server/ZNS/ZNS_BanditSquad.lua sends a `bandit` snapshot of each squad every ~1.5 s, and the engine
-answers at once with a squad plan (bridge call fn "bandit") that lives a few real seconds: the phase (stalk / hold /
+Crows are not townies: they never live in the world. Another mod (Zombita's jobs) or staff spawns a squad (one tag)
+round a player; server/ZNS/ZNS_CrowSquad.lua sends a `crow` snapshot of each squad every ~1.5 s, and the engine
+answers at once with a squad plan (bridge call fn "crow") that lives a few real seconds: the phase (stalk / hold /
 lure / strike / press / regroup / retreat), one role and point per member, whom to shoot first, a lure point, the
 squad's shout. No plan in time = Lua's own fallback rules (the same tactics, simpler), so a squad never freezes.
 
 Fair by design (Nin: hard but clear): a snapshot carries only what the squad saw or heard (players the members are
 aware of, the target's believed spot and how old it is, what they could see of a player: weapon, car, reloading,
 zombies on them), and the map Lua's own walk and sight tests read round that believed spot (16 directions x 2
-distances: open, and seen from there). The engine never knows where a player is beyond that. Bandits are hard because
+distances: open, and seen from there). The engine never knows where a player is beyond that. Crows are hard because
 they are smart: they wait out of sight for a weak moment, hit together (never one by one), flank from two or three
 sides, pin and push, bait zombies onto a player, block a car or a doorway, fall back hurt and regroup, and run when
-the squad is broken. Every change of plan has a reason key and a shout (dialogue/bandits.txt), so players can read it.
+the squad is broken. Every change of plan has a reason key and a shout (dialogue/crows.txt), so players can read it.
 
 Learning (Nin 12-09: "they learn from you"): a small tactical profile per player, across raids, in the engine's
-memory file (tables bandit_players, bandit_tactics), never in the game's ModData: hides in buildings, drives off,
+memory file (tables crow_players, crow_tactics), never in the game's ModData: hides in buildings, drives off,
 fights at range or up close, fights zombies first, spots ambushes early, which side they were hit from. Each wave's
 outcome teaches which tactic worked against that player; the next wave picks a counter from the profile, weighted by
 what worked, with variety (a counter used in the last waves weighs less), so squads stay readable but never the same.
@@ -33,23 +33,23 @@ import random
 import time
 import zlib
 
-log = logging.getLogger("zns_brain.bandits")
+log = logging.getLogger("zns_brain.crows")
 
 PLAN_V = 1                 # plan.v (Lua checks it)
 DIRS = 16                  # = the Lua ring masks: direction i is i * 22.5 degrees (cos -> x, sin -> y)
 MAX_MEMBERS = 15           # orders per plan (the bridge's call lists hold 16)
 MAX_PLAYERS = 6
 MAX_CLUSTERS = 8           # zombie clusters read from a snapshot
-MAX_SQUADS = 12            # squads planned at once (the server cap is 30 bandits)
+MAX_SQUADS = 12            # squads planned at once (the server cap is 30 crows)
 BUDGET_MS = 8.0
 STALE_S = 300              # real s without a snapshot: the squad is gone for us (no learning without an end line)
-TTL_MIN, TTL_MAX = 2, 3     # Lua drops a plan older than 3 s anyway (ZNS_BanditSquad PLAN_MAX_MS)
+TTL_MIN, TTL_MAX = 2, 3     # Lua drops a plan older than 3 s anyway (ZNS_CrowSquad PLAN_MAX_MS)
 PHASES = ("stalk", "hold", "lure", "strike", "press", "regroup", "retreat")
 ROLES = ("move", "hold", "shoot", "rush", "flank", "lure", "cover", "block", "flee")
 HOLD_FIRE = ("move", "hold", "lure", "cover")      # Lua: these never start a fight (self-defence aside)
 BARKS = ("flank", "hold", "go", "lure", "regroup", "retreat", "focus", "breach", "car", "push")
 TACTICS = ("ambush", "flank2", "flank3", "bait_zeds", "breach", "block_car", "suppress_push", "rush", "snipe", "wide")
-# difficulty 1..5 (opts.difficulty / sandbox banditDifficulty): which tactics a squad knows. Stats never change.
+# difficulty 1..5 (opts.difficulty / sandbox crowDifficulty): which tactics a squad knows. Stats never change.
 TACTIC_MIN_DIFF = {"ambush": 1, "rush": 1, "flank2": 2, "suppress_push": 2, "snipe": 2, "flank3": 3, "breach": 3,
                    "block_car": 3, "wide": 3, "bait_zeds": 4}
 # the plan hint a mod may pass (opts.plan): its tactic, tried first
@@ -230,7 +230,7 @@ class View:
 
 
 # ---------------------------------------------------------------------------------------------------------- memory
-class BanditMemory:
+class CrowMemory:
     """Per player across raids: traits (0..1) and which tactics worked against them, in the engine's memory file."""
 
     def __init__(self, db):
@@ -239,12 +239,28 @@ class BanditMemory:
         if db is None:
             return
         db.executescript("""
-        CREATE TABLE IF NOT EXISTS bandit_players (who TEXT PRIMARY KEY, waves INTEGER DEFAULT 0, traits TEXT,
+        CREATE TABLE IF NOT EXISTS crow_players (who TEXT PRIMARY KEY, waves INTEGER DEFAULT 0, traits TEXT,
             dirs TEXT, recent TEXT, gt REAL);
-        CREATE TABLE IF NOT EXISTS bandit_tactics (who TEXT NOT NULL, tactic TEXT NOT NULL, w REAL DEFAULT 1,
+        CREATE TABLE IF NOT EXISTS crow_tactics (who TEXT NOT NULL, tactic TEXT NOT NULL, w REAL DEFAULT 1,
             n INTEGER DEFAULT 0, gt REAL, PRIMARY KEY (who, tactic));
         """)
+        self.migrate(db)
         db.commit()
+
+    def migrate(self, db):
+        """09.1 learned under bandit_players / bandit_tactics: copied into crow_* once (the old tables are kept, never
+        dropped). ALIAS: remove after Zombita 1.9.15 and the Brain swap."""
+        old = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        moved = 0
+        if "bandit_players" in old and db.execute("SELECT count(*) FROM crow_players").fetchone()[0] == 0:
+            moved += db.execute("INSERT OR IGNORE INTO crow_players (who, waves, traits, dirs, recent, gt) "
+                                "SELECT who, waves, traits, dirs, recent, gt FROM bandit_players").rowcount or 0
+        if "bandit_tactics" in old and db.execute("SELECT count(*) FROM crow_tactics").fetchone()[0] == 0:
+            moved += db.execute("INSERT OR IGNORE INTO crow_tactics (who, tactic, w, n, gt) "
+                                "SELECT who, tactic, w, n, gt FROM bandit_tactics").rowcount or 0
+        if moved:
+            log.info("crows: %d learned rows copied from 09.1's bandit tables", moved)
+        return moved
 
     def player(self, who):
         if who in self.cache:
@@ -252,7 +268,7 @@ class BanditMemory:
         out = {"waves": 0, "traits": {t: 0.0 for t in TRAITS}, "dirs": [0] * 8, "recent": []}
         row = None
         if self.db is not None and who:
-            row = self.db.execute("SELECT waves, traits, dirs, recent FROM bandit_players WHERE who=?",
+            row = self.db.execute("SELECT waves, traits, dirs, recent FROM crow_players WHERE who=?",
                                   (who,)).fetchone()
         if row is not None:
             try:
@@ -271,7 +287,7 @@ class BanditMemory:
     def weight(self, who, tactic):
         if self.db is None or not who:
             return 1.0
-        row = self.db.execute("SELECT w FROM bandit_tactics WHERE who=? AND tactic=?", (who, tactic)).fetchone()
+        row = self.db.execute("SELECT w FROM crow_tactics WHERE who=? AND tactic=?", (who, tactic)).fetchone()
         return row[0] if row else 1.0
 
     def save_wave(self, who, obs, hit_dir, tactic, gt):
@@ -293,7 +309,7 @@ class BanditMemory:
         if tactic in TACTICS:
             p["recent"] = (p["recent"] + [tactic])[-RECENT:]
         p["waves"] += 1
-        self.db.execute("INSERT OR REPLACE INTO bandit_players (who, waves, traits, dirs, recent, gt) VALUES "
+        self.db.execute("INSERT OR REPLACE INTO crow_players (who, waves, traits, dirs, recent, gt) VALUES "
                         "(?, ?, ?, ?, ?, ?)", (who, p["waves"], json.dumps({k: round(v, 3) for k, v in
                                                                              p["traits"].items()}),
                                                json.dumps(p["dirs"]), json.dumps(p["recent"]), gt))
@@ -303,22 +319,22 @@ class BanditMemory:
         """outcome +1 (it worked: the target went down or was hurt badly), -1 (the squad was beaten), 0 nothing."""
         if self.db is None or not who or tactic not in TACTICS or outcome == 0:
             return
-        row = self.db.execute("SELECT w, n FROM bandit_tactics WHERE who=? AND tactic=?", (who, tactic)).fetchone()
+        row = self.db.execute("SELECT w, n FROM crow_tactics WHERE who=? AND tactic=?", (who, tactic)).fetchone()
         w, n = (row[0], row[1]) if row else (1.0, 0)
         w = max(W_MIN, min(W_MAX, w * (W_WIN if outcome > 0 else W_LOSS)))
-        self.db.execute("INSERT OR REPLACE INTO bandit_tactics (who, tactic, w, n, gt) VALUES (?, ?, ?, ?, ?)",
+        self.db.execute("INSERT OR REPLACE INTO crow_tactics (who, tactic, w, n, gt) VALUES (?, ?, ?, ?, ?)",
                         (who, tactic, w, n + 1, gt))
 
     def prune(self, gt):
         """Old profiles fade out; at most MAX_PROFILES players."""
         if self.db is None:
             return 0
-        gone = self.db.execute("DELETE FROM bandit_players WHERE gt < ?", (gt - FADE_GT,)).rowcount or 0
-        n = self.db.execute("SELECT count(*) FROM bandit_players").fetchone()[0]
+        gone = self.db.execute("DELETE FROM crow_players WHERE gt < ?", (gt - FADE_GT,)).rowcount or 0
+        n = self.db.execute("SELECT count(*) FROM crow_players").fetchone()[0]
         if n > MAX_PROFILES:
-            gone += self.db.execute("DELETE FROM bandit_players WHERE who IN (SELECT who FROM bandit_players "
+            gone += self.db.execute("DELETE FROM crow_players WHERE who IN (SELECT who FROM crow_players "
                                     "ORDER BY gt LIMIT ?)", (n - MAX_PROFILES,)).rowcount or 0
-        self.db.execute("DELETE FROM bandit_tactics WHERE who NOT IN (SELECT who FROM bandit_players)")
+        self.db.execute("DELETE FROM crow_tactics WHERE who NOT IN (SELECT who FROM crow_players)")
         if gone:
             self.cache = {}
         return gone
@@ -620,8 +636,9 @@ class Planner:
                     near = self.cells(1) or self.cells(1, unseen=False)
                     role, pt = "flank", (v.cell(near[(k * 5) % len(near)], 1) if near else None)
                 elif not m.gun:
-                    role = "rush" if (busy_t or len(guns) == 0 or sq.tactic == "rush" or
-                                      self.now - sq.phase_at > 8) else "hold"
+                    # melee only on a busy target (live test 12-09: fire from range first); no gun at all: after a moment
+                    role = "rush" if (busy_t or sq.tactic == "rush" or
+                                      (len(guns) == 0 and self.now - sq.phase_at > 4)) else "hold"
                 elif sq.tactic == "snipe":
                     role = "shoot"
                 elif sq.tactic in ("flank2", "flank3", "wide") and cell is not None and not self.at_cell(m):
@@ -644,16 +661,21 @@ BARK_OF = {"stalk": None, "hold": "hold", "lure": "lure", "strike": "go", "press
            "retreat": "retreat"}
 
 
-class BanditBrain:
-    """`bandit` / `banditEnd` lines in, squad plans out (bridge call fn "bandit")."""
+class CrowBrain:
+    """`crow` / `crowEnd` lines in, squad plans out (bridge call fn "crow")."""
 
     def __init__(self, db=None, clock=time.monotonic):
-        self.mem = BanditMemory(db)
+        self.mem = CrowMemory(db)
         self.clock = clock
         self.squads = {}
+        self.fns = {}
         self.waiting = {}
         self.pruned_gt = None
         self.stats = {"snaps": 0, "plans": 0, "ends": 0, "over_budget": 0, "bad": 0, "learned": 0}
+
+    def fn_of(self, npc):
+        """The bridge call a squad's plan goes back as ("crow", or "bandit" for a 09.1 mod)."""
+        return self.fns.get(npc, "crow")
 
     # ---------------------------------------------------------------- lines from Lua
     def on_snap(self, npc, msg):
@@ -666,9 +688,11 @@ class BanditBrain:
             self.stats["bad"] += 1
             return
         self.waiting[npc] = msg
+        # answer in the kind it was asked: a 09.1 mod asks "bandit" (ALIAS: remove after Zombita 1.9.15)
+        self.fns[npc] = "bandit" if msg.get("type") == "bandit" else "crow"
 
     def on_end(self, npc, msg, gt):
-        """One wave ended (Lua: every bandit of the call is gone). Learn from it; the squad stays for its next wave."""
+        """One wave ended (Lua: every crow of the call is gone). Learn from it; the squad stays for its next wave."""
         sq = self.squads.get(npc)
         self.waiting.pop(npc, None)
         d = msg.get("d") if isinstance(msg.get("d"), dict) else {}
@@ -695,7 +719,7 @@ class BanditBrain:
         if sq is not None:
             ctr = ("%s: %s -> %s" % (who, TRAIT_WORDS[sq.counter[0]], TACTIC_WORDS[sq.counter[1]])
                    if sq.counter else "no counter")
-            log.info("bandits %s wave %d vs %s ended %s: tactic %s (%s), phases %s, %d plans, lost %s of %s, dmg %d, "
+            log.info("crows %s wave %d vs %s ended %s: tactic %s (%s), phases %s, %d plans, lost %s of %s, dmg %d, "
                      "learned %s", npc, sq.wave, who, how, sq.tactic, ctr, ">".join(sq.phases), sq.plans,
                      d.get("lost", "?"), d.get("n", "?"), int(dmg), "+" if outcome > 0 else ("-" if outcome < 0 else "0"))
         if _flag(d.get("last")):
@@ -736,7 +760,7 @@ class BanditBrain:
         if sq.wave != v.wave or sq.tactic is None:
             sq.new_wave(v, now)
             sq.tactic, sq.counter = choose_tactic(v, prof, self.mem, v.target, sq.rng)
-            log.info("bandits %s wave %d vs %s: tactic %s%s (difficulty %d%s)", npc, v.wave, v.target, sq.tactic,
+            log.info("crows %s wave %d vs %s: tactic %s%s (difficulty %d%s)", npc, v.wave, v.target, sq.tactic,
                      (" = counter, %s %s" % (v.target, TRAIT_WORDS[sq.counter[0]])) if sq.counter else "", v.diff,
                      (", plan " + v.hint) if v.hint else "")
         sq.note(v)
@@ -777,6 +801,6 @@ class BanditBrain:
         sq.plan = plan
         self.stats["plans"] += 1
         if changed:
-            log.info("bandits %s #%d %s why=%s tac=%s focus=%s n=%d lost=%d", npc, sq.plans, ph, why, sq.tactic,
+            log.info("crows %s #%d %s why=%s tac=%s focus=%s n=%d lost=%d", npc, sq.plans, ph, why, sq.tactic,
                      sq.focus, len(v.members), v.lost)
         return plan

@@ -25,7 +25,7 @@ from .offscreen import OffScreen, World
 from .danger import DangerBrain, DefensePlanner
 from .colony import ColonyPlanner
 from .boss import BossBrain
-from .bandits import BanditBrain
+from .crows import CrowBrain
 from .priors import Priors
 from .social_feed import SocialFeed, day_of, is_player_name
 from .mind import Mind
@@ -91,11 +91,12 @@ class Brain:
         self.boss = BossBrain(memory.db) if memory is not None else None
         if self.boss is not None:
             bridge.decides = list(bridge.decides) + ["boss"]
-        # bandit squads (bandits.py, mod API 1.9): the squad tactician; per-player tactical profiles live in the same
-        # file. Lua only asks once our hb.decide names "bandit" (its own fallback rules run otherwise)
-        self.bandits = BanditBrain(memory.db) if memory is not None else None
-        if self.bandits is not None:
-            bridge.decides = list(bridge.decides) + ["bandit"]
+        # crow squads (crows.py, mod API 1.9): the squad tactician; per-player tactical profiles live in the same
+        # file. Lua only asks once our hb.decide names "crow" (its own fallback rules run otherwise)
+        self.crows = CrowBrain(memory.db) if memory is not None else None
+        if self.crows is not None:
+            # "bandit": a 09.1 mod asks under that name (ALIAS: remove after Zombita 1.9.15)
+            bridge.decides = list(bridge.decides) + ["crow", "bandit"]
         # red alert placement (colony S3, danger.DefensePlanner): a base's defenders by threat side. Pure, so it runs
         # even without the memory store. Lua only asks once our hb.decide names "defense"
         self.defense = DefensePlanner()
@@ -277,12 +278,12 @@ class Brain:
         elif t == "bossEnd":
             if self.boss is not None:
                 self.boss.on_end(npc, msg, msg["gt"])
-        elif t == "bandit":
-            if self.bandits is not None:
-                self.bandits.on_snap(npc, msg)     # planned in think(): only the newest snapshot of each squad
-        elif t == "banditEnd":
-            if self.bandits is not None:
-                self.guarded("a bandit wave's end", self.bandits.on_end, npc, msg, msg["gt"])
+        elif t in ("crow", "bandit"):
+            if self.crows is not None:
+                self.crows.on_snap(npc, msg)     # planned in think(): only the newest snapshot of each squad
+        elif t in ("crowEnd", "banditEnd"):
+            if self.crows is not None:
+                self.guarded("a crow wave's end", self.crows.on_end, npc, msg, msg["gt"])
         elif t == "colony":
             plan = self.guarded("settlement work picks", self.colony.on_colony, npc, msg)
             if plan is not None:
@@ -312,10 +313,10 @@ class Brain:
             # first: a boss plan is wanted within the mod's wait (its own Lua rules run without one)
             for npc, plan in self.guarded("boss tactics", self.boss.tick, gt) or []:
                 self._try("call", self.bridge.send_call, npc, "boss", plan)
-        if self.bandits is not None and (self.bandits.waiting or self.bandits.squads):
+        if self.crows is not None and (self.crows.waiting or self.crows.squads):
             # a squad plan is wanted within its snapshot gap too (Lua's fallback runs without one)
-            for npc, plan in self.guarded("bandit squads", self.bandits.tick, gt) or []:
-                self._try("call", self.bridge.send_call, npc, "bandit", plan)
+            for npc, plan in self.guarded("crow squads", self.crows.tick, gt) or []:
+                self._try("call", self.bridge.send_call, npc, self.crows.fn_of(npc), plan)
         if self.chat is not None:
             for rep in self.chat.poll():
                 self.guarded("a typed-talk reply", self.send_reply, rep)
