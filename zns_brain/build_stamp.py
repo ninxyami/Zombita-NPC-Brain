@@ -5,4 +5,4 @@ from the same folder carries the same stamp. The engine sends it in every heartb
 player once when the engine and the mod are far apart. Do not edit by hand: run tools/bump_version.py.
 """
 
-MOD_BUILD = "2026.12.07.5"
+MOD_BUILD = "2026.12.09.1"
