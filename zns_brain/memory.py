@@ -31,6 +31,10 @@ KIND_IMP = {
     "date": 0.6, "romance": 0.8, "heartbreak": 0.85,
     "mood": 0.35,         # a moodlet started (ZNS_Mood); weighed by its points below
     "checkin": 0.6,       # what a player answered to their check-in question (ZNS_Talk, lane TALK build 9)
+    # coming back from death (ZNS_Mortality "returned") and the fallen + the cast (12-12, ZNS_Fallen / ZNS_Roster):
+    # its zombie marked on the map, how it came back (hunted / waited / healed), a cast member coming home or dying
+    # (the death itself is the "death" row)
+    "returned": 0.9, "fallenMarked": 0.9, "fallenReturned": 0.95, "rosterArrived": 0.5, "rosterDied": 0.3,
 }
 DEFAULT_IMP = 0.3
 NEVER_FORGET = 0.9            # importance at or above this is never deleted
@@ -68,6 +72,10 @@ DEEDS = {
     "sxJokeHit": (1, 0.25), "sxJokeFlat": (-1, 0.1), "sxTeaseHit": (1, 0.25), "sxTeaseHurt": (-1, 0.4),
     "sxArgue": (-1, 0.4), "sxArgueFold": (-1, 0.45), "sxArgueCalm": (-1, 0.15), "comforted": (1, 0.45),
     "sxInterestShared": (1, 0.3), "sxInterestCurious": (0, 0.2), "sxInterestBored": (0, 0.1),
+    # the fallen (ZNS_TalkData, 12-12): broughtBack = trust 20, liking 15, debt 20 (more than savedLife) for putting
+    # its zombie down; broughtFriendBack = trust 3, liking 5 from a friend of the one brought back. Before these rows
+    # both fell to the keyword match as neutral talk (0, 0.2)
+    "broughtBack": (1, 0.95), "broughtFriendBack": (1, 0.35),
 }
 GOOD_WORDS = ("gift", "help", "save", "fed", "shelter", "letin", "host", "treat", "heal", "trade", "kind", "joined",
               "warm", "thank", "rescue")
@@ -555,6 +563,7 @@ DEED_PHRASES = [
     ("dateLeft", "walked off in the middle of our date"), ("becamePartners", "became my partner"),
     ("movedInTogether", "moved in with me"), ("anniversary", "remembered our anniversary"),
     ("brokeUp", "broke up with me"), ("twoTiming", "was seeing someone else behind my back"),
+    ("broughtBack", "put my zombie down and brought me back"), ("broughtFriendBack", "brought a friend of mine back"),
 ]
 
 
@@ -570,7 +579,33 @@ EVENT_WORDS = {
     "saw_zombies": "I saw zombies", "fought": "I fought zombies", "life": "I made a big choice",
     "trade": "a trade", "request": "a favor I asked for",
     "date": "a date", "romance": "my love life", "heartbreak": "a breakup", "lostLove": "I lost someone I loved",
+    "returned": "I came back from death", "fallenMarked": "I turned and walked with the dead",
+    "fallenReturned": "I came back", "rosterArrived": "I came home", "rosterDied": "I died",
 }
+# the fallen and the cast (ZNS_Fallen / ZNS_Roster, 12-12): key=value data in the text, told by fallen_line
+STORY_KINDS = ("fallenMarked", "fallenReturned", "rosterArrived", "rosterDied")
+# how I came back (ZNS_Fallen "fallenReturned" how=...)
+RETURN_WORDS = {"hunted": "someone put my zombie down and I came back", "waited": "I came back on my own; nobody "
+                "came for me", "healed": "I came back after being left for dead"}
+
+
+def kv_text(text):
+    """ "how=hunted abandoned=1" -> dict. The last key keeps the rest of the line (a town name with spaces)."""
+    out = {}
+    if not isinstance(text, str):
+        return out
+    parts = text.split("=")
+    key = parts[0].strip()
+    for i in range(1, len(parts)):
+        val = parts[i]
+        if i < len(parts) - 1:
+            val, _, nxt = val.rpartition(" ")
+        else:
+            nxt = ""
+        if key:
+            out[key] = val.strip()
+        key = nxt.strip()
+    return out
 
 
 def event_line(r):
@@ -581,12 +616,38 @@ def event_line(r):
             if name == text:
                 return (who or "someone") + " " + phrase
         return (who or "someone") + (" was good to me" if sign > 0 else (" wronged me" if sign < 0 else " talked to me"))
+    if kind in STORY_KINDS:
+        return fallen_line(kind, who, kv_text(text))
     base = EVENT_WORDS.get(kind, kind)
     if text and kind not in ("deed", "talk"):
         base = base + ": " + str(text)[:80]
     if is_person(who) and kind not in ("death",):
         base = base + " (" + who + ")"
     return base
+
+
+def fallen_line(kind, who, f):
+    """The fallen and the cast in the NPC's own words (the event text is key=value data, not words)."""
+    if kind == "fallenReturned":
+        how = f.get("how")
+        if how == "hunted" and is_person(who):
+            line = who + " put my zombie down and brought me back"
+        else:
+            line = RETURN_WORDS.get(how, EVENT_WORDS[kind])
+        try:
+            n = int(f.get("abandoned") or 0)
+        except ValueError:
+            n = 0
+        if n >= 2:
+            line += (", %d times now" if how == "waited" else "; before this, nobody came for me %d times") % n
+        return line
+    if kind == "rosterArrived":
+        town = f.get("town")
+        return "I came home" + ((" to " + town) if town and town != "nil" else "")
+    if kind == "rosterDied":
+        cause = f.get("cause")
+        return "I died" + ((" (" + cause + ")") if cause and cause != "nil" else "")
+    return EVENT_WORDS[kind]
 
 
 def chat_importance(text):

@@ -48,6 +48,7 @@ FROM_DEED = {
     "rescued": [("grateful", {"rep": "admires"}), ("lifeTrust", {"minTrust": 35})],
     "treatWounds": [("grateful", {"rep": "admires"})],
     "savedFromZombie": [("grateful", {"rep": "admires"})],
+    "broughtBack": [("grateful", {"rep": "admires"}), ("lifeTrust", {"minTrust": 35})],   # ZNS_Fallen 12-12
     "sheltered": [("grateful", {"rep": "admires"})],
     "foundFriend": [("grateful", {})], "helpedUp": [("grateful", {})], "reqDone": [("grateful", {})],
     "toldAboutFriend": [("grateful", {})],

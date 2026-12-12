@@ -17,7 +17,7 @@ import logging
 import time
 
 from . import memory as M
-from . import bonds, relations, schema
+from . import bonds, cast, relations, schema
 from .guard import Guard
 
 log = logging.getLogger("zns_brain.chat")
@@ -148,6 +148,9 @@ def build_prompt(mem, npc, who, text, rec, ctx, gt, named=None):
     tl = trait_lines(rec.get("traits") or {})
     if tl:
         lines.append("- personality: " + ", ".join(tl))
+    # a cast member (ZNS_Roster, rec.cast): its written life; being left to walk as a zombie (ZNS_Fallen) colours it
+    lines.extend(cast.persona_lines(rec))
+    lines.extend(cast.bitter_lines(rec))
     lines.append("- mood right now: " + schema.mood_name(rec))
     # the emotion and its reasons in plain words (ZNS_Mood, sent in the snapshot by ZNS_Bridge.recLite)
     feel = rec.get("feel")

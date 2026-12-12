@@ -19,6 +19,8 @@ import logging
 import time
 
 from . import ai_budget
+from . import cast
+from . import memory as M
 from . import settings as S
 
 log = logging.getLogger("zns_brain.ai")
@@ -226,19 +228,25 @@ def describe_options(opts, n=3):
     return out
 
 
+def who_line(rec):
+    """A cast member's written life and its bitterness in one sentence (cast.py), with a leading space; "" = none."""
+    s = cast.short_line(rec or {})
+    return (" " + s) if s else ""
+
+
 def judge_prompt(name, rec, ctx, opts):
     needs = rec.get("needs") or {}
-    return ("You are %s. Right now it is %s:00, danger %.1f. Needs (100 = fine): hunger %s, thirst %s, energy %s, "
+    return ("You are %s.%s Right now it is %s:00, danger %.1f. Needs (100 = fine): hunger %s, thirst %s, energy %s, "
             "social %s. Your options, best first by your gut:\n%s\nPick the one this person would really do. Give a "
             "reason in their voice, one short sentence." %
-            (name, ctx.get("hour", "?"), ctx.get("danger") or 0, needs.get("hunger"), needs.get("thirst"),
+            (name, who_line(rec), ctx.get("hour", "?"), ctx.get("danger") or 0, needs.get("hunger"), needs.get("thirst"),
              needs.get("energy"), needs.get("social"), "\n".join(describe_options(opts))))
 
 
 def big_prompt(name, rec, choice, detail, memories):
-    return ("You are %s. You are thinking about a big change: %s (%s). What you remember lately:\n%s\nWould you really "
+    return ("You are %s.%s You are thinking about a big change: %s (%s). What you remember lately:\n%s\nWould you really "
             "do it now? Answer go true or false, and a reason in your voice, one short sentence." %
-            (name, choice.replace("_", " "), detail, "\n".join("- " + m for m in memories) or "- nothing much"))
+            (name, who_line(rec), choice.replace("_", " "), detail, "\n".join("- " + m for m in memories) or "- nothing much"))
 
 
 # ---------------------------------------------------------------- the living diary (batched, on the real clock)
@@ -271,8 +279,15 @@ def people_lines(people):
                                            (", because " + p["why"]) if p.get("why") else "") for p in people]
 
 
+def life_lines(rec):
+    """A cast member's written life (cast.py) and its bitterness, for the diary prompts. [] = none."""
+    lines = cast.persona_lines(rec or {}) + cast.bitter_lines(rec or {})
+    return (["Who you were before all this, and are:"] + lines) if lines else []
+
+
 def hour_prompt(name, rec, events, people, promises, goals, long_term):
     lines = ["You are %s. A little while has passed; think it over." % name]
+    lines += life_lines(rec)
     needs = rec.get("needs") or {}
     lines.append("How you are (100 = fine): " + ", ".join("%s %s" % (k, needs[k]) for k in sorted(needs)))
     lines += mind_lines(long_term)
@@ -292,6 +307,7 @@ def hour_prompt(name, rec, events, people, promises, goals, long_term):
 def review_prompt(name, rec, events, notes, people, promises, places, long_term):
     lines = ["You are %s, falling asleep after a long stretch. Like sleep does, sort it out: what stays with you for "
              "good, what you learned, and what can fade." % name]
+    lines += life_lines(rec)
     lines += mind_lines(long_term)
     lines.append("What happened (the big things first):")
     lines += ["- " + e for e in events] or ["- nothing much"]
@@ -394,7 +410,8 @@ class Diary:
     def events_since(self, npc, since, limit):
         evs = [e for e in self.mem.events(npc, since_gt=since, limit=60) if e["gt"] > since]
         evs = sorted(evs, key=lambda e: -(e.get("imp") or 0))[:limit]
-        return ["%s%s%s" % (e["kind"], (" (" + e["who"] + ")") if e.get("who") else "",
+        return [M.event_line(e) if e["kind"] in M.STORY_KINDS else      # the fallen, the cast: in words
+                "%s%s%s" % (e["kind"], (" (" + e["who"] + ")") if e.get("who") else "",
                             (": " + e["text"][:80]) if e.get("text") else "") for e in evs]
 
     def people_of(self, npc, rec, gt):

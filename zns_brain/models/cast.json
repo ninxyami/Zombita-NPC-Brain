@@ -1,0 +1,991 @@
+{
+ "v": 1,
+ "made_by": "docs/cast_src/make_cast.py",
+ "towns": {
+  "echo_creek": "Echo Creek",
+  "dixie": "Dixie",
+  "ekron": "Ekron",
+  "fallas_lake": "Fallas Lake",
+  "rosewood": "Rosewood",
+  "riverside": "Riverside",
+  "muldraugh": "Muldraugh",
+  "march_ridge": "March Ridge",
+  "valley_station": "Valley Station",
+  "west_point": "West Point",
+  "irvington": "Irvington",
+  "brandenburg": "Brandenburg",
+  "louisville": "Louisville"
+ },
+ "cast": [
+  {
+   "id": "c01",
+   "name": "Ruth Ames",
+   "first": "Ruth",
+   "age": 41,
+   "sex": "F",
+   "type": "medic",
+   "town": "rosewood",
+   "job": "ER nurse at the county hospital",
+   "lost": "her husband Dale, who turned in their kitchen",
+   "backstory": "Ruth worked nights in the ER for fifteen years and was on shift when the first bitten came in. She got home to Dale too late. She still counts bandages before she sleeps.",
+   "values": "Nobody gets left behind; you treat the wound in front of you",
+   "fear": "being the last one left in a town",
+   "lifeGoal": "countOn",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "She'll patch you up for free, once. The second time she'll ask what you did.",
+   "item": "a stethoscope on a red lanyard",
+   "ties": [
+    {
+     "with": "c14",
+     "kind": "sisters",
+     "sees": "her younger sister"
+    },
+    {
+     "with": "c09",
+     "kind": "exes",
+     "sees": "her ex-husband, from twenty years ago"
+    },
+    {
+     "with": "c11",
+     "kind": "old friends",
+     "sees": "a friend from the hospital night shifts"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "name": "Walter Kessling",
+   "first": "Walter",
+   "age": 68,
+   "sex": "M",
+   "type": "grump",
+   "town": "muldraugh",
+   "job": "retired machinist who ran the hardware store",
+   "lost": "his old dog Biscuit, the only one who never talked back",
+   "backstory": "Walt kept the hardware store open for forty years and his opinions to himself for none of them. He fixed the town's cars, mowers and generators, and he hasn't forgiven anyone who still owes him for it.",
+   "values": "Pay what you owe; do the job right or don't do it",
+   "fear": "dying anywhere but his own workshop",
+   "lifeGoal": "carRunning",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Fixes anything with an engine. Hates being thanked.",
+   "item": "a brass pocket watch on a chain",
+   "ties": [
+    {
+     "with": "c06",
+     "kind": "godfather",
+     "sees": "his godson"
+    },
+    {
+     "with": "c17",
+     "kind": "grudge",
+     "sees": "the man who owes him four thousand dollars"
+    },
+    {
+     "with": "c24",
+     "kind": "neighbours",
+     "sees": "the girl next door who fixes her own pipes"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "name": "Dana Okafor",
+   "first": "Dana",
+   "age": 29,
+   "sex": "F",
+   "type": "fighter",
+   "town": "louisville",
+   "job": "forklift driver and amateur boxer",
+   "lost": "her little brother Femi, on the first night in Louisville",
+   "backstory": "Dana boxed on weekends and drove a forklift on weekdays. When the city fell she went back for her brother and couldn't reach him. Now she goes looking for the dead on purpose.",
+   "values": "Stand your ground; protect the ones who can't swing",
+   "fear": "being trapped with no way to fight",
+   "lifeGoal": "clearArea",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Clears a street for fun. Ask her to teach you to swing.",
+   "item": "red boxing hand wraps on both hands",
+   "ties": [
+    {
+     "with": "c11",
+     "kind": "old friends",
+     "sees": "a friend from the gym"
+    },
+    {
+     "with": "c24",
+     "kind": "rivals",
+     "sees": "her sparring rival"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "name": "Elias Brandt",
+   "first": "Elias",
+   "age": 54,
+   "sex": "M",
+   "type": "hoarder",
+   "town": "west_point",
+   "job": "pawn shop owner",
+   "lost": "his business partner, shot by looters at the shop door",
+   "backstory": "Elias bought and sold everything in West Point, and knew what everyone in town had pawned. When looters came he lost his partner and kept the safe. He has trusted nobody since and counts his stock twice a day.",
+   "values": "Everything has a price; never give credit",
+   "fear": "being robbed again",
+   "lifeGoal": "fullPantry",
+   "kin": null,
+   "turnRisk": "high",
+   "hook": "He'll trade you anything. He'll remember the price forever.",
+   "item": "a huge ring of keys on his belt",
+   "ties": [
+    {
+     "with": "c19",
+     "kind": "rivals",
+     "sees": "the woman who outbids him"
+    },
+    {
+     "with": "c17",
+     "kind": "business",
+     "sees": "his only trusted business partner"
+    },
+    {
+     "with": "c27",
+     "kind": "debt",
+     "sees": "the banker who called in his loan"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "name": "Margaret Thorne",
+   "first": "Margaret",
+   "age": 72,
+   "sex": "F",
+   "type": "reserved",
+   "town": "echo_creek",
+   "job": "retired schoolteacher",
+   "lost": "her husband Arthur, whose heart gave out when the pharmacies emptied",
+   "backstory": "Mrs. Thorne taught half of Echo Creek to read, and she still knows every former pupil's name. She buried Arthur in the garden in the first week and planted tomatoes beside him.",
+   "values": "Learning, manners, and keeping a promise",
+   "fear": "the long nights alone",
+   "lifeGoal": "garden",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Taught half the county to read. Still corrects your grammar.",
+   "item": "a worn hardback novel she always carries",
+   "ties": [
+    {
+     "with": "c13",
+     "kind": "teacher",
+     "sees": "a former pupil"
+    },
+    {
+     "with": "c20",
+     "kind": "teacher",
+     "sees": "a favourite former pupil"
+    },
+    {
+     "with": "c12",
+     "kind": "church",
+     "sees": "a friend from church suppers"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "name": "Tyler Boone",
+   "first": "Tyler",
+   "age": 19,
+   "sex": "M",
+   "type": "reckless",
+   "town": "muldraugh",
+   "job": "pizza delivery driver",
+   "lost": "his mom, who sent him out for medicine and wasn't there when he came back",
+   "backstory": "Tyler delivered pizzas and skated the parking lots of Muldraugh. His godfather Walt taught him to change a tire and gave up on teaching him patience. He laughs too loud when he's scared.",
+   "values": "Freedom and his friends; rules are for later",
+   "fear": "being left behind",
+   "lifeGoal": "realFriend",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Will do anything on a dare. That's the problem.",
+   "item": "a scuffed skateboard strapped to his back",
+   "ties": [
+    {
+     "with": "c02",
+     "kind": "godfather",
+     "sees": "his godfather"
+    },
+    {
+     "with": "c26",
+     "kind": "crush",
+     "sees": "the coolest person alive"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "name": "Grace Whitfield",
+   "first": "Grace",
+   "age": 36,
+   "sex": "F",
+   "type": "social",
+   "town": "riverside",
+   "job": "owner of the Riverside diner",
+   "lost": "her daughter Lily, 12, missing since the evacuation buses",
+   "backstory": "Grace ran the diner where everyone in Riverside had breakfast. Lily was on an evacuation bus that never arrived. Grace feeds anyone who sits at her table and asks every stranger the same question.",
+   "values": "Feed people, keep hoping",
+   "fear": "never knowing what happened to Lily",
+   "lifeGoal": "findFamily",
+   "kin": "her daughter Lily",
+   "turnRisk": "low",
+   "hook": "Feeds anyone at her table. Asks everyone about a girl in a yellow raincoat.",
+   "item": "a pencil tucked behind her ear",
+   "ties": [
+    {
+     "with": "c16",
+     "kind": "exes",
+     "sees": "her ex-husband, Lily's father"
+    },
+    {
+     "with": "c21",
+     "kind": "best friends",
+     "sees": "her best friend"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "name": "Marcus Hale",
+   "first": "Marcus",
+   "age": 47,
+   "sex": "M",
+   "type": "protector",
+   "town": "fallas_lake",
+   "job": "county sheriff's deputy",
+   "lost": "his patrol partner Officer Danny Reyes, bitten covering him",
+   "backstory": "Marcus kept the peace around Fallas Lake for twenty years. Danny Reyes took a bite pulling him out of a crowd, and Marcus did what had to be done. He still keeps the peace, badge or no badge, and still can't look Danny's brother in the eye.",
+   "values": "Order, duty, and owing a debt to the dead",
+   "fear": "failing the people who count on him",
+   "lifeGoal": "countOn",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Still keeps the peace, badge or no badge.",
+   "item": "aviator sunglasses hooked on his collar",
+   "ties": [
+    {
+     "with": "c30",
+     "kind": "complicated",
+     "sees": "the brother of the partner who died for him"
+    },
+    {
+     "with": "c18",
+     "kind": "arrest",
+     "sees": "a man he put away"
+    },
+    {
+     "with": "c28",
+     "kind": "mentor",
+     "sees": "a young man who wants to be a deputy"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "name": "Jonah Pike",
+   "first": "Jonah",
+   "age": 44,
+   "sex": "M",
+   "type": "loner",
+   "town": "ekron",
+   "job": "long-haul trucker",
+   "lost": "nobody he'll talk about",
+   "backstory": "Jonah drove the interstates for twenty years and liked the road better than people. He was married to Ruth Ames once, a long time ago, and that's all he'll say about it. At night he talks on the CB to a voice called Static.",
+   "values": "Keep moving, owe nobody",
+   "fear": "being stuck in one place too long",
+   "lifeGoal": "carRunning",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Talks more on the radio than face to face.",
+   "item": "a CB radio handset clipped to his jacket",
+   "ties": [
+    {
+     "with": "c01",
+     "kind": "exes",
+     "sees": "his ex-wife"
+    },
+    {
+     "with": "c23",
+     "kind": "radio friends",
+     "sees": "the voice called Static"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "name": "Sofia Marquez",
+   "first": "Sofia",
+   "age": 25,
+   "sex": "F",
+   "type": "scavenger",
+   "town": "louisville",
+   "job": "architecture student",
+   "lost": "her roommates, when their apartment block fell",
+   "backstory": "Sofia was drawing floor plans for her thesis when the city fell. Now she draws them for every building she clears: what's inside, which doors lock, which floors are safe. She trades the pages.",
+   "values": "Knowledge is worth more than cans",
+   "fear": "dead-end rooms with one door",
+   "lifeGoal": "realFriend",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Knows every building that hasn't been picked clean. For a price, or a story.",
+   "item": "a hand-drawn map notebook full of marked buildings",
+   "ties": [
+    {
+     "with": "c25",
+     "kind": "cousins",
+     "sees": "her cousin Izzy"
+    },
+    {
+     "with": "c20",
+     "kind": "library",
+     "sees": "the librarian who saves her books"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "name": "Leon Carver",
+   "first": "Leon",
+   "age": 33,
+   "sex": "M",
+   "type": "survivor",
+   "town": "west_point",
+   "job": "night-shift hospital janitor",
+   "lost": "his fiancee Simone, on the hospital's last night",
+   "backstory": "Leon cleaned the hospital's halls at night and knew Ruth Ames from those shifts. He walked out of Louisville with a mop handle and nothing else, and settled in West Point because it was quiet.",
+   "values": "Do the work nobody sees; stay calm",
+   "fear": "hospital corridors at night",
+   "lifeGoal": "safeHome",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Quiet, steady, and first up when the alarm goes.",
+   "item": "a mop handle he sharpened into a spear",
+   "ties": [
+    {
+     "with": "c01",
+     "kind": "old friends",
+     "sees": "the nurse from the night shifts"
+    },
+    {
+     "with": "c03",
+     "kind": "old friends",
+     "sees": "a friend from the gym"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "name": "Beatrice Holloway",
+   "first": "Beatrice",
+   "age": 58,
+   "sex": "F",
+   "type": "hoarder",
+   "town": "irvington",
+   "job": "church bake-sale organiser and quiet prepper",
+   "lost": "her son, who shipped out with the Guard and never wrote back",
+   "backstory": "Bea organised every church supper in Irvington and spent ten years filling a cellar for the end of the world. The end came, and she was ready. She shares with family, and decides who counts as family.",
+   "values": "Family first, and a full cellar",
+   "fear": "someone finding the cellar",
+   "lifeGoal": "fullPantry",
+   "kin": null,
+   "turnRisk": "medium",
+   "hook": "Has a cellar full of canned peaches and a rule about sharing them.",
+   "item": "a padlocked fanny pack",
+   "ties": [
+    {
+     "with": "c05",
+     "kind": "church",
+     "sees": "a friend from church suppers"
+    },
+    {
+     "with": "c28",
+     "kind": "aunt",
+     "sees": "her nephew"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "name": "Caleb Wren",
+   "first": "Caleb",
+   "age": 17,
+   "sex": "M",
+   "type": "coward",
+   "town": "echo_creek",
+   "job": "high school junior",
+   "lost": "his parents; his sister Abby went south with friends",
+   "backstory": "Caleb was in Mrs. Thorne's English class and Pastor Sam's youth group. His parents didn't make it out of the house. He runs at the first moan, but he was brave once, when it counted, and nobody saw.",
+   "values": "Being liked, finding Abby",
+   "fear": "the sound of a door rattling",
+   "lifeGoal": "findFamily",
+   "kin": "his sister Abby",
+   "turnRisk": "low",
+   "hook": "Runs at the first moan. Brave once, when it counted, and nobody saw.",
+   "item": "a cracked phone he still checks for messages",
+   "ties": [
+    {
+     "with": "c05",
+     "kind": "teacher",
+     "sees": "his English teacher"
+    },
+    {
+     "with": "c30",
+     "kind": "youth group",
+     "sees": "his pastor"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "name": "June Ames",
+   "first": "June",
+   "age": 38,
+   "sex": "F",
+   "type": "quiet",
+   "town": "rosewood",
+   "job": "veterinary technician at the animal shelter",
+   "lost": "the dogs at the shelter she couldn't take with her",
+   "backstory": "June is Ruth's younger sister and the quiet one of the two. She opened every kennel at the shelter before she ran. She looks after Abe Lindqvist's herd now and talks to animals more than people.",
+   "values": "Loyalty, gentleness, the ones who can't speak for themselves",
+   "fear": "hearing animals in pain",
+   "lifeGoal": "safeHome",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Animals trust her. People take longer.",
+   "item": "a dog collar wrapped around her wrist",
+   "ties": [
+    {
+     "with": "c01",
+     "kind": "sisters",
+     "sees": "her older sister"
+    },
+    {
+     "with": "c22",
+     "kind": "work",
+     "sees": "the farmer whose herd she tends"
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "name": "Rhett Calloway",
+   "first": "Rhett",
+   "age": 39,
+   "sex": "M",
+   "type": "reckless",
+   "town": "brandenburg",
+   "job": "roofer and weekend dirt-bike racer",
+   "lost": "his roofing crew, one by one",
+   "backstory": "Rhett raced dirt bikes and fixed roofs with his cousin Wade. He's the life of every party and was the first to raid an abandoned store. When food runs short he gets quiet, and that's when to worry.",
+   "values": "Fun now, nothing for later",
+   "fear": "being told no",
+   "lifeGoal": "carRunning",
+   "kin": null,
+   "turnRisk": "high",
+   "hook": "Life of the party until the food runs out. Then watch him.",
+   "item": "a dented motocross helmet",
+   "ties": [
+    {
+     "with": "c18",
+     "kind": "cousins",
+     "sees": "his cousin"
+    },
+    {
+     "with": "c26",
+     "kind": "exes",
+     "sees": "his ex who left him"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "name": "Frank Delgado",
+   "first": "Frank",
+   "age": 42,
+   "sex": "M",
+   "type": "survivor",
+   "town": "riverside",
+   "job": "line cook",
+   "lost": "his daughter Lily, missing since the evacuation buses",
+   "backstory": "Frank cooked at Grace's diner until the divorce, then across the street out of spite. Lily is his daughter too. He searches every town for her, and he won't search with Grace.",
+   "values": "Find Lily; never ask for help",
+   "fear": "finding Lily as one of them",
+   "lifeGoal": "findFamily",
+   "kin": "his daughter Lily",
+   "turnRisk": "low",
+   "hook": "Searching every town for his daughter. He and his ex won't search together.",
+   "item": "a kitchen cleaver in his belt",
+   "ties": [
+    {
+     "with": "c07",
+     "kind": "exes",
+     "sees": "his ex-wife, Lily's mother"
+    },
+    {
+     "with": "c21",
+     "kind": "dislike",
+     "sees": "his ex-wife's loud friend"
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "name": "Nate Vickers",
+   "first": "Nate",
+   "age": 51,
+   "sex": "M",
+   "type": "grump",
+   "town": "dixie",
+   "job": "used car dealer whose lot went under",
+   "lost": "his business, and his wife, before any of this",
+   "backstory": "Nate sold bad cars with a good smile until the bank took the lot. He owes Walt Kessling four thousand dollars for a transmission and considers the matter closed. He deals with Elias Brandt, who is the only man in the county he trusts, a little.",
+   "values": "Winning, and not being the sucker",
+   "fear": "nobody needing him",
+   "lifeGoal": "carRunning",
+   "kin": null,
+   "turnRisk": "high",
+   "hook": "Will sell you a car that doesn't run, and a story about why it's your fault.",
+   "item": "a thick gold chain",
+   "ties": [
+    {
+     "with": "c02",
+     "kind": "grudge",
+     "sees": "an old crank he owes money"
+    },
+    {
+     "with": "c04",
+     "kind": "business",
+     "sees": "his business contact"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "name": "Wade Harlan",
+   "first": "Wade",
+   "age": 35,
+   "sex": "M",
+   "type": "survivor",
+   "town": "brandenburg",
+   "job": "roofer, out of prison a week before the outbreak",
+   "lost": "his parole officer, the only one who believed in him",
+   "backstory": "Wade did four years for burglary; Deputy Marcus Hale put him away. He got out a week before the world ended and went back to roofing with his cousin Rhett. He is trying to be better, and the world keeps making that hard.",
+   "values": "Second chances; never go back inside",
+   "fear": "locked doors",
+   "lifeGoal": "safeHome",
+   "kin": null,
+   "turnRisk": "medium",
+   "hook": "Paid his debt. The world ended a week after he got out.",
+   "item": "a crowbar he never puts down",
+   "ties": [
+    {
+     "with": "c08",
+     "kind": "arrest",
+     "sees": "the deputy who put him away"
+    },
+    {
+     "with": "c15",
+     "kind": "cousins",
+     "sees": "his cousin"
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "name": "Hazel Moreau",
+   "first": "Hazel",
+   "age": 63,
+   "sex": "F",
+   "type": "scavenger",
+   "town": "west_point",
+   "job": "antiques picker and flea-market dealer",
+   "lost": "her twin sister Rose",
+   "backstory": "Hazel picked through barns and estate sales for forty years and outbid Elias Brandt at every auction he wanted. She finds what everyone else walks past. Pearl Jennings is her oldest friend from the flea-market circuit.",
+   "values": "Nothing is junk; everything has a story",
+   "fear": "empty houses after dark",
+   "lifeGoal": "countOn",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Finds what everyone else walked past.",
+   "item": "a jeweller's loupe on a cord",
+   "ties": [
+    {
+     "with": "c04",
+     "kind": "rivals",
+     "sees": "the pawnbroker she outbids"
+    },
+    {
+     "with": "c29",
+     "kind": "old friends",
+     "sees": "her oldest friend"
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "name": "Owen Price",
+   "first": "Owen",
+   "age": 30,
+   "sex": "M",
+   "type": "quiet",
+   "town": "march_ridge",
+   "job": "town librarian",
+   "lost": "his partner Daniel, in the first week",
+   "backstory": "Owen ran the March Ridge library and still keeps it open on Tuesdays. He lost Daniel in the first week and doesn't talk about it. He lends books and expects them back. Mrs. Thorne was his teacher once.",
+   "values": "Knowledge, kindness, and returning what you borrow",
+   "fear": "an empty house",
+   "lifeGoal": "realFriend",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Lends books. Expects them back.",
+   "item": "a library date stamp he uses on everything",
+   "ties": [
+    {
+     "with": "c05",
+     "kind": "teacher",
+     "sees": "his old teacher"
+    },
+    {
+     "with": "c10",
+     "kind": "library",
+     "sees": "a regular who returns books late"
+    },
+    {
+     "with": "c27",
+     "kind": "neighbours",
+     "sees": "the banker next door"
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "name": "Lorraine Dupree",
+   "first": "Lorraine",
+   "age": 45,
+   "sex": "F",
+   "type": "social",
+   "town": "riverside",
+   "job": "hairdresser who owned the salon",
+   "lost": "the salon, and the gossip that came with it",
+   "backstory": "Rainy, as everyone calls her, ran the salon where every story in Riverside was told first. Grace Whitfield is her best friend and Frank Delgado is the man she will never forgive for the divorce. She knows everyone's business and will tell you yours.",
+   "values": "Friends, loyalty, a good story",
+   "fear": "silence",
+   "lifeGoal": "countOn",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Knows everyone's business. Will tell you yours.",
+   "item": "pink salon scissors on a ribbon",
+   "ties": [
+    {
+     "with": "c07",
+     "kind": "best friends",
+     "sees": "her best friend"
+    },
+    {
+     "with": "c16",
+     "kind": "dislike",
+     "sees": "the man who broke her best friend's heart"
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "name": "Abraham Lindqvist",
+   "first": "Abraham",
+   "age": 66,
+   "sex": "M",
+   "type": "protector",
+   "town": "valley_station",
+   "job": "retired dairy farmer",
+   "lost": "his wife Ingrid, last winter",
+   "backstory": "Abe has farmed the same valley for fifty years. Pastor Sam buried Ingrid for him last winter. June Ames keeps his cows healthy, and he keeps an eye on the strange quiet girl next door with the radio.",
+   "values": "The land, his neighbours, and an honest day's work",
+   "fear": "the fields going to ruin",
+   "lifeGoal": "garden",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Will feed a town if someone keeps the dead off his fields.",
+   "item": "a long hickory walking staff",
+   "ties": [
+    {
+     "with": "c14",
+     "kind": "work",
+     "sees": "the vet tech who tends his herd"
+    },
+    {
+     "with": "c23",
+     "kind": "neighbours",
+     "sees": "the quiet girl next door"
+    },
+    {
+     "with": "c30",
+     "kind": "pastor",
+     "sees": "the pastor who buried Ingrid"
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "name": "Clara Benning",
+   "first": "Clara",
+   "age": 27,
+   "sex": "F",
+   "type": "loner",
+   "town": "valley_station",
+   "job": "data-entry clerk and ham radio hobbyist",
+   "lost": "her parents, in Louisville",
+   "backstory": "Clara has talked to strangers on the radio every night since she was twelve. Her handle is Static, and the trucker she talks to most is Jonah Pike, though they've never met. Abe next door brings her eggs.",
+   "values": "Information, privacy, keeping the signal alive",
+   "fear": "crowds",
+   "lifeGoal": "realFriend",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Hears everything on the airwaves. Says almost nothing.",
+   "item": "big headphones around her neck",
+   "ties": [
+    {
+     "with": "c09",
+     "kind": "radio friends",
+     "sees": "the trucker on channel 19"
+    },
+    {
+     "with": "c22",
+     "kind": "neighbours",
+     "sees": "the farmer next door"
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "name": "Vera Kowalski",
+   "first": "Vera",
+   "age": 31,
+   "sex": "F",
+   "type": "protector",
+   "town": "muldraugh",
+   "job": "plumber and National Guard reservist",
+   "lost": "her Guard unit, at the Louisville checkpoint",
+   "backstory": "Vera was at the checkpoint when it was overrun. She wears her sergeant's dog tags and doesn't say whose they are. She lives next door to Walt Kessling and has a running feud with Dana Okafor that started over a sparring match.",
+   "values": "Duty, discipline, finishing the job",
+   "fear": "watching someone turn again",
+   "lifeGoal": "clearArea",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Wears someone else's dog tags. Don't ask whose.",
+   "item": "a set of dog tags that aren't hers",
+   "ties": [
+    {
+     "with": "c02",
+     "kind": "neighbours",
+     "sees": "the old man next door"
+    },
+    {
+     "with": "c03",
+     "kind": "rivals",
+     "sees": "her sparring rival"
+    }
+   ]
+  },
+  {
+   "id": "c25",
+   "name": "Isabel Marquez",
+   "first": "Isabel",
+   "age": 22,
+   "sex": "F",
+   "type": "coward",
+   "town": "louisville",
+   "job": "phone repair shop clerk",
+   "lost": "her mother, in the hospital",
+   "backstory": "Izzy fixed phones at the mall and sold salvaged parts to Pearl Jennings's junkyard. Her cousin Sofia dragged her out of the city. She can fix a radio with a paperclip and can't look at a zombie.",
+   "values": "Her cousin, and making broken things work",
+   "fear": "being caught outside",
+   "lifeGoal": "safeHome",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Can fix a radio with a paperclip. Can't look at a zombie.",
+   "item": "a soldering iron and a coil of wire",
+   "ties": [
+    {
+     "with": "c10",
+     "kind": "cousins",
+     "sees": "her cousin Sofia"
+    },
+    {
+     "with": "c29",
+     "kind": "trade",
+     "sees": "the junkyard lady who bought her parts"
+    }
+   ]
+  },
+  {
+   "id": "c26",
+   "name": "Tess McAllister",
+   "first": "Tess",
+   "age": 34,
+   "sex": "F",
+   "type": "reckless",
+   "town": "dixie",
+   "job": "waitress and stunt rider at the county fair",
+   "lost": "her band, and her nerve for staying anywhere",
+   "backstory": "Tess rode stunt bikes at the fair and waited tables between seasons. She was with Rhett Calloway for three years and left him for good reasons. A boy called Tyler Boone thinks she's the coolest person alive, which is a problem.",
+   "values": "Living loud, never being owned",
+   "fear": "growing old in one town",
+   "lifeGoal": "clearArea",
+   "kin": null,
+   "turnRisk": "medium",
+   "hook": "Lights a cigarette off a burning car. Laughs about it.",
+   "item": "a steel lighter she flicks open and shut",
+   "ties": [
+    {
+     "with": "c06",
+     "kind": "crush",
+     "sees": "a kid with a crush on her"
+    },
+    {
+     "with": "c15",
+     "kind": "exes",
+     "sees": "the ex she left"
+    }
+   ]
+  },
+  {
+   "id": "c27",
+   "name": "Henry Ashworth",
+   "first": "Henry",
+   "age": 60,
+   "sex": "M",
+   "type": "reserved",
+   "town": "march_ridge",
+   "job": "bank branch manager",
+   "lost": "his wife Eleanor, and the bank's every certainty",
+   "backstory": "Henry ran the March Ridge bank for twenty years and called in the loan that nearly ruined Elias Brandt. He still keeps accounts of everything: food, favours, debts. Owen Price lives next door and is the only one who listens.",
+   "values": "Order, records, fair dealing",
+   "fear": "chaos",
+   "lifeGoal": "safeHome",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Still keeps accounts. Of everything. And everyone.",
+   "item": "a black fountain pen in his breast pocket",
+   "ties": [
+    {
+     "with": "c04",
+     "kind": "debt",
+     "sees": "a client who defaulted"
+    },
+    {
+     "with": "c20",
+     "kind": "neighbours",
+     "sees": "the librarian next door"
+    }
+   ]
+  },
+  {
+   "id": "c28",
+   "name": "Duke Holloway",
+   "first": "Duke",
+   "age": 26,
+   "sex": "M",
+   "type": "survivor",
+   "town": "irvington",
+   "job": "deer hunter and mechanic's apprentice",
+   "lost": "his parents; his aunt Bea raised him",
+   "backstory": "Duke grew up in his aunt Bea's house and hunts to fill her cellar. He always wanted to be a deputy and looks up to Marcus Hale. He does what his aunt asks, and lately she asks for harder things.",
+   "values": "Family, the hunt, being useful",
+   "fear": "letting his aunt down",
+   "lifeGoal": "fullPantry",
+   "kin": null,
+   "turnRisk": "medium",
+   "hook": "Hunts for his aunt's cellar. Does what she asks, even when he shouldn't.",
+   "item": "a scoped deer rifle",
+   "ties": [
+    {
+     "with": "c08",
+     "kind": "mentor",
+     "sees": "the deputy he looks up to"
+    },
+    {
+     "with": "c12",
+     "kind": "aunt",
+     "sees": "his aunt"
+    }
+   ]
+  },
+  {
+   "id": "c29",
+   "name": "Pearl Jennings",
+   "first": "Pearl",
+   "age": 50,
+   "sex": "F",
+   "type": "scavenger",
+   "town": "ekron",
+   "job": "junkyard owner",
+   "lost": "her yard dog Moose",
+   "backstory": "Pearl runs the Ekron junkyard and builds things out of what other people threw away. Hazel Moreau is her oldest friend from the flea-market circuit, and Izzy Marquez used to sell her salvaged parts. She'll weld a barricade for anyone who brings scrap.",
+   "values": "Make do, waste nothing, help your own",
+   "fear": "the yard being overrun",
+   "lifeGoal": "carRunning",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Builds things out of what you threw away.",
+   "item": "welding goggles pushed up on her forehead",
+   "ties": [
+    {
+     "with": "c19",
+     "kind": "old friends",
+     "sees": "her oldest friend"
+    },
+    {
+     "with": "c25",
+     "kind": "trade",
+     "sees": "the kid who sold her parts"
+    }
+   ]
+  },
+  {
+   "id": "c30",
+   "name": "Samuel Reyes",
+   "first": "Samuel",
+   "age": 40,
+   "sex": "M",
+   "type": "social",
+   "town": "fallas_lake",
+   "job": "pastor of a small lakeside chapel",
+   "lost": "his brother Danny, the deputy",
+   "backstory": "Pastor Sam ran the youth group Caleb Wren attended and buried Abe Lindqvist's wife. His brother Danny died saving Marcus Hale. Sam has forgiven Marcus, he says. He holds a service every Sunday, even if nobody comes.",
+   "values": "Faith, forgiveness, nobody eats alone",
+   "fear": "losing his faith",
+   "lifeGoal": "countOn",
+   "kin": null,
+   "turnRisk": "low",
+   "hook": "Holds a service every Sunday, even if nobody comes.",
+   "item": "a battered acoustic guitar",
+   "ties": [
+    {
+     "with": "c08",
+     "kind": "complicated",
+     "sees": "the man his brother died for"
+    },
+    {
+     "with": "c13",
+     "kind": "youth group",
+     "sees": "a boy from his youth group"
+    },
+    {
+     "with": "c22",
+     "kind": "pastor",
+     "sees": "a farmer he comforted"
+    }
+   ]
+  }
+ ]
+}

@@ -40,6 +40,7 @@ DIRS = 16                  # = the Lua ring masks: direction i is i * 22.5 degre
 MAX_MEMBERS = 15           # orders per plan (the bridge's call lists hold 16)
 MAX_PLAYERS = 6
 MAX_CLUSTERS = 8           # zombie clusters read from a snapshot
+ZED_BUSY = 2               # zombies within 4 tiles of a member (zp, 12-11): it is busy with them
 MAX_SQUADS = 12            # squads planned at once (the server cap is 30 crows)
 BUDGET_MS = 8.0
 STALE_S = 300              # real s without a snapshot: the squad is gone for us (no learning without an end line)
@@ -114,7 +115,7 @@ def sector(dx, dy, n=8):
 
 
 class Member:
-    __slots__ = ("id", "x", "y", "hp", "gun", "busy", "sees", "hurt")
+    __slots__ = ("id", "x", "y", "hp", "gun", "busy", "sees", "hurt", "zp", "zbusy")
 
     def __init__(self, row):
         self.id = _str(row[0], 64)
@@ -124,6 +125,9 @@ class Member:
         self.busy = _flag(row[5]) if len(row) > 5 else False
         self.sees = _flag(row[6]) if len(row) > 6 else False
         self.hurt = self.hp < 50
+        # 12-11: zombie pressure, an optional 8th field (an older Lua sends 7: none)
+        self.zp = int(_num(row[7], 0, 0, 50)) if len(row) > 7 else 0
+        self.zbusy = self.zp >= ZED_BUSY
 
 
 class Seen:
@@ -522,6 +526,9 @@ class Planner:
             return sq.phase, sq.why or "strike"
         if v.grace > 0:
             return ("hold" if sq.phase == "hold" else "stalk"), "grace"
+        # 12-11: half the squad or more busy with zombies: no new strike yet (Lua fights them first, then the job)
+        if alive >= 1 and sum(1 for m in v.members if m.zbusy) * 2 >= alive:
+            return "hold", "zeds_on_us"
         engaged = any(m.busy for m in v.members)
         if v.hit or engaged:
             return self.strike_phase(), "found_us" if v.hit else "engaged"
@@ -624,7 +631,9 @@ class Planner:
                 else:
                     role = "hold"
             elif ph in ("strike", "press"):
-                if m.hurt and v.diff >= 3:
+                if m.zbusy:
+                    role, pt = "cover", None            # 12-11: zombies on it: it deals with them where it stands
+                elif m.hurt and v.diff >= 3:
                     role, pt = "cover", (v.cell(far[k % len(far)], 2) if far else None)
                 elif sq.tactic == "block_car" and v.car is not None and k == 0:
                     role, pt = "block", v.car
