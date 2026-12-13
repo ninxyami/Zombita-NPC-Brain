@@ -354,3 +354,130 @@ class DefensePlanner:
             return None
         log.debug("%s defense alert %s: %s (%s)", npc, aid, a, why)
         return {"aid": aid, "v": 1, "a": a, "why": why}
+# ---------------------------------------------------------------------------------------------------------------------
+# Squad tactics (lane C, 12-12, docs/LANE_C_2026-12-12.md). NPCs who know each other and fight zombies close together
+# (Lua's group pass, ZNS_FightTactics.groups) send one `squad` line every 2 s while it lasts:
+#   { npc = "~sq:<lowest id>", aid, d = { men = [ { id, x, y, w = gun | melee | none, hp, sk (weapon skill 0..10),
+#     st (style), on (standing zombies within 2 tiles), tk (zombies it takes on) } ], zs = [ { x, y } ] (the nearest
+#     12 standing zombies), need (zombies that drag one down: 2 / 3 / 6), cor (someone is cornered) } }
+# We answer with call "squad": { aid, v = 1, mode = hold | fall, why, cover = { coverer id: covered id }, rx, ry }.
+# Lua checks every entry (both in the group, both fighting) and keeps its own rules for the rest; a cornered member
+# holds whatever we say (the fight's floor), and nobody's courage, damage or zombies change: we only pick who helps
+# whom and whether the group goes together.
+#   fall back   when the zombies near the group outnumber what its members take on together by more than one (Lua's
+#               own rule), or SQ_FALL_HURT of them are hurt and the zombies are no fewer than they take: players back
+#               out at a median of full health (Pulse priors 12-09: hp_at_retreat median 100, hurt in 2-3 % of fights),
+#               so a group that is getting hurt leaves; the rally point is SQ_RALLY tiles from its middle, away from
+#               the zombies' middle
+#   cover       each member most in trouble (zombies on it at or over the drag-down count minus one, hurt, or green)
+#               gets the strongest free member who is not in trouble itself; a gun covers from where it stands, so a
+#               shooter is the first pick for someone on the far side. Nobody covers two.
+SQ_MAX_MEN = 8
+SQ_MAX_ZS = 12
+SQ_RALLY = 10            # tiles from the group's middle, away from the zombies
+SQ_FALL_HURT = 0.5       # this share of the members hurt (under SQ_HURT_HP) ...
+SQ_HURT_HP = 85          # ... = they back out together (players back out at full health: hurt is the signal)
+SQ_NEAR = 6              # zombies this close to the group's middle count
+SQ_GREEN = 2             # a weapon skill at or under this: a green fighter, covered first
+
+
+class SquadPlanner:
+    """Who covers whom in an NPC group fight, and whether it holds or falls back (pure: no memory)."""
+
+    name = "squad"
+
+    @staticmethod
+    def _num(v, d=0.0):
+        return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) else d
+
+    def clean(self, d):
+        men, zs = [], []
+        for m in d.get("men") if isinstance(d.get("men"), list) else []:
+            if isinstance(m, dict) and isinstance(m.get("id"), str) and 0 < len(m["id"]) <= 32:
+                men.append({"id": m["id"], "x": self._num(m.get("x")), "y": self._num(m.get("y")),
+                            "w": m.get("w") if m.get("w") in ("gun", "melee", "none") else "none",
+                            "hp": self._num(m.get("hp"), 100.0), "sk": max(0.0, min(10.0, self._num(m.get("sk")))),
+                            "st": m.get("st") if isinstance(m.get("st"), str) else "steady",
+                            "on": max(0, int(self._num(m.get("on")))), "tk": max(1, int(self._num(m.get("tk"), 1)))})
+        for z in d.get("zs") if isinstance(d.get("zs"), list) else []:
+            if isinstance(z, dict):
+                zs.append((self._num(z.get("x")), self._num(z.get("y"))))
+        return men[:SQ_MAX_MEN], zs[:SQ_MAX_ZS]
+
+    def strength(self, m):
+        """How much a member holds up: its weapon, skill and health (0..~3)."""
+        base = {"none": 0.3, "melee": 1.0, "gun": 1.2}[m["w"]]
+        return base * (0.6 + 0.08 * m["sk"]) * max(0.2, m["hp"] / 100.0)
+
+    def trouble(self, m, need):
+        """How much a member needs help (0 = none)."""
+        v = 0.0
+        if m["on"] >= max(1, need - 1):
+            v += 1.0 + (m["on"] - (need - 1)) * 0.5
+        if m["hp"] < SQ_HURT_HP:
+            v += (SQ_HURT_HP - m["hp"]) / 40.0
+        if m["sk"] <= SQ_GREEN and m["on"] > 0:
+            v += 0.5
+        if m["w"] == "none" and m["on"] > 0:
+            v += 0.7
+        return v
+
+    def plan(self, d):
+        """-> (mode, why, cover { id: id }, rally (x, y) or None)."""
+        men, zs = self.clean(d)
+        if len(men) < 2:
+            return "hold", "alone", {}, None
+        need = int(self._num(d.get("need"), 3)) or 3
+        cx = sum(m["x"] for m in men) / len(men)
+        cy = sum(m["y"] for m in men) / len(men)
+        near = [z for z in zs if math.hypot(z[0] - cx, z[1] - cy) <= SQ_NEAR]
+        takes = sum(m["tk"] for m in men)
+        hurt = sum(1 for m in men if m["hp"] < SQ_HURT_HP)
+        rally = None
+        mode, why = "hold", "holds"
+        if not d.get("cor"):
+            if len(near) > takes + 1:
+                mode, why = "fall", "%d near, they take %d" % (len(near), takes)
+            elif hurt >= SQ_FALL_HURT * len(men) and len(near) >= takes:
+                mode, why = "fall", "%d of %d hurt with %d near" % (hurt, len(men), len(near))
+        if mode == "fall" and zs:
+            zx = sum(z[0] for z in zs) / len(zs)
+            zy = sum(z[1] for z in zs) / len(zs)
+            dx, dy = cx - zx, cy - zy
+            ln = math.hypot(dx, dy)
+            if ln > 0.1:
+                rally = (round(cx + dx / ln * SQ_RALLY), round(cy + dy / ln * SQ_RALLY))
+        cover = {}
+        if mode == "hold":
+            needy = sorted((m for m in men if self.trouble(m, need) > 0), key=lambda m: (-self.trouble(m, need), m["id"]))
+            busy = set()
+            for m in needy:
+                busy.add(m["id"])
+            for m in needy:
+                free = [o for o in men if o["id"] not in busy and o["w"] != "none" and self.trouble(o, need) == 0]
+                if not free:
+                    break
+                # the strongest; a gun first for someone more than 3 tiles off (it covers from where it stands)
+                def pick(o, m=m):
+                    far = math.hypot(o["x"] - m["x"], o["y"] - m["y"])
+                    return (-(self.strength(o) + (0.5 if o["w"] == "gun" and far > 3 else 0) - far * 0.05), o["id"])
+                best = min(free, key=pick)
+                cover[best["id"]] = m["id"]
+                busy.add(best["id"])
+            if cover:
+                why = "holds, %d covered" % len(cover)
+        return mode, why, cover, rally
+
+    def on_squad(self, npc, msg):
+        """The `call` args for a `squad` line, or None."""
+        d, aid = msg.get("d"), msg.get("aid")
+        if not isinstance(d, dict) or not isinstance(aid, int) or isinstance(aid, bool):
+            return None
+        mode, why, cover, rally = self.plan(d)
+        out = {"aid": aid, "v": 1, "mode": mode, "why": why[:60]}
+        if cover:
+            out["cover"] = dict(list(cover.items())[:SQ_MAX_MEN])
+        if rally is not None:
+            out["rx"], out["ry"] = rally
+        log.debug("%s squad %s: %s (%s) cover %s", npc, aid, mode, why, cover)
+        return out

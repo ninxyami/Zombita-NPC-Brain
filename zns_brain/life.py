@@ -21,6 +21,11 @@ companions (shared/ZNS/ZNS_ReleaseData.lua). Then join_player is never chosen: n
 along" in the diary and no VISIT for an offer Lua will never make. A missing flag (an older mod) means allowed, the
 old behaviour; an older engine ignores the flag (Lua refuses the offer and the ask on its own).
 
+Earned traits (lane L7, 12-12): who they became tilts the choices. "never again" and "looks out for number one" never
+ask to come along; "lost too many" and those two don't join a household; "loyal" asks a player it trusts a little
+sooner; a people person joins a household even when not sociable by nature; "battle-hardened" puts up with more trouble
+at home. Lua owns rec.earned (shared/ZNS/ZNS_EarnedData.lua); turn_risk_add mirrors E.turnRiskAdd for Living World.
+
 CLAIM_HOME while it still has a home is a move: Lua accepts it from Python only for a building at least
 MOVE_MIN_D tiles from the current home (ZNS_Bridge B.feasible), else rejects it with "has a home".
 """
@@ -83,8 +88,147 @@ def away_spot(rec, centre, rand, dist=None):
 
 
 def threshold(rec):
-    """Braver NPCs put up with more before they give up a home."""
-    return 2.0 + (rec.get("traits", {}).get("bravery", 50) or 50) / 40.0
+    """Braver NPCs put up with more before they give up a home; a battle-hardened one a little more again."""
+    t = 2.0 + (rec.get("traits", {}).get("bravery", 50) or 50) / 40.0
+    if "hardened" in earned_ids(rec):
+        t += HARDENED_THRESHOLD
+    return t
+
+
+# ---------------------------------------------------------------- earned traits, scars, values, lifestyles (lane L7)
+# A mirror of shared/ZNS/ZNS_EarnedData.lua (parity: python/tests/test_earned_parity.py). Lua owns the state
+# (rec.earned) and every rule that changes it; the Brain only reads it: who they became tilts its life choices, and
+# Living World reads turn_risk_add later. rec.earned = {t: [ids], sc: {id, w}, v: {s, m, h, l}, l: [lifestyles], ...}
+EARNED_MAX = 3
+EARNED_LS_MAX = 2
+EARNED_VALUES = ("s", "m", "h", "l")
+EARNED_VALUE_TRAIT_AT = 60
+EARNED_VALUE_RISK_DIV = 10
+EARNED_RISK_MIN, EARNED_RISK_MAX = -10, 25
+# id -> (kind, word, risk, courage, lean)
+EARNED_TRAITS = {
+    "dependable": ("good", "dependable", -2, 0, {"VISIT": 0.03}),
+    "hardened": ("good", "battle-hardened", 0, 6, {}),
+    "steady": ("good", "steady-handed", 0, 2, {}),
+    "toughSkin": ("good", "hard to kill", 0, 3, {}),
+    "facedIt": ("good", "faced the worst", 0, 3, {}),
+    "hardWay": ("good", "learned the hard way", 0, 1, {}),
+    "generous": ("good", "generous", -2, 0, {"VISIT": 0.03}),
+    "merciful": ("good", "merciful", -3, 0, {}),
+    "honest": ("good", "honest to a fault", -1, 0, {}),
+    "loyal": ("good", "loyal", -3, 2, {}),
+    "lostTooMany": ("scar", "lost too many", 3, 0, {"VISIT": -0.05}),
+    "neverAgain": ("scar", "never again", 5, 0, {"VISIT": -0.04}),
+    "leftBehind": ("scar", "left behind", 8, -2, {}),
+    "rattled": ("scar", "rattled", 2, -4, {}),
+    "tightFisted": ("scar", "tight-fisted", 4, 0, {}),
+    "hardHearted": ("scar", "hard-hearted", 6, 0, {}),
+    "guarded": ("scar", "guarded", 3, 0, {}),
+    "selfFirst": ("scar", "looks out for number one", 7, 0, {}),
+}
+# id -> (word, courage, lean)
+EARNED_LIFESTYLES = {
+    "nightOwl": ("a night owl", 0, {"SLEEP": -0.03}),
+    "homebody": ("a homebody", 0, {"GO_HOME": 0.04, "LOOT": -0.03}),
+    "wanderer": ("a wanderer", 0, {"LOOT": 0.04, "GO_HOME": -0.03}),
+    "loner": ("a loner", 0, {"VISIT": -0.05}),
+    "peoplePerson": ("a people person", 0, {"VISIT": 0.05}),
+    "thrillSeeker": ("a thrill seeker", 2, {"LOOT": 0.04}),
+}
+# milestone id -> courage (the ones with a lasting courage effect)
+EARNED_MILESTONE_COURAGE = {"firstWin": 1, "cameBack": 1, "firstWinter": 1, "aMonth": 1, "sawBoss": 1}
+# life choices: scars that keep an NPC from asking to come along / joining a household; a loyal one asks sooner
+NO_JOIN_PLAYER = {"neverAgain", "selfFirst"}
+NO_JOIN_GROUP = {"lostTooMany", "neverAgain", "selfFirst"}
+LOYAL_TRUST_EASE = 10
+HARDENED_THRESHOLD = 1.0
+
+
+def _earned(rec):
+    e = (rec or {}).get("earned")
+    return e if isinstance(e, dict) else None
+
+
+def earned_ids(rec):
+    """E.traits: the earned trait ids it holds, the scar last."""
+    e = _earned(rec)
+    if e is None:
+        return []
+    out = [t for t in (e.get("t") or []) if isinstance(t, str)]
+    sc = e.get("sc")
+    if isinstance(sc, dict) and isinstance(sc.get("id"), str):
+        out.append(sc["id"])
+    return out
+
+
+def earned_lifestyles(rec):
+    e = _earned(rec)
+    return [x for x in ((e or {}).get("l") or []) if isinstance(x, str)]
+
+
+def _r1(v):
+    return math.floor(v * 10 + 0.5) / 10
+
+
+def turn_risk_add(rec):
+    """E.turnRiskAdd: what history adds to Living World's turnRisk (nothing turns anyone here)."""
+    e = _earned(rec)
+    if e is None:
+        return 0
+    r = 0.0
+    for i in earned_ids(rec):
+        d = EARNED_TRAITS.get(i)
+        if d is not None:
+            r += d[2]
+    v = e.get("v") if isinstance(e.get("v"), dict) else {}
+    for k in EARNED_VALUES:
+        x = v.get(k) or 0
+        if x < 0:
+            r += -x / EARNED_VALUE_RISK_DIV
+    return _r1(min(EARNED_RISK_MAX, max(EARNED_RISK_MIN, r)))
+
+
+def earned_personality(rec):
+    """E.personality (switch on): {"courage": n, "lean": {ACTION: x}} from traits, lifestyles and milestones."""
+    e = _earned(rec)
+    if e is None:
+        return None
+    c, lean = 0, {}
+
+    def add(courage, ln):
+        nonlocal c
+        c += courage or 0
+        for k, x in (ln or {}).items():
+            lean[k] = lean.get(k, 0) + x
+    for i in earned_ids(rec):
+        d = EARNED_TRAITS.get(i)
+        if d is not None:
+            add(d[3], d[4])
+    for i in earned_lifestyles(rec):
+        d = EARNED_LIFESTYLES.get(i)
+        if d is not None:
+            add(d[1], d[2])
+    for i in (e.get("ms") or {}):
+        add(EARNED_MILESTONE_COURAGE.get(i, 0), None)
+    return {"courage": c, "lean": lean}
+
+
+def earned_words(rec):
+    """Plain words for a prompt or a log line: "battle-hardened, a night owl; carries a scar: lost too many"."""
+    good, scar = [], None
+    for i in earned_ids(rec):
+        d = EARNED_TRAITS.get(i)
+        if d is None:
+            continue
+        if d[0] == "scar":
+            scar = d[1]
+        else:
+            good.append(d[1])
+    good += [EARNED_LIFESTYLES[i][0] for i in earned_lifestyles(rec) if i in EARNED_LIFESTYLES]
+    out = ", ".join(good)
+    if scar:
+        out = (out + "; " if out else "") + "carries a scar: " + scar
+    return out or None
 
 
 def choose(mem, npc, rec, ctx, gt, snaps, rand):
@@ -156,12 +300,15 @@ def choose(mem, npc, rec, ctx, gt, snaps, rand):
     # stage 3 (12-05): players who can't take a companion now (their limit, or their safehouse's). Lua would make no
     # offer to them, so asking is no plan: an honest wish instead ("X has enough people along")
     full = set(w for w in ((ctx or {}).get("compFull") or []) if isinstance(w, str))
-    if ready("join_player" if comp_ok else "wish_player") and (social < 45 or score >= threshold(rec) / 2):
+    earned = set(earned_ids(rec))
+    p_trust = PLAYER_TRUST - (LOYAL_TRUST_EASE if "loyal" in earned else 0)
+    if ready("join_player" if comp_ok else "wish_player") and (social < 45 or score >= threshold(rec) / 2) \
+            and not (earned & NO_JOIN_PLAYER):
         best = None
         for who, r in sorted(rel.items()):
             if who in snaps or not M.is_person(who):
                 continue
-            if (r.get("trust") or 0) >= PLAYER_TRUST and (r.get("liking") or 0) >= PLAYER_LIKING \
+            if (r.get("trust") or 0) >= p_trust and (r.get("liking") or 0) >= PLAYER_LIKING \
                     and (r.get("fear") or 0) < PLAYER_FEAR_MAX:
                 seen = mem.person(npc, who)["last_gt"]
                 if seen is None or gt - seen > 48 * 3600:
@@ -185,8 +332,8 @@ def choose(mem, npc, rec, ctx, gt, snaps, rand):
             return pick("join_player", "VISIT", {"who": who},
                         [(npc, "life", "I want to ask %s if I can come along" % who, who)], [], who)
     # 4. join a household of people it likes
-    if partner is None and ready("join_group") and social < 35 \
-            and (rec.get("traits") or {}).get("sociability", 50) >= 50:
+    if partner is None and ready("join_group") and social < 35 and not (earned & NO_JOIN_GROUP) \
+            and ((rec.get("traits") or {}).get("sociability", 50) >= 50 or "peoplePerson" in earned_lifestyles(rec)):
         homes = {}
         for other, o in snaps.items():
             orec = o[0]

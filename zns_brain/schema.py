@@ -83,12 +83,21 @@ def _moodlets(rec):
 
 
 def moodlet_sum(rec):
-    """S.moodletSum: the moodlets' points together (ZNS_Mood), kept in -MOODLET_SUM_MAX..MOODLET_SUM_MAX."""
-    total = 0
+    """S.moodletSum: the moodlets' points together (ZNS_Mood), kept in -MOODLET_SUM_MAX..MOODLET_SUM_MAX.
+    L6 (12-12): while a heavy one weighs (m.hv), the good ones together count at most HEAVY_GOOD_MAX."""
+    good, bad, heavy = 0, 0, False
     for m in _moodlets(rec):
         if isinstance(m, dict) and _is_num(m.get("p")):
-            total = total + m["p"] * _or(m.get("n"), 1)
-    return clamp(total, -MOODLET_SUM_MAX, MOODLET_SUM_MAX)
+            v = m["p"] * _or(m.get("n"), 1)
+            if v > 0:
+                good = good + v
+            else:
+                bad = bad + v
+            if m.get("hv") is not None:
+                heavy = True
+    if heavy and good > HEAVY_GOOD_MAX:
+        good = HEAVY_GOOD_MAX
+    return clamp(good + bad, -MOODLET_SUM_MAX, MOODLET_SUM_MAX)
 
 
 def mood_ceiling(rec):
@@ -100,13 +109,18 @@ def mood_ceiling(rec):
     return cap
 
 
-def tick_needs(rec, hours, drain=1):
+def tick_needs(rec, hours, drain=1, emo_weight=True):
     """Needs drain over game hours; mood eases toward the needs average plus the moodlets, under any ceiling. Layer 3
     is Lua's job: Python only uses this to project a snapshot forward, never to overwrite the game's numbers.
-    drain = the needsDrain sandbox option (x, the cozy-to-brutal dial), as Lua's ZNS.Schema.tickNeeds reads it."""
+    drain = the needsDrain sandbox option (x, the cozy-to-brutal dial), as Lua's ZNS.Schema.tickNeeds reads it.
+    emo_weight = the emoWeight sandbox option: x per personality type (TYPE_DRAIN, L6 12-12) when on."""
     total = 0
+    by_type = emo_weight and rec.get("ptype") is not None
     for k in NEEDS:
-        v = clamp(_or(rec["needs"].get(k), 50) - NEED_DRAIN.get(k, 0) * drain * hours, 0, 100)
+        d = NEED_DRAIN.get(k, 0) * drain * hours
+        if by_type:
+            d = d * type_drain(rec, k)
+        v = clamp(_or(rec["needs"].get(k), 50) - d, 0, 100)
         rec["needs"][k] = v
         total = total + v
     target = clamp(total / len(NEEDS) + moodlet_sum(rec), 0, 100)
@@ -184,3 +198,56 @@ def validate(rec):
 def _is_num(v):
     # Lua type(v) == "number"; bool is an int subclass in Python, so rule it out
     return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+# earned traits, scars, values, lifestyles, life milestones (lane L7, 12-12; shared/ZNS/ZNS_EarnedData.lua): Lua owns
+# rec.earned and writes it; the Brain reads it (life.py: earned_ids, turn_risk_add, earned_personality, earned_words).
+# t = good trait ids (with the scar at most EARNED_MAX in all), sc = {id, w = 0..100 left to heal, h}, v / vb = values
+# now / at the start {s sharing, m mercy, h honesty, l loyalty} in -100..100 (start 0..15: nobody is born bad),
+# vd / vu = today's value moves, c = counters, lp / l = lifestyle points / ids, ms = {milestone: day}, h = last pass,
+# so / lc / lt / hh / aw = contacts, last contact hour, last thrill hour, hours home / away in a row. All optional.
+EARNED_KEYS = ("t", "sc", "v", "vb", "vd", "vu", "c", "lp", "l", "ms", "h", "so", "lc", "lt", "hh", "aw")
+EARNED_VALUE_KEYS = ("s", "m", "h", "l")
+
+
+# L6 (12-12): emotions with weight. Same numbers as ZNS_Schema.lua (S.HEAVY_GOOD_MAX, S.TYPE_DRAIN); the parity test
+# python/tests/test_mood_weight.py reads the Lua.
+HEAVY_GOOD_MAX = 4
+TYPE_DRAIN = {
+    "social": {"social": 1.4, "fun": 1.1},
+    "loner": {"social": 0.7},
+    "quiet": {"social": 0.8},
+    "reserved": {"social": 0.85},
+    "reckless": {"fun": 1.3, "hygiene": 0.8},
+    "fighter": {"fun": 1.2, "energy": 1.1},
+    "grump": {"comfort": 1.2, "social": 0.85},
+    "medic": {"hygiene": 1.2},
+    "hoarder": {"comfort": 1.1, "fun": 0.9},
+    "scavenger": {"fun": 1.2, "comfort": 0.9},
+    "coward": {"energy": 1.1, "comfort": 1.1},
+    "protector": {"social": 1.1},
+    "survivor": {},
+}
+TYPE_DRAIN_MIN, TYPE_DRAIN_MAX = 0.7, 1.4
+
+
+def type_drain(rec, need):
+    """S.typeDrain: need drain x for this personality type (rec.ptype)."""
+    k = TYPE_DRAIN.get(rec.get("ptype") or "", {}).get(need)
+    if k is None:
+        return 1
+    return clamp(k, TYPE_DRAIN_MIN, TYPE_DRAIN_MAX)
+
+
+# likes and dislikes (lane L2, 12-12; ZNS_Taste.lua): rec["taste"] = {"l": [ids], "d": [ids], "k": {player: [ids]},
+# "q": [players]}. The snapshot sends only l and d (ZNS_Bridge.recLite). Words: cast.TASTE_WORDS.
+TASTE_MAX_LIKES = 6        # = ZNS_TasteData TD.MAX_LIKES
+TASTE_MAX_DISLIKES = 3     # = TD.MAX_DISLIKES
+TASTE_KNOWN_PEOPLE = 16    # = TD.KNOWN_PEOPLE
+
+# more fears + reacting wants (lane L10, 12-12; ZNS_Wants.lua, mirror zns_brain/fears.py). A fear entry may carry
+# x, y, pn (the "place" fear's spot and words) and nx (no new try before this hour); a want entry r = 1 (reacting).
+# Record: fearImm = {fear id: immune until hour}, fearsB = [beaten ids], fearMean = [{w, h}] (cruel deeds lately),
+# wantsMetH = hour a want last came true, fearsC = 1 (a cast member's written fears are in). The snapshot's story
+# (ZNS_Wants.view) gives fears [{id, lv, x, y}] and react = the reacting want's id.
+FEAR_ENTRY_KEYS = ("id", "lv", "c", "w", "s", "sc", "hit", "cs", "cw", "cp", "x", "y", "pn", "nx", "kh")
+FEAR_RECORD_KEYS = ("fearImm", "fearsB", "fearMean", "wantsMetH", "fearsC")

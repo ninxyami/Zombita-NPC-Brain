@@ -35,6 +35,9 @@ KIND_IMP = {
     # its zombie marked on the map, how it came back (hunted / waited / healed), a cast member coming home or dying
     # (the death itself is the "death" row)
     "returned": 0.9, "fallenMarked": 0.9, "fallenReturned": 0.95, "rosterArrived": 0.5, "rosterDied": 0.3,
+    # a boss seen (ZNS_BossReact, lane BOSSREACT 12-12): "saw the Bride at the mall, up close; held the door". Never
+    # forgotten; only told about by a shout: a smaller memory
+    "bossSeen": 0.9, "bossHeard": 0.5,
 }
 DEFAULT_IMP = 0.3
 NEVER_FORGET = 0.9            # importance at or above this is never deleted
@@ -72,6 +75,10 @@ DEEDS = {
     "sxJokeHit": (1, 0.25), "sxJokeFlat": (-1, 0.1), "sxTeaseHit": (1, 0.25), "sxTeaseHurt": (-1, 0.4),
     "sxArgue": (-1, 0.4), "sxArgueFold": (-1, 0.45), "sxArgueCalm": (-1, 0.15), "comforted": (1, 0.45),
     "sxInterestShared": (1, 0.3), "sxInterestCurious": (0, 0.2), "sxInterestBored": (0, 0.1),
+    # conversation mood (lane L1 12-12): talking shop and a check-up ("kill" inside sxSkill* fell to the keyword
+    # match as harm), the end of a good or an ugly talk, pranks between NPC friends
+    "sxSkillShared": (1, 0.3), "sxSkillTip": (1, 0.25), "sxCheckUp": (1, 0.3),
+    "tmGoodTalk": (1, 0.25), "tmBadTalk": (-1, 0.3), "prankLaughed": (1, 0.2), "prankAnnoyed": (-1, 0.1),
     # the fallen (ZNS_TalkData, 12-12): broughtBack = trust 20, liking 15, debt 20 (more than savedLife) for putting
     # its zombie down; broughtFriendBack = trust 3, liking 5 from a friend of the one brought back. Before these rows
     # both fell to the keyword match as neutral talk (0, 0.2)
@@ -581,6 +588,7 @@ EVENT_WORDS = {
     "date": "a date", "romance": "my love life", "heartbreak": "a breakup", "lostLove": "I lost someone I loved",
     "returned": "I came back from death", "fallenMarked": "I turned and walked with the dead",
     "fallenReturned": "I came back", "rosterArrived": "I came home", "rosterDied": "I died",
+    "bossSeen": "I saw a boss", "bossHeard": "someone warned me a boss was near",
 }
 # the fallen and the cast (ZNS_Fallen / ZNS_Roster, 12-12): key=value data in the text, told by fallen_line
 STORY_KINDS = ("fallenMarked", "fallenReturned", "rosterArrived", "rosterDied")

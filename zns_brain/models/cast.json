@@ -35,6 +35,28 @@
    "turnRisk": "low",
    "hook": "She'll patch you up for free, once. The second time she'll ask what you did.",
    "item": "a stethoscope on a red lanyard",
+   "tastes": {
+    "likes": [
+     "f_coffee",
+     "p_night",
+     "m_oldies"
+    ],
+    "dislikes": [
+     "x_mess",
+     "w_cold"
+    ]
+   },
+   "signature": {
+    "id": "counts_bandages",
+    "words": "counts her bandages every night before she sleeps"
+   },
+   "family": {
+    "id": "ames",
+    "role": "sibling",
+    "with": [
+     "c14"
+    ]
+   },
    "ties": [
     {
      "with": "c14",
@@ -71,6 +93,23 @@
    "turnRisk": "low",
    "hook": "Fixes anything with an engine. Hates being thanked.",
    "item": "a brass pocket watch on a chain",
+   "tastes": {
+    "likes": [
+     "h_tinkering",
+     "m_country",
+     "f_meat",
+     "p_home"
+    ],
+    "dislikes": [
+     "x_crowds",
+     "w_heat"
+    ]
+   },
+   "signature": {
+    "id": "noon_watch",
+    "words": "checks his brass pocket watch at noon and tells whoever is near the time, unasked"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c06",
@@ -107,6 +146,23 @@
    "turnRisk": "low",
    "hook": "Clears a street for fun. Ask her to teach you to swing.",
    "item": "red boxing hand wraps on both hands",
+   "tastes": {
+    "likes": [
+     "f_meat",
+     "m_rock",
+     "n_sports",
+     "w_cold"
+    ],
+    "dislikes": [
+     "h_window",
+     "h_diary"
+    ]
+   },
+   "signature": {
+    "id": "wraps_hands",
+    "words": "wraps her hands every morning like there's a fight at nine"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c11",
@@ -138,6 +194,23 @@
    "turnRisk": "high",
    "hook": "He'll trade you anything. He'll remember the price forever.",
    "item": "a huge ring of keys on his belt",
+   "tastes": {
+    "likes": [
+     "f_canned",
+     "m_talk",
+     "p_home",
+     "c_black"
+    ],
+    "dislikes": [
+     "x_crowds",
+     "w_storm"
+    ]
+   },
+   "signature": {
+    "id": "names_a_price",
+    "words": "names a price for whatever you're carrying, every time he sees you"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c19",
@@ -174,6 +247,23 @@
    "turnRisk": "low",
    "hook": "Taught half the county to read. Still corrects your grammar.",
    "item": "a worn hardback novel she always carries",
+   "tastes": {
+    "likes": [
+     "h_reading",
+     "h_gardening",
+     "f_fresh",
+     "m_jazz"
+    ],
+    "dislikes": [
+     "x_noise",
+     "p_night"
+    ]
+   },
+   "signature": {
+    "id": "reads_aloud",
+    "words": "reads aloud on the porch at dusk to whoever sits near"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c13",
@@ -210,6 +300,23 @@
    "turnRisk": "low",
    "hook": "Will do anything on a dare. That's the problem.",
    "item": "a scuffed skateboard strapped to his back",
+   "tastes": {
+    "likes": [
+     "m_rock",
+     "f_spicy",
+     "p_road",
+     "c_red"
+    ],
+    "dislikes": [
+     "h_reading",
+     "h_diary"
+    ]
+   },
+   "signature": {
+    "id": "dares_you",
+    "words": "dares anyone near him to do something stupid"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c02",
@@ -241,6 +348,23 @@
    "turnRisk": "low",
    "hook": "Feeds anyone at her table. Asks everyone about a girl in a yellow raincoat.",
    "item": "a pencil tucked behind her ear",
+   "tastes": {
+    "likes": [
+     "f_hot",
+     "f_coffee",
+     "p_morning",
+     "c_yellow"
+    ],
+    "dislikes": [
+     "w_rain",
+     "x_mess"
+    ]
+   },
+   "signature": {
+    "id": "asks_about_lily",
+    "words": "asks every new face about a girl in a yellow raincoat"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c16",
@@ -272,6 +396,22 @@
    "turnRisk": "low",
    "hook": "Still keeps the peace, badge or no badge.",
    "item": "aviator sunglasses hooked on his collar",
+   "tastes": {
+    "likes": [
+     "f_coffee",
+     "m_country",
+     "h_window"
+    ],
+    "dislikes": [
+     "x_mess",
+     "w_fog"
+    ]
+   },
+   "signature": {
+    "id": "end_of_shift",
+    "words": "keeps a minute of silence at the end of every shift for his partner Danny"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c30",
@@ -308,6 +448,23 @@
    "turnRisk": "low",
    "hook": "Talks more on the radio than face to face.",
    "item": "a CB radio handset clipped to his jacket",
+   "tastes": {
+    "likes": [
+     "p_road",
+     "h_radio",
+     "m_country",
+     "p_night"
+    ],
+    "dislikes": [
+     "x_crowds",
+     "w_fog"
+    ]
+   },
+   "signature": {
+    "id": "calls_static",
+    "words": "calls Static on the CB every night"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c01",
@@ -339,6 +496,29 @@
    "turnRisk": "low",
    "hook": "Knows every building that hasn't been picked clean. For a price, or a story.",
    "item": "a hand-drawn map notebook full of marked buildings",
+   "tastes": {
+    "likes": [
+     "h_diary",
+     "c_blue",
+     "f_coffee",
+     "w_rain"
+    ],
+    "dislikes": [
+     "p_dark",
+     "x_mess"
+    ]
+   },
+   "signature": {
+    "id": "draws_floor_plans",
+    "words": "sketches the floor plan of every building she sleeps in"
+   },
+   "family": {
+    "id": "marquez",
+    "role": "cousin",
+    "with": [
+     "c25"
+    ]
+   },
    "ties": [
     {
      "with": "c25",
@@ -370,6 +550,22 @@
    "turnRisk": "low",
    "hook": "Quiet, steady, and first up when the alarm goes.",
    "item": "a mop handle he sharpened into a spear",
+   "tastes": {
+    "likes": [
+     "p_morning",
+     "h_coffee",
+     "m_quiet"
+    ],
+    "dislikes": [
+     "p_dark",
+     "x_mess"
+    ]
+   },
+   "signature": {
+    "id": "sweeps_the_step",
+    "words": "sweeps his doorstep every morning, as if the world still had floors to keep clean"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c01",
@@ -401,6 +597,29 @@
    "turnRisk": "medium",
    "hook": "Has a cellar full of canned peaches and a rule about sharing them.",
    "item": "a padlocked fanny pack",
+   "tastes": {
+    "likes": [
+     "f_canned",
+     "h_gardening",
+     "p_home",
+     "m_oldies"
+    ],
+    "dislikes": [
+     "x_mess",
+     "w_storm"
+    ]
+   },
+   "signature": {
+    "id": "gives_peaches",
+    "words": "slips a can of peaches to the people she counts as family"
+   },
+   "family": {
+    "id": "holloway",
+    "role": "parent",
+    "with": [
+     "c28"
+    ]
+   },
    "ties": [
     {
      "with": "c05",
@@ -432,6 +651,23 @@
    "turnRisk": "low",
    "hook": "Runs at the first moan. Brave once, when it counted, and nobody saw.",
    "item": "a cracked phone he still checks for messages",
+   "tastes": {
+    "likes": [
+     "m_rock",
+     "c_blue",
+     "w_snow"
+    ],
+    "dislikes": [
+     "p_dark",
+     "w_storm",
+     "x_blood"
+    ]
+   },
+   "signature": {
+    "id": "checks_phone",
+    "words": "still checks his cracked phone for a message from Abby"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c05",
@@ -463,6 +699,29 @@
    "turnRisk": "low",
    "hook": "Animals trust her. People take longer.",
    "item": "a dog collar wrapped around her wrist",
+   "tastes": {
+    "likes": [
+     "n_animals",
+     "p_woods",
+     "m_quiet",
+     "w_rain"
+    ],
+    "dislikes": [
+     "x_noise",
+     "x_guns"
+    ]
+   },
+   "signature": {
+    "id": "whistles_for_dogs",
+    "words": "whistles at dusk for shelter dogs that aren't there"
+   },
+   "family": {
+    "id": "ames",
+    "role": "sibling",
+    "with": [
+     "c01"
+    ]
+   },
    "ties": [
     {
      "with": "c01",
@@ -494,6 +753,23 @@
    "turnRisk": "high",
    "hook": "Life of the party until the food runs out. Then watch him.",
    "item": "a dented motocross helmet",
+   "tastes": {
+    "likes": [
+     "m_rock",
+     "p_road",
+     "f_meat",
+     "w_sun"
+    ],
+    "dislikes": [
+     "h_reading",
+     "w_rain"
+    ]
+   },
+   "signature": {
+    "id": "the_jump_story",
+    "words": "tells anyone who stands still about the jump at the '89 county fair"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c18",
@@ -525,6 +801,23 @@
    "turnRisk": "low",
    "hook": "Searching every town for his daughter. He and his ex won't search together.",
    "item": "a kitchen cleaver in his belt",
+   "tastes": {
+    "likes": [
+     "f_spicy",
+     "f_hot",
+     "p_road",
+     "m_oldies"
+    ],
+    "dislikes": [
+     "x_mess",
+     "n_oldDays"
+    ]
+   },
+   "signature": {
+    "id": "knocks_for_lily",
+    "words": "knocks on every door he passes and says Lily's name"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c07",
@@ -556,6 +849,23 @@
    "turnRisk": "high",
    "hook": "Will sell you a car that doesn't run, and a story about why it's your fault.",
    "item": "a thick gold chain",
+   "tastes": {
+    "likes": [
+     "n_cars",
+     "f_meat",
+     "p_road",
+     "c_black"
+    ],
+    "dislikes": [
+     "h_gardening",
+     "w_rain"
+    ]
+   },
+   "signature": {
+    "id": "pitches_a_car",
+    "words": "tries to sell you a car, any car, even now"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c02",
@@ -587,6 +897,23 @@
    "turnRisk": "medium",
    "hook": "Paid his debt. The world ended a week after he got out.",
    "item": "a crowbar he never puts down",
+   "tastes": {
+    "likes": [
+     "w_sun",
+     "p_road",
+     "m_country",
+     "h_tinkering"
+    ],
+    "dislikes": [
+     "x_crowds",
+     "w_cold"
+    ]
+   },
+   "signature": {
+    "id": "tries_the_door",
+    "words": "tries his own front door every night to be sure it still opens"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c08",
@@ -618,6 +945,23 @@
    "turnRisk": "low",
    "hook": "Finds what everyone else walked past.",
    "item": "a jeweller's loupe on a cord",
+   "tastes": {
+    "likes": [
+     "n_oldDays",
+     "c_green",
+     "f_coffee",
+     "n_places"
+    ],
+    "dislikes": [
+     "p_dark",
+     "w_heat"
+    ]
+   },
+   "signature": {
+    "id": "finds_a_keepsake",
+    "words": "finds a keepsake somebody loved and gives it to a friend"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c04",
@@ -649,6 +993,23 @@
    "turnRisk": "low",
    "hook": "Lends books. Expects them back.",
    "item": "a library date stamp he uses on everything",
+   "tastes": {
+    "likes": [
+     "h_reading",
+     "m_jazz",
+     "w_rain",
+     "h_diary"
+    ],
+    "dislikes": [
+     "x_noise",
+     "x_crowds"
+    ]
+   },
+   "signature": {
+    "id": "lends_a_book",
+    "words": "lends you a book and tells you when it's due back"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c05",
@@ -685,6 +1046,23 @@
    "turnRisk": "low",
    "hook": "Knows everyone's business. Will tell you yours.",
    "item": "pink salon scissors on a ribbon",
+   "tastes": {
+    "likes": [
+     "m_oldies",
+     "f_coffee",
+     "c_red",
+     "n_places"
+    ],
+    "dislikes": [
+     "m_quiet",
+     "w_fog"
+    ]
+   },
+   "signature": {
+    "id": "fixes_your_hair",
+    "words": "can't see a bad haircut without offering to fix it"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c07",
@@ -716,6 +1094,23 @@
    "turnRisk": "low",
    "hook": "Will feed a town if someone keeps the dead off his fields.",
    "item": "a long hickory walking staff",
+   "tastes": {
+    "likes": [
+     "h_gardening",
+     "p_morning",
+     "w_rain",
+     "f_fresh"
+    ],
+    "dislikes": [
+     "w_heat",
+     "x_crowds"
+    ]
+   },
+   "signature": {
+    "id": "brings_eggs",
+    "words": "brings eggs to the neighbours, because the hens don't know the world ended"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c14",
@@ -752,6 +1147,23 @@
    "turnRisk": "low",
    "hook": "Hears everything on the airwaves. Says almost nothing.",
    "item": "big headphones around her neck",
+   "tastes": {
+    "likes": [
+     "h_radio",
+     "m_talk",
+     "p_night",
+     "h_tinkering"
+    ],
+    "dislikes": [
+     "x_crowds",
+     "x_noise"
+    ]
+   },
+   "signature": {
+    "id": "logs_the_voices",
+    "words": "writes down every voice she hears on the radio, with the time"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c09",
@@ -783,6 +1195,23 @@
    "turnRisk": "low",
    "hook": "Wears someone else's dog tags. Don't ask whose.",
    "item": "a set of dog tags that aren't hers",
+   "tastes": {
+    "likes": [
+     "f_coffee",
+     "h_tinkering",
+     "c_green",
+     "w_cold"
+    ],
+    "dislikes": [
+     "x_mess",
+     "n_sports"
+    ]
+   },
+   "signature": {
+    "id": "sundown_salute",
+    "words": "salutes at sundown with her sergeant's dog tags in her fist"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c02",
@@ -814,6 +1243,30 @@
    "turnRisk": "low",
    "hook": "Can fix a radio with a paperclip. Can't look at a zombie.",
    "item": "a soldering iron and a coil of wire",
+   "tastes": {
+    "likes": [
+     "h_tinkering",
+     "h_radio",
+     "c_yellow",
+     "f_coffee"
+    ],
+    "dislikes": [
+     "p_dark",
+     "w_storm",
+     "x_blood"
+    ]
+   },
+   "signature": {
+    "id": "fixes_when_nervous",
+    "words": "fixes something small with her soldering iron whenever she's nervous"
+   },
+   "family": {
+    "id": "marquez",
+    "role": "cousin",
+    "with": [
+     "c10"
+    ]
+   },
    "ties": [
     {
      "with": "c10",
@@ -845,6 +1298,23 @@
    "turnRisk": "medium",
    "hook": "Lights a cigarette off a burning car. Laughs about it.",
    "item": "a steel lighter she flicks open and shut",
+   "tastes": {
+    "likes": [
+     "m_rock",
+     "p_road",
+     "p_night",
+     "c_red"
+    ],
+    "dislikes": [
+     "h_gardening",
+     "h_window"
+    ]
+   },
+   "signature": {
+    "id": "flicks_the_lighter",
+    "words": "flicks her steel lighter open and shut while she thinks"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c06",
@@ -876,6 +1346,23 @@
    "turnRisk": "low",
    "hook": "Still keeps accounts. Of everything. And everyone.",
    "item": "a black fountain pen in his breast pocket",
+   "tastes": {
+    "likes": [
+     "h_diary",
+     "m_jazz",
+     "p_morning",
+     "c_black"
+    ],
+    "dislikes": [
+     "x_mess",
+     "x_noise"
+    ]
+   },
+   "signature": {
+    "id": "the_ledger",
+    "words": "writes every favour in his ledger and tells you your balance"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c04",
@@ -907,6 +1394,29 @@
    "turnRisk": "medium",
    "hook": "Hunts for his aunt's cellar. Does what she asks, even when he shouldn't.",
    "item": "a scoped deer rifle",
+   "tastes": {
+    "likes": [
+     "p_woods",
+     "f_meat",
+     "m_country",
+     "w_cold"
+    ],
+    "dislikes": [
+     "h_reading",
+     "x_crowds"
+    ]
+   },
+   "signature": {
+    "id": "cleans_the_rifle",
+    "words": "cleans his deer rifle on the porch every evening, the way his aunt taught him"
+   },
+   "family": {
+    "id": "holloway",
+    "role": "child",
+    "with": [
+     "c12"
+    ]
+   },
    "ties": [
     {
      "with": "c08",
@@ -938,6 +1448,23 @@
    "turnRisk": "low",
    "hook": "Builds things out of what you threw away.",
    "item": "welding goggles pushed up on her forehead",
+   "tastes": {
+    "likes": [
+     "h_tinkering",
+     "m_rock",
+     "w_sun",
+     "c_blue"
+    ],
+    "dislikes": [
+     "w_rain",
+     "n_oldDays"
+    ]
+   },
+   "signature": {
+    "id": "scrap_for_later",
+    "words": "hands every new face a piece of scrap metal, because everything is useful once"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c19",
@@ -969,6 +1496,23 @@
    "turnRisk": "low",
    "hook": "Holds a service every Sunday, even if nobody comes.",
    "item": "a battered acoustic guitar",
+   "tastes": {
+    "likes": [
+     "h_guitar",
+     "f_hot",
+     "p_morning",
+     "m_oldies"
+    ],
+    "dislikes": [
+     "x_guns",
+     "p_dark"
+    ]
+   },
+   "signature": {
+    "id": "sunday_service",
+    "words": "holds a service every Sunday morning, even if nobody comes"
+   },
+   "family": null,
    "ties": [
     {
      "with": "c08",

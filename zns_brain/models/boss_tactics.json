@@ -1,0 +1,636 @@
+{
+ "built": "2026-12-12 17:54",
+ "format": "zns_boss_tactics",
+ "kinds": {
+  "beast": {
+   "backoff": 45.0,
+   "backoff_n": 0,
+   "cell_n": {
+    "1": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    },
+    "2-3": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    },
+    "4+": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    }
+   },
+   "charges": true,
+   "danger_r": 2.5,
+   "fights": 0,
+   "fire_immune": false,
+   "keep": {
+    "gun": 8.0,
+    "melee": 2.0
+   },
+   "keep_n": 0,
+   "resolved": 0,
+   "tactic_n": {
+    "car": 0,
+    "doors": 0,
+    "fire": 0,
+    "kite": 0,
+    "melee": 0,
+    "range": 0,
+    "scatter": 0
+   },
+   "tactics": {
+    "car": 1.0,
+    "doors": 0.8,
+    "fire": 1.0,
+    "kite": 1.0,
+    "melee": 1.4,
+    "range": 0.6,
+    "scatter": 1.3
+   },
+   "trusted": false,
+   "why": "50-425 hp by kind and tier (+5% per 3 players over 3); a gunshot gets no x10 (1-3 a shot), melee up to 25; lunges, charges (4-12 tiles), gores and tramples; breaks player-built barriers",
+   "win": {
+    "1": {
+     "gun": 0.2,
+     "melee": 0.4,
+     "mixed": 0.4
+    },
+    "2-3": {
+     "gun": 0.45,
+     "melee": 0.7,
+     "mixed": 0.72
+    },
+    "4+": {
+     "gun": 0.65,
+     "melee": 0.85,
+     "mixed": 0.87
+    }
+   }
+  },
+  "bride": {
+   "backoff": 45.0,
+   "backoff_n": 0,
+   "cell_n": {
+    "1": {
+     "gun": 20,
+     "melee": 8,
+     "mixed": 3
+    },
+    "2-3": {
+     "gun": 7,
+     "melee": 0,
+     "mixed": 4
+    },
+    "4+": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    }
+   },
+   "charges": false,
+   "danger_r": 2.5,
+   "fights": 67,
+   "fire_immune": false,
+   "keep": {
+    "gun": 10.9,
+    "melee": 3.0
+   },
+   "keep_n": 14,
+   "resolved": 42,
+   "tactic_n": {
+    "car": 0,
+    "doors": 0,
+    "fire": 0,
+    "kite": 0,
+    "melee": 9,
+    "range": 32,
+    "scatter": 0
+   },
+   "tactics": {
+    "car": 1.0,
+    "doors": 0.9,
+    "fire": 1.6,
+    "kite": 0.8,
+    "melee": 1.099,
+    "range": 1.022,
+    "scatter": 1.15
+   },
+   "trusted": true,
+   "why": "220 hp; a gunshot counts at most 4, melee up to 25 (x1.25 staggered); fire burns 6 hp a second and she can die burned; a sprinter (1.15, faster on a marked player): hard to outrun; strike +14 with a bleed; a ground pound (radius 2) when she gets up; breaks doors and fences in 3 strikes; strips a car's tires in a raid",
+   "win": {
+    "1": {
+     "gun": 0.573,
+     "melee": 0.464,
+     "mixed": 0.5
+    },
+    "2-3": {
+     "gun": 0.646,
+     "melee": 0.55,
+     "mixed": 0.76
+    },
+    "4+": {
+     "gun": 0.65,
+     "melee": 0.8,
+     "mixed": 0.85
+    }
+   },
+   "wins": 32
+  },
+  "default": {
+   "backoff": 55.0,
+   "backoff_n": 0,
+   "cell_n": {
+    "1": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    },
+    "2-3": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    },
+    "4+": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    }
+   },
+   "charges": false,
+   "danger_r": 3.0,
+   "fights": 0,
+   "fire_immune": false,
+   "keep": {
+    "gun": 10.0,
+    "melee": 2.0
+   },
+   "keep_n": 0,
+   "resolved": 0,
+   "tactic_n": {
+    "car": 0,
+    "doors": 0,
+    "fire": 0,
+    "kite": 0,
+    "melee": 0,
+    "range": 0,
+    "scatter": 0
+   },
+   "tactics": {
+    "car": 1.0,
+    "doors": 1.0,
+    "fire": 1.0,
+    "kite": 1.0,
+    "melee": 1.0,
+    "range": 1.0,
+    "scatter": 1.0
+   },
+   "trusted": false,
+   "why": "an unknown boss: careful",
+   "win": {
+    "1": {
+     "gun": 0.15,
+     "melee": 0.1,
+     "mixed": 0.15
+    },
+    "2-3": {
+     "gun": 0.4,
+     "melee": 0.35,
+     "mixed": 0.45
+    },
+    "4+": {
+     "gun": 0.65,
+     "melee": 0.6,
+     "mixed": 0.7
+    }
+   }
+  },
+  "halfbie": {
+   "backoff": 50.0,
+   "backoff_n": 0,
+   "cell_n": {
+    "1": {
+     "gun": 3,
+     "melee": 3,
+     "mixed": 1
+    },
+    "2-3": {
+     "gun": 4,
+     "melee": 0,
+     "mixed": 2
+    },
+    "4+": {
+     "gun": 1,
+     "melee": 0,
+     "mixed": 0
+    }
+   },
+   "charges": false,
+   "danger_r": 1.5,
+   "fights": 19,
+   "fire_immune": false,
+   "keep": {
+    "gun": 8.5,
+    "melee": 1.9
+   },
+   "keep_n": 3,
+   "resolved": 14,
+   "tactic_n": {
+    "car": 0,
+    "doors": 0,
+    "fire": 0,
+    "kite": 0,
+    "melee": 5,
+    "range": 9,
+    "scatter": 0
+   },
+   "tactics": {
+    "car": 1.4,
+    "doors": 0.6,
+    "fire": 1.3,
+    "kite": 0.9,
+    "melee": 1.028,
+    "range": 1.002,
+    "scatter": 1.0
+   },
+   "trusted": false,
+   "why": "330 hp; melee up to 20, a gunshot 4; a grab (reach 1.1, holds 5 s, 10% health) that 2 hits from someone else break: a group answers it; vaults and climbs fences and windows, opens doors; ignores a player in a car; fire 4 hp a second",
+   "win": {
+    "1": {
+     "gun": 0.289,
+     "melee": 0.211,
+     "mixed": 0.271
+    },
+    "2-3": {
+     "gun": 0.51,
+     "melee": 0.5,
+     "mixed": 0.663
+    },
+    "4+": {
+     "gun": 0.657,
+     "melee": 0.75,
+     "mixed": 0.8
+    }
+   },
+   "wins": 10
+  },
+  "hazmat": {
+   "backoff": 55.0,
+   "backoff_n": 0,
+   "cell_n": {
+    "1": {
+     "gun": 10,
+     "melee": 0,
+     "mixed": 0
+    },
+    "2-3": {
+     "gun": 3,
+     "melee": 0,
+     "mixed": 1
+    },
+    "4+": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    }
+   },
+   "charges": false,
+   "danger_r": 6.0,
+   "fights": 16,
+   "fire_immune": false,
+   "keep": {
+    "gun": 11.2,
+    "melee": 2.0
+   },
+   "keep_n": 6,
+   "resolved": 14,
+   "tactic_n": {
+    "car": 0,
+    "doors": 0,
+    "fire": 0,
+    "kite": 0,
+    "melee": 1,
+    "range": 13,
+    "scatter": 0
+   },
+   "tactics": {
+    "car": 1.1,
+    "doors": 1.1,
+    "fire": 1.4,
+    "kite": 1.4,
+    "melee": 0.557,
+    "range": 1.518,
+    "scatter": 1.0
+   },
+   "trusted": false,
+   "why": "180 hp, takes 75%; a gunshot counts up to 8; toxic fog round him (radius 6, worst inside 2.5; a mask or suit cuts it, a car cuts it 75%); a melee weapon loses 15% condition a hit on him; a slow shambler (0.40): range and kiting win; fire 6 hp a second",
+   "win": {
+    "1": {
+     "gun": 0.812,
+     "melee": 0.3,
+     "mixed": 0.5
+    },
+    "2-3": {
+     "gun": 0.867,
+     "melee": 0.6,
+     "mixed": 0.829
+    },
+    "4+": {
+     "gun": 0.9,
+     "melee": 0.8,
+     "mixed": 0.92
+    }
+   },
+   "wins": 14
+  },
+  "patient": {
+   "backoff": 55.0,
+   "backoff_n": 0,
+   "cell_n": {
+    "1": {
+     "gun": 6,
+     "melee": 3,
+     "mixed": 0
+    },
+    "2-3": {
+     "gun": 1,
+     "melee": 0,
+     "mixed": 1
+    },
+    "4+": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    }
+   },
+   "charges": false,
+   "danger_r": 9.0,
+   "fights": 11,
+   "fire_immune": false,
+   "keep": {
+    "gun": 11.5,
+    "melee": 2.0
+   },
+   "keep_n": 1,
+   "resolved": 11,
+   "tactic_n": {
+    "car": 0,
+    "doors": 0,
+    "fire": 0,
+    "kite": 0,
+    "melee": 3,
+    "range": 8,
+    "scatter": 0
+   },
+   "tactics": {
+    "car": 1.0,
+    "doors": 1.6,
+    "fire": 1.3,
+    "kite": 1.3,
+    "melee": 0.781,
+    "range": 1.354,
+    "scatter": 1.2
+   },
+   "trusted": false,
+   "why": "400 hp, takes 85%; a gunshot up to 8; spits from 3 to 9 tiles every 9 s (12 damage, burning pools, an infection nothing cures); at half hp spits in pairs and calls 4-6 patients; a door or fence stops him (he never breaks one); slow (0.62)",
+   "win": {
+    "1": {
+     "gun": 0.6,
+     "melee": 0.289,
+     "mixed": 0.2
+    },
+    "2-3": {
+     "gun": 0.571,
+     "melee": 0.35,
+     "mixed": 0.614
+    },
+    "4+": {
+     "gun": 0.75,
+     "melee": 0.6,
+     "mixed": 0.78
+    }
+   },
+   "wins": 10
+  },
+  "screamer": {
+   "backoff": 60.0,
+   "backoff_n": 0,
+   "cell_n": {
+    "1": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    },
+    "2-3": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    },
+    "4+": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    }
+   },
+   "charges": false,
+   "danger_r": 2.0,
+   "fights": 1,
+   "fire_immune": false,
+   "keep": {
+    "gun": 10.0,
+    "melee": 2.0
+   },
+   "keep_n": 0,
+   "resolved": 0,
+   "tactic_n": {
+    "car": 0,
+    "doors": 0,
+    "fire": 0,
+    "kite": 0,
+    "melee": 0,
+    "range": 0,
+    "scatter": 0
+   },
+   "tactics": {
+    "car": 1.1,
+    "doors": 1.3,
+    "fire": 1.2,
+    "kite": 1.0,
+    "melee": 0.9,
+    "range": 1.3,
+    "scatter": 0.9
+   },
+   "trusted": false,
+   "why": "150 hp, takes it all; a gunshot up to 8; screams every 10-15 s while anyone is within 35 tiles, each calling 100 zombies (maids, kin, sprinters among them): kill him fast or leave; never breaks a door; never runs",
+   "win": {
+    "1": {
+     "gun": 0.45,
+     "melee": 0.3,
+     "mixed": 0.45
+    },
+    "2-3": {
+     "gun": 0.7,
+     "melee": 0.6,
+     "mixed": 0.75
+    },
+    "4+": {
+     "gun": 0.8,
+     "melee": 0.75,
+     "mixed": 0.85
+    }
+   },
+   "wins": 0
+  },
+  "tank": {
+   "backoff": 65.0,
+   "backoff_n": 0,
+   "cell_n": {
+    "1": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    },
+    "2-3": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    },
+    "4+": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    }
+   },
+   "charges": true,
+   "danger_r": 4.5,
+   "fights": 0,
+   "fire_immune": true,
+   "keep": {
+    "gun": 16.0,
+    "melee": 3.0
+   },
+   "keep_n": 0,
+   "resolved": 0,
+   "tactic_n": {
+    "car": 0,
+    "doors": 0,
+    "fire": 0,
+    "kite": 0,
+    "melee": 0,
+    "range": 0,
+    "scatter": 0
+   },
+   "tactics": {
+    "car": 0.3,
+    "doors": 0.2,
+    "fire": 0.4,
+    "kite": 1.3,
+    "melee": 0.4,
+    "range": 1.3,
+    "scatter": 2.0
+   },
+   "trusted": false,
+   "why": "3000 hp; an ordinary hit (melee, a normal bullet, a wooden arrow) does exactly 1 a quarter of the time; only steel bolts and armour-piercing rounds hurt him; explosives do nothing; fire does nothing; his charge (4-15 tiles, after a 1.2 s roar) wrecks cars, smashes walls, doors and fences, does 40 and two fractures; then he stands winded 2.6 s (the window); a slam within 3 (radius 4.5, 15 and a fall)",
+   "win": {
+    "1": {
+     "gun": 0.02,
+     "melee": 0.01,
+     "mixed": 0.02
+    },
+    "2-3": {
+     "gun": 0.06,
+     "melee": 0.03,
+     "mixed": 0.07
+    },
+    "4+": {
+     "gun": 0.15,
+     "melee": 0.08,
+     "mixed": 0.16
+    }
+   }
+  },
+  "witch": {
+   "backoff": 50.0,
+   "backoff_n": 0,
+   "cell_n": {
+    "1": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    },
+    "2-3": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    },
+    "4+": {
+     "gun": 0,
+     "melee": 0,
+     "mixed": 0
+    }
+   },
+   "charges": false,
+   "danger_r": 3.0,
+   "fights": 0,
+   "fire_immune": false,
+   "keep": {
+    "gun": 6.0,
+    "melee": 1.5
+   },
+   "keep_n": 0,
+   "resolved": 0,
+   "tactic_n": {
+    "car": 0,
+    "doors": 0,
+    "fire": 0,
+    "kite": 0,
+    "melee": 0,
+    "range": 0,
+    "scatter": 0
+   },
+   "tactics": {
+    "car": 0.8,
+    "doors": 1.2,
+    "fire": 1.2,
+    "kite": 0.8,
+    "melee": 1.3,
+    "range": 0.7,
+    "scatter": 1.0
+   },
+   "trusted": false,
+   "why": "150 hp (200 at an event); never strikes, but walks with a 200-strong horde and 6 guards; a guard near a shot's line blocks it, a hit from within 1.6 tiles never is; her dead rise again; fades away when hurt up close; a car ram does little and draws 12 of hers onto it; never breaks a door",
+   "win": {
+    "1": {
+     "gun": 0.1,
+     "melee": 0.1,
+     "mixed": 0.1
+    },
+    "2-3": {
+     "gun": 0.3,
+     "melee": 0.35,
+     "mixed": 0.4
+    },
+    "4+": {
+     "gun": 0.5,
+     "melee": 0.6,
+     "mixed": 0.65
+    }
+   }
+  }
+ },
+ "source": "prior+fights",
+ "sources": {
+  "log_fights": 114,
+  "pulse_fights": 0
+ },
+ "trust": {
+  "cell": 8,
+  "k_cell": 6.0,
+  "k_keep": 10.0,
+  "k_tactic": 20.0,
+  "kind": 30
+ },
+ "version": 1
+}

@@ -23,6 +23,27 @@ from . import protocol
 
 log = logging.getLogger("zns_brain.mind")
 
+# option sources (lane L5 12-13: the hook Living World S1/S2/P2 plug into instead of editing Mind.choose). Each is
+# fn(mind, npc, rec, ctx, gt, snaps) -> a list of option dicts:
+#   {"name": intent name (required), "p": params dict, "who": a person (goes into p.who), "score": the base score
+#    (required), "why": (key, vars) for Nin's why.<key> lines or None, "src": a label (default "source:<id>"),
+#    "exempt": True for survival (the variety rule then leaves it alone), "x"/"y": where it takes the NPC}
+# A source that raises is logged and skipped; the others and the planner go on.
+SOURCES = []
+
+
+def add_source(source_id, fn):
+    """Register (or replace, same id) an option source; see SOURCES."""
+    for i, (sid, _f) in enumerate(SOURCES):
+        if sid == source_id:
+            SOURCES[i] = (source_id, fn)
+            return
+    SOURCES.append((source_id, fn))
+
+
+def remove_source(source_id):
+    SOURCES[:] = [(sid, f) for sid, f in SOURCES if sid != source_id]
+
 CELL = 10                    # tiles per heat square
 HEAT_HALF_H = 48             # zombie heat halves every 2 game days
 HEAT_SPOT = 1.0              # one remembered danger spot
@@ -580,6 +601,7 @@ class Mind:
         self._winter(npc, rec, ctx, gt, opts)
         self._promises(npc, rec, gt, opts)
         self._friends(npc, rec, ctx, gt, opts, snaps or {})
+        self._social(npc, rec, ctx, gt, opts, snaps or {})
         self._home(npc, rec, ctx, gt, opts)
         self._farming(rec, ctx, opts)
         self._hunt(npc, rec, ctx, gt, opts, is_night)
@@ -587,6 +609,8 @@ class Mind:
         self._offers(npc, rec, ctx, gt, opts)
         self._diary(npc, gt, opts)
         self._memory_places(rec, ctx, opts)
+        self._sources(npc, rec, ctx, gt, opts, snaps or {})
+        self._variety(rec, ctx, opts)
         if danger >= 0.5:
             for o in opts:
                 if o.name not in ("HIDE", "GO_HOME"):
@@ -877,6 +901,84 @@ class Mind:
                 opts.append(Option("TALK", {"who": other, "topic": "help"}, base=0.35 + rel.get("liking", 0) / 400,
                                    why=("help_friend", {"who": name}), src="mind:friend"))
 
+    # lane L5 (12-12): who a lonely NPC walks over to: a neighbour nearby beats a friend across town (planner
+    # social_score = ZNS_Planner P.socialScore, the rule ZNS_Social.want uses). Only with planVariety on (ctx.variety):
+    # an older mod offers its own pick through ZNS_Social.want.
+    SOCIAL_LONELY = 60          # social need under this: lonely
+    SOCIAL_BASE = 0.1
+    SOCIAL_NEED = 0.4           # + this x how lonely
+
+    def _social(self, npc, rec, ctx, gt, opts, snaps):
+        if ctx.get("variety") is None or ctx.get("far") or (ctx.get("danger") or 0) >= 0.2 or night(ctx.get("hour")):
+            return
+        social = need(rec, "social")
+        lonely = social < self.SOCIAL_LONELY
+        partner = (rec.get("soc") or {}).get("partner")
+        ax, ay = rec.get("x") or 0, rec.get("y") or 0
+        best = None
+        rels = rec.get("rel") or {}
+        for other in sorted(rels):                  # only people it has a tie with (cheaper than every snapshot)
+            if other == npc or other not in snaps:
+                continue
+            orec, octx, _ogt = snaps[other]
+            if orec.get("alive") is False or (octx or {}).get("far") or orec.get("kind") not in (None, "survivor"):
+                continue
+            ox, oy = orec.get("x"), orec.get("y")
+            if not isinstance(ox, (int, float)) or not isinstance(oy, (int, float)):
+                continue
+            rel = rels.get(other)
+            sc = planner.social_score(rel, math.sqrt(d2(ax, ay, ox, oy)), other == partner, lonely)
+            if sc is not None and (best is None or sc > best[0]):
+                best = (sc, other, orec)
+        if best is None:
+            return
+        sc, other, orec = best
+        lone = max(0.0, (self.SOCIAL_LONELY - social) / self.SOCIAL_LONELY)
+        opts.append(Option("TALK", {"who": other, "topic": "partner" if other == partner else "visit"},
+                           base=self.SOCIAL_BASE + self.SOCIAL_NEED * lone + sc, src="mind:social"))
+
+    # lane L5 (12-12): the planner's variety rule on every option that isn't the planner's own (those have it in
+    # planner.score): the same hobby, person or gathering too soon is dropped, a recent kind of act scores less. Only
+    # acts in planner.VARIETY; survival never. Offers keep the person they are about.
+    def _sources(self, npc, rec, ctx, gt, opts, snaps):
+        """Options from registered sources (SOURCES), as Options with their score kept in parts["gives"]."""
+        for sid, fn in list(SOURCES):
+            try:
+                got = fn(self, npc, rec, ctx, gt, snaps) or []
+            except Exception:  # noqa: BLE001 - one bad source never stops a decision
+                log.exception("option source %s failed for %s", sid, npc)
+                continue
+            for d in got:
+                if not isinstance(d, dict) or not isinstance(d.get("name"), str) or \
+                        not isinstance(d.get("score"), (int, float)) or isinstance(d.get("score"), bool):
+                    continue
+                p = dict(d.get("p") or {})
+                if d.get("who") is not None:
+                    p.setdefault("who", d["who"])
+                o = Option(d["name"], p, base=float(d["score"]), why=d.get("why"), src=str(d.get("src") or "source:" + sid))
+                o.exempt = bool(d.get("exempt"))
+                if isinstance(d.get("x"), (int, float)) and isinstance(d.get("y"), (int, float)):
+                    o.at = (d["x"], d["y"])
+                opts.append(o)
+
+    VARIETY_EXEMPT_WHY = ("scared", "hungry", "medicine")
+
+    def _variety(self, rec, ctx, opts):
+        if ctx.get("variety") is None:
+            return
+        keep = []
+        for o in opts:
+            if o.src.startswith("planner:") or getattr(o, "exempt", False):
+                keep.append(o)
+                continue
+            v = planner.variety(rec, ctx, o.name, getattr(o, "vp", None) or o.p)
+            if v is None:
+                continue
+            if v:
+                o.add("variety", v)
+            keep.append(o)
+        opts[:] = keep
+
     def _home(self, npc, rec, ctx, gt, opts):
         n = self.breakins(npc, gt)
         if self.goal(npc, "big:move_out", gt) is not None:
@@ -922,7 +1024,11 @@ class Mind:
                 if (sup.get("food") or 0) <= 0 or (sup.get("water") or 0) <= 0:
                     opt.add("need", self.SEARCH_NEEDY)
             who = o.get("who")
+            # lane L5: an idea picked up again (zombies cut it short) or a visit for an urgent need is never held back
+            # (= ZNS_Variety.exempt; VARIETY_EXEMPT_WHY = ZNS_VisitData URGENT reasons)
+            opt.exempt = bool(o.get("resume")) or o.get("why") in self.VARIETY_EXEMPT_WHY
             if who:
+                opt.vp = {"who": who}                  # lane L5: the person it is about, for the variety keys
                 trust, sure, _ = self.opinion(npc, who, gt, rec)
                 opt.add("social", 0.3 * trust * max(0.3, sure))
             if isinstance(o.get("x"), (int, float)) and isinstance(o.get("y"), (int, float)):

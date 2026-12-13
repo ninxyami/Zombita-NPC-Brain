@@ -24,6 +24,13 @@ seed a profile later (seed_from_pulse, behind PULSE_SEED: off, not wired).
 
 Cost: a plan is a few dozen ring cells against at most MAX_MEMBERS members; only the newest snapshot of each squad is
 planned, and a pass stops at BUDGET_MS (the rest wait one loop turn). Nothing here runs unless a squad is out.
+
+Boss mode (lane PULSEBOSS 12-12, switch bossFights on the Lua side, ZNS_CrowBoss.lua): when Lua's snapshot carries
+`bs` (one of Zombita's bosses near the squad; Lua sends it only with the switch on), the squad may take the boss on, as a
+group only, with what players taught (boss_tactics.py: Pulse fights + SoUP's logs over a hand-written prior): focus
+fire from the distance winners kept, kite, scatter when it charges, burn it when that works and Lua says it can
+(bcap "burn"), and give it up when the model says the fight is lost (then it keeps away for BOSS_COOLDOWN_S). Phase
+"boss"; the focus "@boss" means the boss of `bs`. Friendly NPCs never fight a boss (that is the boss-reactions lane).
 """
 
 import json
@@ -32,6 +39,8 @@ import math
 import random
 import time
 import zlib
+
+from .boss_tactics import BossTactics
 
 log = logging.getLogger("zns_brain.crows")
 
@@ -45,7 +54,7 @@ MAX_SQUADS = 12            # squads planned at once (the server cap is 30 crows)
 BUDGET_MS = 8.0
 STALE_S = 300              # real s without a snapshot: the squad is gone for us (no learning without an end line)
 TTL_MIN, TTL_MAX = 2, 3     # Lua drops a plan older than 3 s anyway (ZNS_CrowSquad PLAN_MAX_MS)
-PHASES = ("stalk", "hold", "lure", "strike", "press", "regroup", "retreat")
+PHASES = ("stalk", "hold", "lure", "strike", "press", "regroup", "retreat", "boss")   # boss: the Pulse boss lane
 ROLES = ("move", "hold", "shoot", "rush", "flank", "lure", "cover", "block", "flee")
 HOLD_FIRE = ("move", "hold", "lure", "cover")      # Lua: these never start a fight (self-defence aside)
 BARKS = ("flank", "hold", "go", "lure", "regroup", "retreat", "focus", "breach", "car", "push")
@@ -60,7 +69,13 @@ TRAITS = ("building", "car", "ranged", "melee", "zbusy", "spotter")
 COUNTERS = {"building": ("breach", "bait_zeds"), "car": ("block_car",), "ranged": ("flank3", "rush"),
             "melee": ("snipe", "suppress_push"), "zbusy": ("bait_zeds",), "spotter": ("wide",)}
 TRAIT_WORDS = {"building": "hides in buildings", "car": "drives off", "ranged": "fights at range",
-               "melee": "fights up close", "zbusy": "fights zombies first", "spotter": "spots ambushes"}
+               "melee": "fights up close", "zbusy": "fights zombies first", "spotter": "spots ambushes",
+               "night": "comes at night", "road": "comes the same way"}
+# KNOWYOU (12-12, knowyou.py): what any Crow saw of a player outside a raid, the band's book (only what was observed
+# and got home alive). Its habits add two counters; its car / ranged / melee / building raise the raid profile's to
+# KNOW_MUL of theirs at most. Never stats: only which tactic is picked
+KNOW_COUNTERS = {"night": ("ambush", "wide"), "road": ("ambush",)}
+KNOW_MUL = 0.8
 TACTIC_WORDS = {"ambush": "wait for a weak moment", "flank2": "two-way flank", "flank3": "three-way flank",
                 "bait_zeds": "zeds first", "breach": "breach and block the exits", "block_car": "blocked car",
                 "suppress_push": "pin and push", "rush": "rush under cover", "snipe": "keep distance",
@@ -76,6 +91,14 @@ MAX_PROFILES = 400         # players kept; the longest unseen go first
 FADE_GT = 60 * 24 * 3600   # game seconds unseen: the profile is dropped
 PULSE_SEED = False         # later, behind its own switch: seed a profile from the player's Pulse style summary
 ENDS = ("won", "lost", "draw", "fled", "removed")
+# boss mode (ZNS_CrowBoss.lua sends `bs`; Lua's Sq.PHASES must know "boss" before it ever does)
+BOSS_PHASES = ("boss",)
+BOSS_FOCUS = "@boss"
+BOSS_ROLES = ("burn",)      # only sent when Lua's bcap says it can (a crow carrying fire throws it at the boss)
+BOSS_ENGAGE_R = 20         # tiles from the squad's middle: a boss this close may be taken on
+BOSS_COOLDOWN_S = 120      # after giving one up, the squad keeps away from bosses this long
+BOSS_BURN_GAP_S = 20       # one fire thrown per squad this often at most
+BOSS_SCATTER = 7           # tiles: a charge scatters members this far to the side of its line
 
 
 # ---------------------------------------------------------------------------------------------------------- reading
@@ -213,6 +236,16 @@ class View:
                 self.doors.append((_num(row[0]), _num(row[1])))
         car = d.get("car")
         self.car = (_num(car[0]), _num(car[1])) if isinstance(car, list) and len(car) >= 2 else None
+        # boss mode: the boss near the squad (only what members see of it) and what Lua can do about it
+        bs = d.get("bs") if isinstance(d.get("bs"), dict) else None
+        self.boss = None
+        if bs is not None and _str(bs.get("k"), 24):
+            self.boss = {"k": _str(bs.get("k"), 24), "x": _num(bs.get("x")), "y": _num(bs.get("y")),
+                         "hp": _num(bs.get("hp"), -1, -1, 1), "ch": _flag(bs.get("ch")),
+                         "hx": _num(bs.get("hx"), 0, -1, 1), "hy": _num(bs.get("hy"), 0, -1, 1),
+                         "fi": int(_num(bs.get("fi"), 0, 0, 15)), "car": _flag(bs.get("car"))}
+        cap = d.get("bcap")
+        self.bcap = set(c for c in cap if isinstance(c, str)) if isinstance(cap, list) else set()
 
     def tgt(self):
         for p in self.players:
@@ -384,6 +417,8 @@ class Squad:
         self.plan = None
         self.ms = 0.0
         self.why = None
+        self.boss = None           # boss mode: {k, at, hp0, n0, plan, burn_at} while engaged
+        self.boss_off = -1e9       # gave a boss up at (clock): keeps away BOSS_COOLDOWN_S
 
     def new_wave(self, v, now):
         self.wave, self.target = v.wave, v.target
@@ -439,8 +474,8 @@ def choose_tactic(v, prof, mem, who, rng):
     traits = prof["traits"] if prof else {}
     for t in known:
         s = 1.0
-        for tr in TRAITS:
-            if traits.get(tr, 0) >= TRAIT_ON and t in COUNTERS[tr]:
+        for tr in TRAITS + tuple(KNOW_COUNTERS):
+            if traits.get(tr, 0) >= TRAIT_ON and t in (COUNTERS.get(tr) or KNOW_COUNTERS[tr]):
                 s += 4.0 * traits[tr]
                 counters[t] = tr
         if t in ("flank2", "flank3", "ambush"):
@@ -675,12 +710,15 @@ class CrowBrain:
 
     def __init__(self, db=None, clock=time.monotonic):
         self.mem = CrowMemory(db)
+        self.knows = None          # knowyou.KnowYou (brain.py sets it): the band's book of each player
+        self.bt = BossTactics.load()
         self.clock = clock
         self.squads = {}
         self.fns = {}
         self.waiting = {}
         self.pruned_gt = None
-        self.stats = {"snaps": 0, "plans": 0, "ends": 0, "over_budget": 0, "bad": 0, "learned": 0}
+        self.stats = {"snaps": 0, "plans": 0, "ends": 0, "over_budget": 0, "bad": 0, "learned": 0, "boss_plans": 0,
+                      "boss_engaged": 0, "boss_withdrawn": 0}
 
     def fn_of(self, npc):
         """The bridge call a squad's plan goes back as ("crow", or "bandit" for a 09.1 mod)."""
@@ -756,6 +794,26 @@ class CrowBrain:
             self.squads.pop(npc, None)
         return out
 
+    def with_known(self, prof, who, gt):
+        """The raid profile plus what the band observed of `who` outside raids (KNOWYOU). A copy: the saved profile
+        is untouched."""
+        try:
+            known = self.knows.traits_for(who, float(gt) / 3600.0 if isinstance(gt, (int, float)) else 0.0)
+        except Exception:      # the long copy must never stop a squad's plan
+            log.exception("crows: reading what the band knows of %s", who)
+            return prof
+        if not known:
+            return prof
+        prof = dict(prof) if prof else {"waves": 0, "traits": {t: 0.0 for t in TRAITS}, "dirs": [0] * 8, "recent": []}
+        traits = dict(prof["traits"])
+        for t in TRAITS:
+            if t in known:
+                traits[t] = max(traits.get(t, 0.0), KNOW_MUL * known[t])
+        for t in KNOW_COUNTERS:
+            traits[t] = known.get(t, 0.0)
+        prof["traits"] = traits
+        return prof
+
     def plan_one(self, npc, msg, now):
         v = View(msg["d"])
         if not v.members:
@@ -766,6 +824,8 @@ class CrowBrain:
             self.squads[npc] = sq
         sq.seen = now
         prof = self.mem.player(v.target) if v.target else None
+        if v.target and self.knows is not None:
+            prof = self.with_known(prof, v.target, msg.get("gt"))
         if sq.wave != v.wave or sq.tactic is None:
             sq.new_wave(v, now)
             sq.tactic, sq.counter = choose_tactic(v, prof, self.mem, v.target, sq.rng)
@@ -773,6 +833,13 @@ class CrowBrain:
                      (" = counter, %s %s" % (v.target, TRAIT_WORDS[sq.counter[0]])) if sq.counter else "", v.diff,
                      (", plan " + v.hint) if v.hint else "")
         sq.note(v)
+        if v.boss is not None or sq.boss is not None:
+            bp = self.boss_plan(v, sq, now)
+            if bp is not None:
+                a = msg.get("ask")
+                if isinstance(a, int) and not isinstance(a, bool) and a >= 1:
+                    bp["ask"] = a
+                return bp
         pl = Planner(v, sq, prof, now)
         ph, why = pl.phase()
         changed = sq.set_phase(ph, now)
@@ -812,4 +879,110 @@ class CrowBrain:
         if changed:
             log.info("crows %s #%d %s why=%s tac=%s focus=%s n=%d lost=%d", npc, sq.plans, ph, why, sq.tactic,
                      sq.focus, len(v.members), v.lost)
+        return plan
+
+    # ---------------------------------------------------------------- boss mode
+    def boss_plan(self, v, sq, now):
+        """A squad near one of Zombita's bosses: take it on as a group, or not; None = the usual plan (Lua keeps the
+        crows away from the boss on its own: ZNS_CrowData BOSS_AVOID_R)."""
+        b = v.boss
+        if b is None:                                   # the boss is gone from the snapshot: it died or got away
+            if sq.boss is not None:
+                log.info("crows %s: the %s is gone (%s)", sq.sid, sq.boss["k"], "fought" if sq.boss.get("hit") else "")
+            sq.boss = None
+            return None
+        ms = v.members
+        if not ms:
+            return None
+        mx = sum(m.x for m in ms) / len(ms)
+        my = sum(m.y for m in ms) / len(ms)
+        guns = sum(1 for m in ms if m.gun)
+        melee = len(ms) - guns
+        hp_mean = sum(m.hp for m in ms) / len(ms)
+        if sq.boss is None:
+            if now - sq.boss_off < BOSS_COOLDOWN_S or dist(mx, my, b["x"], b["y"]) > BOSS_ENGAGE_R:
+                return None
+            adv = self.bt.plan(b["k"], len(ms), guns, melee, has_fire=b["fi"] > 0 and "burn" in v.bcap,
+                               has_car=b["car"] and "car" in v.bcap)
+            if not adv["engage"]:
+                return None
+            sq.boss = {"k": b["k"], "at": now, "hp0": b["hp"], "n0": len(ms), "plan": adv, "burn_at": -1e9,
+                       "hit": False}
+            self.stats["boss_engaged"] += 1
+            log.info("crows %s takes on the %s: %d crows (%s), odds %.2f%s, use %s", sq.sid, b["k"], len(ms),
+                     adv["gear"], adv["odds"], "" if adv["trusted"] else " (prior-led)", ",".join(adv["use"]) or "-")
+            changed = True
+        else:
+            changed = False
+        st = sq.boss
+        adv = st["plan"]
+        if st["hp0"] < 0 <= b["hp"]:
+            st["hp0"] = b["hp"]
+        why = self.bt.withdraw(b["k"], st["n0"], len(ms), guns, melee, hp_mean, b["hp"], st["hp0"], now - st["at"])
+        if why is not None:
+            log.info("crows %s gives the %s up (%s): %d of %d left, their hp %d, its hp %s, %ds in", sq.sid, b["k"],
+                     why, len(ms), st["n0"], int(hp_mean), "%.2f" % b["hp"] if b["hp"] >= 0 else "?", int(now - st["at"]))
+            sq.boss, sq.boss_off = None, now
+            self.stats["boss_withdrawn"] += 1
+            return self.boss_orders(v, sq, "regroup", "boss_" + why, b, adv, bark="regroup")
+        return self.boss_orders(v, sq, "boss", "boss_charge" if b["ch"] else "boss_" + b["k"], b, adv,
+                                bark="go" if changed else None)
+
+    def boss_orders(self, v, sq, ph, why, b, adv, bark=None):
+        """Roles round the boss: shooters at the kept distance on their own side (spread), kiting back when it comes
+        on; melee only where players won up close (else cover); everyone sideways off a charge's line; one fire when
+        it burns and Lua can throw one; regroup = away from it, past its danger and the kept distance."""
+        bx, by = b["x"], b["y"]
+        use = adv["use"]
+        keep = adv["keep"]
+        far = max(keep, adv["danger_r"]) + 8
+        st = sq.boss
+        burner = None
+        if ph == "boss" and st is not None and "fire" in use and "burn" in v.bcap and b["fi"] > 0 and \
+                self.clock() - st["burn_at"] >= BOSS_BURN_GAP_S:
+            burner = min((m for m in v.members if not m.busy), key=lambda m: dist(m.x, m.y, bx, by), default=None)
+            if burner is not None:
+                st["burn_at"] = self.clock()
+        ids, roles, xs, ys = [], [], [], []
+        for m in sorted(v.members, key=lambda m: m.id):
+            d = dist(m.x, m.y, bx, by)
+            ux, uy = ((m.x - bx) / d, (m.y - by) / d) if d > 0.1 else (1.0, 0.0)
+            role, pt = "hold", None
+            if ph == "regroup":
+                role, pt = ("cover" if m.hurt else "move"), (bx + ux * far, by + uy * far)
+            elif b["ch"] and ("scatter" in use or adv["charges"]):
+                # sideways off its line (hx, hy = where it heads), never along it
+                hx, hy = b["hx"], b["hy"]
+                if hx == 0 and hy == 0:
+                    hx, hy = -ux, -uy
+                side = 1 if (ux * -hy + uy * hx) >= 0 else -1
+                role, pt = "move", (m.x + -hy * side * BOSS_SCATTER, m.y + hx * side * BOSS_SCATTER)
+            elif burner is not None and m.id == burner.id:
+                role, pt = "burn", None
+            elif m.gun:
+                if "kite" in use and d < keep - 2:
+                    role, pt = "move", (bx + ux * (keep + 3), by + uy * (keep + 3))
+                elif d > keep + 4:
+                    role, pt = "flank", (bx + ux * keep, by + uy * keep)
+                else:
+                    role = "shoot"
+            elif "melee" in use and not m.hurt:
+                role = "rush"
+            else:
+                role, pt = "cover", (bx + ux * (keep + 2), by + uy * (keep + 2))
+            ids.append(m.id)
+            roles.append(role)
+            xs.append(int(round(pt[0])) if pt else 0)
+            ys.append(int(round(pt[1])) if pt else 0)
+        plan = {"v": PLAN_V, "sid": v.sid, "ph": ph, "why": why[:24], "tac": sq.tactic or "ambush", "ttl": TTL_MIN,
+                "ids": ids, "r": roles, "px": xs, "py": ys, "bo": adv["odds"], "bu": use[:6]}
+        if ph == "boss":
+            plan["f"] = BOSS_FOCUS
+        if bark:
+            plan["bk"] = bark
+        sq.plans += 1
+        sq.plan = plan
+        sq.set_phase(ph, self.clock())
+        self.stats["plans"] += 1
+        self.stats["boss_plans"] += 1
         return plan

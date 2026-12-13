@@ -13,6 +13,7 @@ Every nudge goes out as a `rel` line; Python's own nudges per person are capped 
 brains can't run a relationship away. Facts worth keeping go back to Lua's memory ring as `fact` lines.
 """
 
+from . import bonds
 from . import memory as M
 
 DAILY_CAP = 15          # sum of |delta| Python adds per NPC + person per game day
@@ -133,17 +134,17 @@ def on_chat_tone(mem, npc, gt, who, tone):
     mem.save_person(p)
 
 
-def band(rel):
-    """Same bands as ZNS_Talk.band: friend / known / stranger / disliked."""
+def band(rel, enemy=True):
+    """Same bands as ZNS_Talk.band: friend / known / stranger / disliked. Since lane L3 (12-12) one rule for players and
+    NPCs, ZNS_BondData BD.band (bonds.band): a best friend is a friend here, an enemy (enemyBand) disliked."""
     if not rel:
         return "stranger"
-    if (rel.get("liking") or 0) <= -20 or (rel.get("trust") or 0) <= -25:
-        return "disliked"
-    if (rel.get("trust") or 0) >= 25 and (rel.get("liking") or 0) >= 20:
-        return "friend"
-    if (rel.get("familiarity") or 0) >= 8:
-        return "known"
-    return "stranger"
+    return bonds.TALK_BAND[bonds.band(rel, enemy=enemy)]
+
+
+def band_full(rel, partner=False, enemy=True):
+    """BD.band's own word: partner / enemy / disliked / bestFriend / close / friend / known / stranger."""
+    return bonds.band(rel, partner=partner, enemy=enemy)
 
 
 # ------------------------------------------------------------------ loyalty from real feelings (beyond-idea 5, 11-27)

@@ -38,6 +38,8 @@ DEFAULTS = {
     "diary_haiku_every": "1h",     # real time between two short-term reflections (Haiku), see duration()
     "diary_sonnet_every": "24h",   # real time between two long-term reviews (Sonnet)
     "pulse_priors": True,          # the Pulse models (python/zns_brain/models) weigh the engine's choices
+    "npc_learning": True,          # the learning loop (learning.py): NPCs' fights tilt their next ones (live flag
+                                   # npcLearning in game stops it too)
 }
 DURATIONS = ("diary_haiku_every", "diary_sonnet_every")
 MIN_EVERY_S = 600                  # never more often than every 10 real minutes (the money caps still apply)

@@ -37,10 +37,12 @@ PYTHON_DENY = {"FLEE", "FIGHT", "DATE", "JOB", "RIDE_WITH"}   # a date needs the
 
 LUA_TYPES = {"head", "hb", "snap", "event", "result", "chat", "lifeEnded", "danger", "dangerEnd", "boss", "bossEnd",
              "crow", "crowEnd", "bandit", "banditEnd",     # bandit*: 09.1's kinds (ALIAS: remove after Zombita 1.9.15)
-             "defense", "colony"}
+             "defense", "colony", "crew", "squad", "gather",
+             "ky",                                          # ky: NPCs learn each player (lane KNOWYOU, knowyou.py)
+             "bossStand"}                                   # a group meets a boss (lane PULSEBOSS, boss_stand.py)
 PY_TYPES = {"head", "hb", "intent", "fact", "rel", "say", "reply", "call"}
 CALL_FNS = {"community", "opinion", "news", "rumor", "danger", "loyalty", "traffic", "catchup", "boss", "defense",
-            "colony", "crow", "bandit"}
+            "colony", "crow", "bandit", "crew", "grief", "squad", "gather", "learn", "bossStand"}
 DANGER_ENDS = {"fled", "hid", "fought", "hurt", "bitten", "downed"}   # = ZNS_Bridge B.CALLS: the only Lua entry points a call may reach
 TONES = {"warm", "neutral", "rude"}      # reply.tone: how the player treated the NPC in that line
 RESULT_STATUS = {"started", "done", "failed", "rejected", "replaced"}
@@ -52,7 +54,14 @@ CROW_ENDS = {"won", "lost", "draw", "fled", "removed"}
 MAX_CROW_KEYS = 32            # a squad snapshot's top-level fields at most
 MAX_CROW_END_KEYS = 16
 MAX_COLONY_KEYS = 6             # a settlement work line's d fields at most (colony S2: h, men, jobs)
+MAX_CREW_KEYS = 8               # a crew line's d fields at most (L11 crews: kind, lead, friends, shore / npc, acts,
+                                # rules, size, mode)
+MAX_GATHER_KEYS = 8             # a gather line's d fields at most (L9 gatherings: kind, size, food, host, cands, inv)
+MAX_GATHER_CANDS = 8            # candidates in one gather line at most (= ZNS_GatherGoalData.MAX_CANDS)
 MAX_DEFENSE_KEYS = 12           # a red alert line's d fields at most (colony S3: cx, cy, kind, n, sx, sy, spots, men)
+MAX_SQUAD_KEYS = 6              # a squad line's d fields at most (lane C: men, zs, need, cor)
+MAX_KY_KEYS = 6                 # a ky line's d fields at most (KNOWYOU: c, w, o, vis / f, how / u / drop)
+MAX_KY_OBS_KEYS = 16            # an observation's fields at most (= knowyou.OBS_KEYS)
 
 # type of every intent param name used in intents.DEFS
 PARAM_KIND = {
@@ -408,6 +417,59 @@ def check_from_lua(msg):
         d = msg.get("d")
         if not (isinstance(d, dict) and len(d) <= MAX_DEFENSE_KEYS):
             return False, "defense.d"
+        return True, None
+    if t == "ky":
+        # NPCs learn each player (KNOWYOU, ZNS_KnowYou): an observation, a telling, a counter used or a squad's
+        # buffer dropped. npc = "~ky"; knowyou.KnowYou.on_line checks the fields themselves
+        if not is_str(msg.get("npc"), MAX_ID):
+            return False, "ky.npc"
+        d = msg.get("d")
+        if not (isinstance(d, dict) and len(d) <= MAX_KY_KEYS and is_str(d.get("c"), MAX_ID)):
+            return False, "ky.d"
+        o = d.get("o")
+        if o is not None and not (isinstance(o, dict) and len(o) <= MAX_KY_OBS_KEYS):
+            return False, "ky.o"
+        return True, None
+    if t == "squad":
+        # NPCs fighting zombies together (lane C, ZNS_FightSquad): who covers whom, hold or fall back. npc = "~sq:<id>"
+        if not is_str(msg.get("npc"), MAX_ID):
+            return False, "squad.npc"
+        if not (is_int(msg.get("aid")) and msg["aid"] >= 1):
+            return False, "squad.aid"
+        d = msg.get("d")
+        if not (isinstance(d, dict) and len(d) <= MAX_SQUAD_KEYS and isinstance(d.get("men"), list)):
+            return False, "squad.d"
+        return True, None
+    if t == "bossStand":
+        # a group of survivors / hostiles meets a boss (lane PULSEBOSS, ZNS_BossFight.askBrain). npc = "~bst:<boss id>"
+        if not is_str(msg.get("npc"), MAX_ID):
+            return False, "bossStand.npc"
+        if not (is_int(msg.get("aid")) and msg["aid"] >= 1):
+            return False, "bossStand.aid"
+        d = msg.get("d")
+        if not (isinstance(d, dict) and len(d) <= 4 and isinstance(d.get("g"), list) and len(d["g"]) <= 8):
+            return False, "bossStand.d"
+        return True, None
+    if t == "gather":
+        # gatherings with goals (L9, ZNS_GatherGoals): an NPC host's guests and focus. npc = "~gather:<host id>"
+        if not is_str(msg.get("npc"), MAX_ID):
+            return False, "gather.npc"
+        if not (is_int(msg.get("aid")) and msg["aid"] >= 1):
+            return False, "gather.aid"
+        d = msg.get("d")
+        if not (isinstance(d, dict) and len(d) <= MAX_GATHER_KEYS and isinstance(d.get("cands"), list)
+                and len(d["cands"]) <= MAX_GATHER_CANDS):
+            return False, "gather.d"
+        return True, None
+    if t == "crew":
+        # crews and circles (L11, ZNS_Crews): an NPC starts a crew or is asked into one. npc = "~crew:<npc id>"
+        if not is_str(msg.get("npc"), MAX_ID):
+            return False, "crew.npc"
+        if not (is_int(msg.get("aid")) and msg["aid"] >= 1):
+            return False, "crew.aid"
+        d = msg.get("d")
+        if not (isinstance(d, dict) and len(d) <= MAX_CREW_KEYS and d.get("kind") in ("found", "join")):
+            return False, "crew.d"
         return True, None
     if t == "colony":
         # a settlement's work board (colony S2, ZNS_SettleWork): who takes which job. npc = "~col:<settlement id>"

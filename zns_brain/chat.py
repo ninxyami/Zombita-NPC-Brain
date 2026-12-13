@@ -17,7 +17,7 @@ import logging
 import time
 
 from . import memory as M
-from . import bonds, cast, relations, schema
+from . import bonds, cast, immersion, relations, schema
 from .guard import Guard
 
 log = logging.getLogger("zns_brain.chat")
@@ -47,6 +47,23 @@ TRAIT_WORDS = {
     "curiosity": ("incurious", "curious, asks questions"),
     "patience": ("short-tempered", "patient"),
 }
+# the talk window's conversation mood (Lua ZNS_TalkMoodData.MOODS, lane L1 12-12; ctx.convo = the word): how this
+# conversation feels so far, so the answer fits it. Words Lua didn't send are ignored. tests/test_talk_mood_chat.py
+# checks these are the Lua words.
+CONVO_FEEL = {
+    "hostile": "hostile: you are angry with each other; stay sharp and short",
+    "tense": "tense: nobody is relaxed; keep your guard up",
+    "awkward": "awkward: something just fell flat; you feel a bit embarrassed",
+    "heavy": "heavy: it is about something sad",
+    "tender": "tender: open and close; you can say how you really feel",
+    "flirty": "flirty: there is a spark between you",
+    "funny": "funny: you have both been laughing",
+    "warm": "warm: friendly and easy",
+    "dull": "dull: it is dragging; you would rather talk about something else",
+    "guarded": "guarded: you are careful with them",
+    "casual": "casual",
+}
+
 NEED_WORDS = {"hunger": "hungry", "thirst": "thirsty", "energy": "exhausted", "safety": "scared for their safety",
               "social": "lonely", "comfort": "uncomfortable", "fun": "bored", "hygiene": "filthy"}
 
@@ -171,6 +188,9 @@ def build_prompt(mem, npc, who, text, rec, ctx, gt, named=None):
                                                                             ("afternoon" if hour < 18 else "evening"))))
     if (ctx.get("danger") or 0) >= 0.3:
         lines.append("- there are zombies close by; you are on edge and keep it short")
+    convo = ctx.get("convo")
+    if isinstance(convo, str) and convo in CONVO_FEEL and convo != "casual":
+        lines.append("- this conversation so far feels " + CONVO_FEEL[convo])
     story = mem.npc_summary(npc, gt, limit=4)
     if story:
         lines.append("- what stands out in your memory: " + "; ".join(story))
@@ -181,6 +201,7 @@ def build_prompt(mem, npc, who, text, rec, ctx, gt, named=None):
     if feel:
         lines.append(feel)
     lines.extend(romance_lines(ctx.get("romance"), who))
+    lines.extend(immersion.chat_lines(ctx, who))     # what this NPC knows of you and the world (lane IMMERSION)
     if named is False:
         lines.append("They don't know your name yet. If they ask, you may tell them your first name or dodge it.")
     lines.append("What you remember of them: " + mem.person_summary(npc, who, gt))

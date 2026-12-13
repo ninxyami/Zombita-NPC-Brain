@@ -153,6 +153,8 @@ class Engine:
                            max_calls_per_hour=a.max_calls)
         brain = Brain(self.bridge, seed=a.seed, memory=mem, chat=chat, life_on=not a.no_life,
                       priors=Priors.load(enabled=st["pulse_priors"]))
+        if brain.learning is not None:
+            brain.learning.enabled = bool(st.get("npc_learning", True))
         if claude is not None:
             diary = ai.Diary(mem, brain.mind, claude, st,
                              send_fact=lambda n, k, t, w: brain.fact(n, k, t, w)) if st["diary"] else None

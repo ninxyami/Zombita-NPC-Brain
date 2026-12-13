@@ -12,6 +12,15 @@ used only while the NPC's name still matches it (a renamed one talks from its pl
 The fallen (ZNS_Fallen): rec.abandoned = how many times it turned and nobody came to put its zombie down (it walked
 back on its own), rec.turnRisk = 0..100 (the cast's written low / medium / high = 10 / 30 / 50, +10 per darkening).
 Both only COLOUR its talk: bitter, slow to trust players, it brings it up. Nothing here makes it hostile.
+
+Likes and dislikes (lane L2, 12-12): Lua sends rec.taste = {"l": [ids], "d": [ids]} (ZNS_Bridge.recLite, any NPC);
+a cast member's written ones are also in cast.json "tastes". TASTE_WORDS mirrors shared/ZNS/ZNS_TasteData.lua's words
+(python/tests/test_taste_1212.py checks they match). They only colour talk: what it enthuses about, what it grumbles
+about. A dislike never stops it eating, running or fighting (decision 4).
+
+The release pipeline (12-13): cast.json also carries each member's "signature" ({id, words}: the one thing only it
+does; ZNS_CastSignature.lua plays it) and "family" ({id, role, with}: the household it arrived and lives with). Both
+are words in its persona only.
 """
 
 import json
@@ -39,6 +48,32 @@ GOAL_WORDS = {   # ZNS_WantsData life goals, in the cast member's own wish
     "findFamily": "to find out what happened to {kin}",
 }
 NO_HARM = "You never threaten or attack anyone over it."
+
+# = ZNS_TasteData TD.MAX_LIKES / MAX_DISLIKES and every id's "w" (the words in a line)
+TASTE_MAX_LIKES, TASTE_MAX_DISLIKES = 6, 3
+TASTE_WORDS = {
+    "f_canned": "canned food", "f_fresh": "fresh fruit and veg", "f_meat": "a good bit of meat", "f_fish": "fish",
+    "f_spicy": "spicy food", "f_coffee": "a good cup of coffee", "f_hot": "a hot meal",
+    "m_country": "country music", "m_rock": "loud rock music", "m_oldies": "the old songs", "m_jazz": "jazz",
+    "m_talk": "talk radio and the news", "m_quiet": "peace and quiet",
+    "w_rain": "the rain", "w_snow": "the snow", "w_sun": "sunny days", "w_storm": "storms", "w_fog": "the fog",
+    "w_cold": "the cold", "w_heat": "the heat",
+    "h_reading": "a good book", "h_coffee": "coffee on the porch", "h_guitar": "playing the guitar",
+    "h_gardening": "working in the garden", "h_fishing": "fishing", "h_tinkering": "fixing things up",
+    "h_window": "watching the street", "h_radio": "the radio", "h_diary": "writing things down",
+    "n_music": "music", "n_food": "cooking", "n_cars": "cars", "n_oldDays": "the old days", "n_fishing": "fishing",
+    "n_books": "books", "n_gardening": "gardening", "n_animals": "animals", "n_sports": "sports",
+    "n_places": "places they've been",
+    "p_night": "the night", "p_dark": "the dark", "p_river": "the river", "p_woods": "the woods",
+    "p_home": "being home", "p_road": "the open road", "p_morning": "early mornings",
+    "c_red": "red", "c_blue": "blue", "c_green": "green", "c_black": "black", "c_yellow": "yellow",
+    "x_guns": "guns", "x_noise": "loud noise", "x_crowds": "crowds", "x_mess": "a mess", "x_blood": "the sight of blood",
+    "i_food": "food", "i_snack": "sweets and snacks", "i_drink": "something to drink",
+    "i_alcohol": "a drink, the strong kind", "i_smokes": "cigarettes", "i_medicine": "medicine", "i_weapon": "weapons",
+    "i_ammo": "ammo", "i_tool": "tools", "i_book": "books", "i_fun": "games and little toys",
+    "i_pretty": "jewelry and nice things", "i_hygiene": "soap and clean things", "i_electronics": "batteries and gadgets",
+    "i_garden": "seeds and gardening", "i_clothing": "clothes",
+}
 
 _cache = {"path": None, "data": None}
 
@@ -158,11 +193,62 @@ def bitter_lines(rec, path=None):
     return ["- something in you has gone hard since the dead started walking; you keep people at arm's length."]
 
 
+def tastes_of(rec, path=None):
+    """(likes, dislikes) as id lists: what Lua sent (rec.taste), else the cast design's, else ([], []). Unknown ids
+    and anything past the caps are dropped."""
+    likes, dislikes = [], []
+    t = rec.get("taste") if isinstance(rec, dict) else None
+    if isinstance(t, dict):
+        likes, dislikes = t.get("l") or [], t.get("d") or []
+    else:
+        c = design(rec, path)
+        ct = (c or {}).get("tastes") or {}
+        likes, dislikes = ct.get("likes") or [], ct.get("dislikes") or []
+    likes = [x for x in likes if isinstance(x, str) and x in TASTE_WORDS][:TASTE_MAX_LIKES]
+    dislikes = [x for x in dislikes if isinstance(x, str) and x in TASTE_WORDS and x not in likes][:TASTE_MAX_DISLIKES]
+    return likes, dislikes
+
+
+# = ZNS_TasteData TD.LIKE_BOTH / DISLIKE_BOTH / CLASH (ZNS_Taste.pairScore without the trait match)
+TASTE_LIKE_BOTH, TASTE_DISLIKE_BOTH, TASTE_CLASH = 2, 1, -2
+
+
+def taste_pair(ra, rb, path=None):
+    """How two NPCs' tastes fit: +2 per like they share, +1 per dislike they share, -2 per taste one likes and the
+    other dislikes (the same number as Lua's ZNS_Taste.pairScore(ra, rb, 0)). 0 when either has no tastes."""
+    la, da = tastes_of(ra, path)
+    lb, db = tastes_of(rb, path)
+    s = 0
+    for x in la:
+        if x in lb:
+            s += TASTE_LIKE_BOTH
+        if x in db:
+            s += TASTE_CLASH
+    for x in da:
+        if x in db:
+            s += TASTE_DISLIKE_BOTH
+        if x in lb:
+            s += TASTE_CLASH
+    return s
+
+
+def taste_lines(rec, path=None):
+    """ "- you love: the rain, jazz" / "- you can't stand: crowds" prompt lines. [] = none."""
+    likes, dislikes = tastes_of(rec, path)
+    out = []
+    if likes:
+        out.append("- things you love: " + ", ".join(TASTE_WORDS[x] for x in likes))
+    if dislikes:
+        out.append("- things you can't stand: " + ", ".join(TASTE_WORDS[x] for x in dislikes))
+    return out
+
+
 def persona_lines(rec, path=None):
-    """The design in the NPC's own terms, as "- ..." prompt lines (the free talk's "About you"). [] = no design."""
+    """The design in the NPC's own terms, as "- ..." prompt lines (the free talk's "About you"). Without a design
+    only its likes and dislikes (taste_lines); [] = neither."""
     c = design(rec, path)
     if c is None:
-        return []
+        return taste_lines(rec, path)
     out = []
     if c.get("job"):
         out.append("- before all this: " + str(c["job"]))
@@ -184,10 +270,35 @@ def persona_lines(rec, path=None):
         out.append("- what people say about you: " + str(c["hook"]))
     if c.get("item"):
         out.append("- people know you by " + own_words(c["item"]))
+    sig = signature_words(c)
+    if sig:
+        out.append("- the one thing only you do (as people tell it): " + sig)
+    fam = family_names(c, path)
+    if fam:
+        out.append("- you came here with your family and share a home with them: " + ", ".join(fam))
     ties = tie_lines(c, path)
     if ties:
         out.append("- people you knew before all this: " + "; ".join(ties))
+    out.extend(taste_lines(rec, path))
     return out
+
+
+def signature_words(c):
+    """The member's one unique thing (cast pipeline 12-13, cast_data.py SIGNATURES; its act is ZNS_CastSignature.lua),
+    in the design's own third-person words, or None."""
+    s = c.get("signature") if isinstance(c, dict) else None
+    if isinstance(s, dict) and isinstance(s.get("words"), str) and s["words"].strip():
+        return s["words"].strip()
+    return None
+
+
+def family_names(c, path=None):
+    """The names of the family it arrived with and lives with (cast pipeline 12-13, cast_data.py FAMILIES)."""
+    f = c.get("family") if isinstance(c, dict) else None
+    if not isinstance(f, dict):
+        return []
+    cast = load(path)["cast"]
+    return [cast[m]["name"] for m in f.get("with") or [] if m in cast and cast[m].get("name")]
 
 
 def short_line(rec, path=None):

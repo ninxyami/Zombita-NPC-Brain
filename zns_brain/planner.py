@@ -214,6 +214,19 @@ ACTIONS = {
 
 ACTION_NAMES = sorted(ACTIONS)   # stable order, ties go to the first name (Lua table.sort on the same strings)
 
+
+def add_action(name, act, variety=None):
+    """The hook for new actions (= ZNS_Planner P.addAction; Living World P2): the ACTIONS shape, plus its variety row
+    when it is leisure (never for survival). Lua must add the same action with the same numbers."""
+    if not isinstance(name, str) or not isinstance(act, dict) or not isinstance(act.get("gives"), dict) \
+            or not callable(act.get("ok")) or not callable(act.get("intent")):
+        return False
+    ACTIONS[name] = act
+    ACTION_NAMES[:] = sorted(ACTIONS)
+    if isinstance(variety, dict):
+        VARIETY[name] = variety
+    return True
+
 # build 19: the routine's own lengths in real seconds (= ZNS_RoutineData RD.HOBBIES / RD.CHORES ms / 1000; the test
 # test_senses_build2.py reads the Lua file and compares). The Pulse length (priors.Priors.bout_seconds) scales these,
 # and Lua keeps the result within ZNS_Brain Br.LEN_MIN..LEN_MAX times its own length.
@@ -277,11 +290,141 @@ def _emo_lean(rec, name):
     return lean[name] * mult
 
 
+# variety (lane L5, 12-12, docs/LANE_L5_2026-12-12.md): the same rule as ZNS_Planner.lua P.VARIETY / P.variety. A
+# positive list: survival acts are never here. cd = game hours the same one (hobby, chore, person) is not picked on its
+# own again; damp = score taken per recent use of the kind (at most DAMP_N), fading over dampH; a liked one x LIKE; a
+# disliked one never on its own. Input: ctx["variety"] = {gh, used {key: {h, n}}, likes {key: true}, hates {...}}.
+VARIETY = {
+    "HOBBY": {"cd": 3, "damp": 0.04, "dampH": 4},
+    "CHORE": {"cd": 2, "damp": 0.03, "dampH": 3},
+    "WASH": {"cd": 4, "damp": 0.05, "dampH": 6},
+    "VISIT": {"cd": 8, "damp": 0.08, "dampH": 12},
+    "TALK": {"cd": 2, "damp": 0.05, "dampH": 4},
+    "SMALL": {"cd": 2, "damp": 0.04, "dampH": 4},
+    "GATHER": {"cd": 4, "damp": 0.08, "dampH": 8},
+    "COMMUNITY": {"cd": 3, "damp": 0.06, "dampH": 6},
+    "LEARN": {"cd": 4, "damp": 0.06, "dampH": 8},
+    "DATE": {"cd": 6, "damp": 0.05, "dampH": 12},
+}
+CD_SPOT = {"HOBBY:warmup": 1}     # = P.CD_SPOT: warming up when cold is half survival, only a short wait
+DAMP_N = 3
+LIKE = 0.5
+USED_MAX = 12
+
+
+def _lua_str(v):
+    """Lua tostring for the key parts we see (names, ids, whole numbers)."""
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, float) and v == int(v):
+        return str(int(v)) if abs(v) < 1e15 else repr(v)
+    return str(v)
+
+
+def variety_keys(name, p):
+    """The keys an act is counted under: its kind, and its kind with what (a hobby's name, a person), else None."""
+    if not p:
+        return name, None
+    if p.get("name") is not None:
+        return name, name + ":" + _lua_str(p["name"])
+    if p.get("who") is not None:
+        return name, name + "@" + _lua_str(p["who"])
+    return name, None
+
+
+def variety(rec, ctx, name, p):
+    """None = not on its own now (a dislike, or the same one too soon), else a number (<= 0) added to its score."""
+    V = ctx.get("variety")
+    v = VARIETY.get(name)
+    if V is None or v is None:
+        return 0
+    # a food run is survival until both food and water are stocked (no food but plenty of water is still hungry)
+    if v.get("stocked") is not None and (_food(rec) < v["stocked"] or _water(rec) < v["stocked"]):
+        return 0
+    k1, k2 = variety_keys(name, p)
+    hates, likes, used = V.get("hates") or {}, V.get("likes") or {}, V.get("used") or {}
+    if _truthy(hates.get(k1)) or (k2 is not None and _truthy(hates.get(k2))):
+        return None
+    liked = _truthy(likes.get(k1)) or (k2 is not None and _truthy(likes.get(k2)))
+    mul = LIKE if liked else 1
+    gh = _or(V.get("gh"), 0)
+    if v.get("cd") is not None and k2 is not None:
+        u = used.get(k2)
+        cd = CD_SPOT.get(k2, v["cd"])
+        if u is not None and u.get("h") is not None and gh - u["h"] < cd * mul:
+            return None
+    u = used.get(k1)
+    if u is None or u.get("h") is None:
+        return 0
+    age = gh - u["h"]
+    if age < 0:
+        age = 0
+    if age >= v["dampH"]:
+        return 0
+    return -v["damp"] * mul * min(_or(u.get("n"), 1), DAMP_N) * (1 - age / v["dampH"])
+
+
+def note_use(rec, name, p, gh):
+    """An act started on its own: counted under both keys (= P.noteUse; Lua keeps rec.used, this is for tests/sims)."""
+    v = VARIETY.get(name)
+    if v is None:
+        return
+    used = rec.setdefault("used", {})
+    for k in variety_keys(name, p):
+        if k is None:
+            continue
+        u = used.get(k)
+        if u is not None and u.get("h") is not None and gh - u["h"] < v["dampH"]:
+            u["h"], u["n"] = gh, min(_or(u.get("n"), 1) + 1, DAMP_N)
+        else:
+            used[k] = {"h": gh, "n": 1}
+    if len(used) > USED_MAX:
+        order = sorted(used, key=lambda k: (used[k].get("h", -1) if isinstance(used[k], dict) else -1, k))
+        for k in order[:len(used) - USED_MAX]:
+            del used[k]
+
+
+# who to go and talk to (= ZNS_Planner.lua P.SOCIAL / P.socialScore): a neighbour nearby beats a friend across town
+SOCIAL = {"range": 40, "near": 12, "friendLiking": 30, "friendTrust": 20, "knownFam": 8, "rivalLiking": -25,
+          "likeW": 0.006, "famW": 0.004, "trustW": 0.002, "partner": 0.3, "distW": 1.0,
+          "tie": 0.2}      # a cast tie it likes (rel.tie): sought first, worth a walk when lonely
+
+
+def social_score(rel, d, partner, lonely):
+    """None = not someone it walks over to now, else a score (higher is better). d = tiles away."""
+    S = SOCIAL
+    if rel is None or d is None or d > S["range"]:
+        return None
+    liking, trust, fam = _or(rel.get("liking"), 0), _or(rel.get("trust"), 0), _or(rel.get("familiarity"), 0)
+    if liking <= S["rivalLiking"]:
+        return None
+    friend = liking >= S["friendLiking"] and trust >= S["friendTrust"]
+    tie = rel.get("tie") is not None and liking > 0
+    if not partner:
+        if not lonely:
+            return None
+        if not friend and not tie and not (fam >= S["knownFam"] and d <= S["near"]):
+            return None
+    s = liking * S["likeW"] + fam * S["famW"] + trust * S["trustW"] - (d / S["range"]) * S["distW"]
+    if partner:
+        s = s + S["partner"]
+    if tie:
+        s = s + S["tie"]
+    return s
+
+
 def score(rec, ctx, name):
     """Score one action; None if it can't be done now."""
     a = ACTIONS.get(name)
     if a is None or not a["ok"](rec, ctx):
         return None
+    # variety (L5): a disliked one, or the same one done too soon, is not picked on its own
+    vadj = 0
+    if ctx.get("variety") is not None and name in VARIETY:
+        _iname, ip = a["intent"](rec, ctx)
+        vadj = variety(rec, ctx, name, ip)
+        if vadj is None:
+            return None
     s = 0
     needs = rec["needs"]
     for need in sorted(a["gives"]):     # sorted, like the Lua planner (the same float sum on both sides)
@@ -308,7 +451,19 @@ def score(rec, ctx, name):
         s = s + pref[name]
     # emotion: the dominant one from the moodlets (ZNS_Mood), stronger = leans harder
     s = s + _emo_lean(rec, name)
-    return s
+    # mood drives (study row 1.3): what its feeling pulls it toward, sent ready-made (ZNS_Variety from MoodData)
+    # and a cast member's own leans (its job and story: ZNS_CastPlanData, 12-13), the same way
+    V = ctx.get("variety")
+    if V is not None and (V.get("drive") is not None or V.get("lean") is not None):
+        _dn, dp = a["intent"](rec, ctx)
+        k1, k2 = variety_keys(name, dp)
+        for t in (V.get("drive"), V.get("lean")):
+            if t is not None:
+                if t.get(k1) is not None:
+                    s = s + t[k1]
+                if k2 is not None and t.get(k2) is not None:
+                    s = s + t[k2]
+    return s + vadj
 
 
 def scores(rec, ctx):

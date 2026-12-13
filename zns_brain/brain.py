@@ -19,15 +19,23 @@ import logging
 import random
 
 from . import intents, life, planner, protocol, relations
+from . import turn_budget
 from .community import Community
 from .language import Language
 from .offscreen import OffScreen, World
-from .danger import DangerBrain, DefensePlanner
+from .danger import DangerBrain, DefensePlanner, SquadPlanner
 from .colony import ColonyPlanner
+from .crews import CrewPlanner
+from .grief import GriefBrain
+from .gatherings import GatherPlanner
 from .boss import BossBrain
 from .crows import CrowBrain
+from .boss_stand import BossStandBrain
 from .priors import Priors
 from .social_feed import SocialFeed, day_of, is_player_name
+from .research import Research
+from .learning import Learning
+from .knowyou import KnowYou
 from .mind import Mind
 from . import memory as M
 
@@ -89,6 +97,9 @@ class Brain:
         # boss tactics (boss.py, mod API 1.6): another mod's boss fight (Zombita's Witch) gets a plan every snapshot;
         # its memory of the players lives in the same file. Lua only asks once our hb.decide names "boss"
         self.boss = BossBrain(memory.db) if memory is not None else None
+        # Living World P0 (research.py, 12-12): Lua's outcome / world-event / player-act / notice / dice lines filed
+        # into the research tables (logging only: nothing here decides anything)
+        self.research = Research.open(memory.db) if memory is not None else None
         if self.boss is not None:
             bridge.decides = list(bridge.decides) + ["boss"]
         # crow squads (crows.py, mod API 1.9): the squad tactician; per-player tactical profiles live in the same
@@ -97,14 +108,40 @@ class Brain:
         if self.crows is not None:
             # "bandit": a 09.1 mod asks under that name (ALIAS: remove after Zombita 1.9.15)
             bridge.decides = list(bridge.decides) + ["crow", "bandit"]
+        # NPCs learn each player (knowyou.py, lane KNOWYOU 12-12): the long copy of what NPCs and groups observed of
+        # each player (ky lines). The Crow tactician reads the band's book too (night and road habits). Lua decides
+        # alone; nothing here answers Lua
+        self.knows = KnowYou(memory.db) if memory is not None else None
+        if self.crows is not None:
+            self.crows.knows = self.knows
         # red alert placement (colony S3, danger.DefensePlanner): a base's defenders by threat side. Pure, so it runs
         # even without the memory store. Lua only asks once our hb.decide names "defense"
         self.defense = DefensePlanner()
         bridge.decides = list(bridge.decides) + ["defense"]
+        # NPCs fighting zombies together (lane C, danger.SquadPlanner): who covers whom, hold or fall back. Pure; Lua
+        # only asks once our hb.decide names "squad" and keeps its own group rules otherwise
+        self.squad = SquadPlanner()
+        bridge.decides = list(bridge.decides) + ["squad"]
+        # a group of survivors / hostiles meets a boss (lane PULSEBOSS, boss_stand.py): who stands, who helps, who
+        # runs, from the whole person and the moment. Pure; Lua asks once our hb.decide names "bossStand"
+        self.boss_stand = BossStandBrain()
+        bridge.decides = list(bridge.decides) + ["bossStand"]
         # settlement work (colony S2, colony.ColonyPlanner): who takes which job on a settlement's board. Pure too.
         # Lua only asks once our hb.decide names "colony"; it keeps its own standby rule otherwise
         self.colony = ColonyPlanner()
         bridge.decides = list(bridge.decides) + ["colony"]
+        # crews and circles (L11, crews.CrewPlanner): which crew an NPC starts and whether it joins one. Pure; Lua
+        # only asks once our hb.decide names "crew" and decides by its own rule otherwise (or after a few seconds)
+        self.crews = CrewPlanner()
+        bridge.decides = list(bridge.decides) + ["crew"]
+        # grief's way (L4, grief.GriefBrain): numb, angry, low or busy when a friend dies. Lua chose already by type;
+        # it asks (event "grief") only once our hb.decide names "grief" and takes the answer within a game hour or two
+        self.grief = GriefBrain(self.rng, memory)
+        bridge.decides = list(bridge.decides) + ["grief"]
+        # gatherings with goals (L9, gatherings.GatherPlanner): who an NPC host asks and what it hopes for. Pure; Lua
+        # asks only once our hb.decide names "gather" and keeps its own guests after a few seconds without us
+        self.gatherings = GatherPlanner()
+        bridge.decides = list(bridge.decides) + ["gather"]
         # Pulse priors (priors.py): real players' choices weigh ours. The engine loads them (setting pulse_priors);
         # a Brain built without them (tests, the selftest) has none, so its choices don't depend on the model files
         if priors is None or self.mind is None:
@@ -112,6 +149,10 @@ class Brain:
         self.priors = priors
         if self.danger is not None:
             self.danger.priors = priors
+        # the learning loop (learning.py, lane LEARN 12-12): every danger moment teaches the NPC a little (its own
+        # table of tactic values by situation, from the Pulse priors); the danger plan gets its learned tilt. Setting
+        # npc_learning (engine.py) and Lua's live flag npcLearning (event "learnFlag")
+        self.learning = Learning(memory.db, priors=priors) if self.mind is not None else None
         if self.mind is not None:
             self.mind.priors = priors          # the loot model: which building has what it wants
         # the Zombita social feed (our server only; None everywhere else): word about players reaches the NPCs
@@ -217,6 +258,9 @@ class Brain:
                 self.mem.note_snapshot(rec, msg["ctx"], msg["gt"])
             if self.mind is not None:
                 self.mind.on_snapshot(npc, rec, msg["ctx"], msg["gt"])
+            if self.learning is not None and npc in self.learning.to_tell:
+                # a cast member back from the dead tells its close friends what happened (learning loop)
+                self.guarded("a comeback's story", self.learning.on_snapshot, npc, rec, msg["gt"], self.snaps)
         elif t == "result":
             mine = self.sent.get(npc)
             if self.mind is not None and mine is not None and msg.get("seq") == mine["seq"]:
@@ -235,6 +279,14 @@ class Brain:
                 # a person is a short string (protocol.check_from_lua doesn't check it): a number id as text, anything
                 # else dropped, so the memory insert and the opinions never see a table (engine audit 11-27)
                 msg = dict(msg, who=str(msg["who"])[:protocol.MAX_ID] if protocol.is_num(msg["who"]) else None)
+            if self.learning is not None and Learning.wants(msg):
+                self.learning.on_flag(msg)       # Lua's live flag npcLearning: no memory row
+                return
+            if Research.wants(msg):
+                # a research line (ZNS_Outcome, Living World P0): the research tables only, never a memory
+                if self.research is not None:
+                    self.guarded("a research line", self.research.on_line, msg)
+                return
             if msg.get("kind") == "renamed" and protocol.is_str(msg.get("text"), protocol.MAX_ID):
                 self.renamed(npc, msg["text"])
             if msg.get("kind") == "left":
@@ -247,9 +299,18 @@ class Brain:
             if msg.get("kind") == "loyalty" and self.loyal is not None:
                 for target, ans in self.loyal.on_event(npc, msg.get("who"), msg.get("text"), self.snaps, msg["gt"]):
                     self._try("call", self.bridge.send_call, target, "loyalty", ans)
-            if msg.get("kind") not in ("community", "loyalty"):   # a community id / loyalty bookkeeping: no memory row
+            if msg.get("kind") == "grief" and self.grief is not None:
+                ans = self.guarded("grief's way", self.grief.on_ask, npc, msg.get("who"), msg.get("text"), self.snaps)
+                if ans is not None:
+                    self._try("call", self.bridge.send_call, npc, "grief", ans)
+            if msg.get("kind") not in ("community", "loyalty", "grief"):   # bookkeeping asks: no memory row
                 self.on_event(msg)
             if M.own_death(msg.get("kind"), msg.get("text")):
+                if self.learning is not None:
+                    snap = self.snaps.get(npc)
+                    self.send_learned(self.guarded("learning from a death", self.learning.on_death, npc,
+                                                   snap[0] if snap else None, msg["gt"], self.snaps,
+                                                   snap[1] if snap else None, msg.get("text")))
                 self.snaps.pop(npc, None)
                 self.sent.pop(npc, None)
                 if self.mem is not None:
@@ -266,12 +327,21 @@ class Brain:
                 return
             snap = self.snaps.get(npc)
             plan = self.danger.on_danger(npc, msg["d"], snap[0] if snap else None, msg["gt"])
+            if self.learning is not None:
+                # the moment is gathered for the learning loop; the plan comes back with its learned tilt (when on)
+                plan = self.guarded("the learned tilt", self.learning.on_danger, npc, msg["d"],
+                                    snap[0] if snap else None, plan, msg["gt"], snap[1] if snap else None) or plan
             if plan is not None:
                 self._try("call", self.bridge.send_call, npc, "danger", plan)
         elif t == "dangerEnd":
             self.live_danger.pop(npc, None)
             if self.danger is not None:
                 self.danger.on_end(npc, msg, msg["gt"])
+            if self.learning is not None:
+                snap = self.snaps.get(npc)
+                self.send_learned(self.guarded("learning from a danger moment", self.learning.on_end, npc, msg,
+                                               snap[0] if snap else None, msg["gt"], self.snaps,
+                                               snap[1] if snap else None))
         elif t == "boss":
             if self.boss is not None:
                 self.boss.on_snap(npc, msg)        # planned in think(): only the newest snapshot of each boss
@@ -284,17 +354,40 @@ class Brain:
         elif t in ("crowEnd", "banditEnd"):
             if self.crows is not None:
                 self.guarded("a crow wave's end", self.crows.on_end, npc, msg, msg["gt"])
+        elif t == "crew":
+            plan = self.guarded("crew choice", self.crews.on_crew, npc, msg)
+            if plan is not None:
+                self._try("call", self.bridge.send_call, npc, "crew", plan)
+        elif t == "gather":
+            plan = self.guarded("gathering guests", self.gatherings.on_gather, npc, msg)
+            if plan is not None:
+                self._try("call", self.bridge.send_call, npc, "gather", plan)
         elif t == "colony":
             plan = self.guarded("settlement work picks", self.colony.on_colony, npc, msg)
             if plan is not None:
                 self._try("call", self.bridge.send_call, npc, "colony", plan)
+        elif t == "bossStand":
+            ans = self.guarded("a stand against a boss", self.boss_stand.on_stand, npc, msg)
+            if ans is not None:
+                self._try("call", self.bridge.send_call, npc, "bossStand", ans)
+        elif t == "squad":
+            plan = self.guarded("squad tactics", self.squad.on_squad, npc, msg)
+            if plan is not None:
+                self._try("call", self.bridge.send_call, npc, "squad", plan)
         elif t == "defense":
             plan = self.guarded("red alert placement", self.defense.on_defense, npc, msg)
             if plan is not None:
                 self._try("call", self.bridge.send_call, npc, "defense", plan)
-        elif t == "lifeEnded" and self.mind is not None:
-            old = self.mind.forget_person(msg["who"], msg["gt"])
-            log.info("%s's character died: the next one is a stranger (the past kept as %s)", msg["who"], old)
+        elif t == "ky":
+            # what an NPC or group observed of a player (KNOWYOU): the long copy only, no answer (gt = game seconds)
+            if self.knows is not None:
+                self.guarded("what NPCs know of a player", self.knows.on_line, msg, msg["gt"] / 3600.0)
+        elif t == "lifeEnded":
+            if getattr(self, "knows", None) is not None:
+                self.guarded("forgetting a dead character's books", self.knows.forget, msg["who"])
+            if self.mind is not None:
+                old = self.mind.forget_person(msg["who"], msg["gt"])
+                log.info("%s's character died: the next one is a stranger (the past kept as %s)", msg["who"], old)
 
     def think(self):
         """After the lines: heartbeat, the slower passes, and a decision for every NPC with an open question. Each
@@ -336,14 +429,24 @@ class Brain:
             if gone:
                 log.info("forgot %d faded memories", gone)
         out = []
-        dirty, self.dirty = sorted(self.dirty), set()
-        for npc in dirty:
-            if npc not in self.snaps:
-                continue
-            it = self.guarded("deciding for %s" % npc, self.decide, npc, self.asks.pop(npc, None))
+        # the per-turn time budget (Living World S1, turn_budget.py): NPCs in danger or with a need about to turn
+        # serious first; past the budget the rest stay asked and are decided next turn (Lua waits 4 s for us)
+        dirty, self.dirty = [n for n in self.dirty if n in self.snaps], set()
+        budget = turn_budget.TurnBudget(getattr(self, "budget_ms", turn_budget.BUDGET_MS))
+        done, left = turn_budget.split(dirty, self.urgent_npc, lambda npc: self.guarded(
+            "deciding for %s" % npc, self.decide, npc, self.asks.pop(npc, None)), budget)
+        self.dirty.update(left)
+        for _, it in done:
             if it is not None:
                 out.append(it)
         return out
+
+    def urgent_npc(self, npc):
+        """For the turn budget: in live danger now, or urgent by its snapshot (Brain.urgent)."""
+        if npc in self.live_danger:
+            return True
+        snap = self.snaps.get(npc)
+        return bool(snap and self.urgent(snap[0], snap[1]))
 
     # ------------------------------------------------------------------ layer 5 + 6: events
     def on_event(self, msg):
@@ -520,12 +623,25 @@ class Brain:
             self.sent[npc] = sent
         return sent
 
+    def send_learned(self, out):
+        """The learning loop's words: `learn` calls (lessons, win rate) and the top lesson as a memory fact."""
+        for npc, what, args in out or []:
+            if what == "call":
+                self._try("call", self.bridge.send_call, npc, "learn", args)
+            elif what == "fact":
+                kind, text, key = args
+                self.fact(npc, kind, text, key=key, gap_h=72)
+            elif what == "say":
+                self._try("say", self.bridge.send_say, npc, args[:200], 120)
+
     def gone(self, npc):
         """It moved away from the region (F1 population): its record is removed right after, so it's no longer one
         to think for, visit, help or write a diary for. Its past stays in memory."""
         for d in (self.snaps, self.sent, self.asks, self.judging, self.last_done, self.refused, self.sent_log,
                   self.live_danger, self.planned_at):
             d.pop(npc, None)
+        if getattr(self, "learning", None) is not None:
+            self.learning.forget(npc)
         self.dirty.discard(npc)
         if self.mem is not None:
             self.mem.db.execute("UPDATE npcs SET alive = 0 WHERE npc = ?", (npc,))
