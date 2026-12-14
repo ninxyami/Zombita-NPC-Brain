@@ -23,11 +23,11 @@
    "first": "Ruth",
    "age": 41,
    "sex": "F",
-   "type": "medic",
+   "type": "reserved",
    "town": "rosewood",
    "job": "ER nurse at the county hospital",
    "lost": "her husband Dale, who turned in their kitchen",
-   "backstory": "Ruth worked nights in the ER for fifteen years and was on shift when the first bitten came in. She got home to Dale too late. She still counts bandages before she sleeps.",
+   "backstory": "Ruth worked nights in the ER for fifteen years and was on shift when the first bitten came in. She got home to Dale too late. She doesn't talk about that night, but she'll tell you exactly what you did wrong with that cut.",
    "values": "Nobody gets left behind; you treat the wound in front of you",
    "fear": "being the last one left in a town",
    "lifeGoal": "countOn",
@@ -47,16 +47,11 @@
     ]
    },
    "signature": {
-    "id": "counts_bandages",
-    "words": "counts her bandages every night before she sleeps"
+    "id": "makes_bandages",
+    "words": "makes real bandages, the only one who can, and counts every one before she sleeps",
+    "hint": "always seems to be sorting her supplies, and she won't say what for"
    },
-   "family": {
-    "id": "ames",
-    "role": "sibling",
-    "with": [
-     "c14"
-    ]
-   },
+   "family": null,
    "ties": [
     {
      "with": "c14",
@@ -715,13 +710,7 @@
     "id": "whistles_for_dogs",
     "words": "whistles at dusk for shelter dogs that aren't there"
    },
-   "family": {
-    "id": "ames",
-    "role": "sibling",
-    "with": [
-     "c01"
-    ]
-   },
+   "family": null,
    "ties": [
     {
      "with": "c01",

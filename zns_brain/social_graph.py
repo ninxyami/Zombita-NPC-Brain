@@ -204,6 +204,17 @@ class SocialGraph:
             q += " LIMIT %d" % int(limit)
         return [tuple(r) for r in self.db.execute(q, args)]
 
+    def recent_stories(self, who=None, n=12):
+        """The last n story lines (about who, or anyone), oldest of them first (S3: the staff command /npcstories)."""
+        self.flush_story()
+        q = "SELECT gt, a, b, kind, text FROM social_story"
+        args = []
+        if who is not None:
+            q += " WHERE a = ? OR b = ?"
+            args = [who, who]
+        q += " ORDER BY gt DESC, id DESC LIMIT %d" % max(1, int(n))
+        return list(reversed([tuple(r) for r in self.db.execute(q, args)]))
+
     # ------------------------------------------------------------------ saving
     def flush_shared(self):
         if self.new_shared:

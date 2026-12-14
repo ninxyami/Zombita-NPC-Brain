@@ -10,7 +10,7 @@ timed chores). Nothing here makes work easier or faster.
     men = [ { id, job (what it does now, "" = nothing), pr = { job: 1..4 } (1 = first; missing / 0 = never),
               sk = { job: 0..10 } (the matching skill), hp, en (energy 0..100), mood (0..100), x, y } ],
     jobs = [ { k (job key), n (workers it can use), x, y } ] } }
-answer: call "colony" { aid, v = 1, a = { npc id: job key | "" }, why }
+answer: call "colony" { aid, v = 1, a = { npc id: job key }, why } (an idle colonist is left out: Lua reads it as "")
 
 The rule, in order of weight: the player's priority (a rank always beats any other reason: ranks are 2 points apart and
 everything else together is worth under 2), then skill, then staying on the job it already does (no flip-flopping),
@@ -130,6 +130,9 @@ class ColonyPlanner:
         if not isinstance(d, dict) or not isinstance(aid, int) or isinstance(aid, bool):
             return None
         a, why = self.plan(d)
+        # an idle colonist ("") is left out: the bridge refuses an empty string (protocol.flat_args, Lua's B.isStr),
+        # so one "" lost the whole answer (lane BRIDGE-DECIDE 12-14); Lua reads a missing id as "" (W.enginePick)
+        a = {mid: k for mid, k in a.items() if k}
         if not a:
             return None
         log.debug("%s colony board %s: %s", npc, aid, why)

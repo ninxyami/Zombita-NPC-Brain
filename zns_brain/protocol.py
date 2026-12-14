@@ -39,10 +39,11 @@ LUA_TYPES = {"head", "hb", "snap", "event", "result", "chat", "lifeEnded", "dang
              "crow", "crowEnd", "bandit", "banditEnd",     # bandit*: 09.1's kinds (ALIAS: remove after Zombita 1.9.15)
              "defense", "colony", "crew", "squad", "gather",
              "ky",                                          # ky: NPCs learn each player (lane KNOWYOU, knowyou.py)
-             "bossStand"}                                   # a group meets a boss (lane PULSEBOSS, boss_stand.py)
+             "bossStand",                                   # a group meets a boss (lane PULSEBOSS, boss_stand.py)
+             "social"}                                      # the social hour (Living World S2, social_life.py)
 PY_TYPES = {"head", "hb", "intent", "fact", "rel", "say", "reply", "call"}
 CALL_FNS = {"community", "opinion", "news", "rumor", "danger", "loyalty", "traffic", "catchup", "boss", "defense",
-            "colony", "crow", "bandit", "crew", "grief", "squad", "gather", "learn", "bossStand"}
+            "colony", "crow", "bandit", "crew", "grief", "squad", "gather", "learn", "bossStand", "social"}
 DANGER_ENDS = {"fled", "hid", "fought", "hurt", "bitten", "downed"}   # = ZNS_Bridge B.CALLS: the only Lua entry points a call may reach
 TONES = {"warm", "neutral", "rude"}      # reply.tone: how the player treated the NPC in that line
 RESULT_STATUS = {"started", "done", "failed", "rejected", "replaced"}
@@ -62,6 +63,7 @@ MAX_DEFENSE_KEYS = 12           # a red alert line's d fields at most (colony S3
 MAX_SQUAD_KEYS = 6              # a squad line's d fields at most (lane C: men, zs, need, cor)
 MAX_KY_KEYS = 6                 # a ky line's d fields at most (KNOWYOU: c, w, o, vis / f, how / u / drop)
 MAX_KY_OBS_KEYS = 16            # an observation's fields at most (= knowyou.OBS_KEYS)
+MAX_SOCIAL_ROWS = 64            # a social line's p / who / e entries at most each (Living World S2, ZNS_SocialLife)
 
 # type of every intent param name used in intents.DEFS
 PARAM_KIND = {
@@ -429,6 +431,16 @@ def check_from_lua(msg):
         o = d.get("o")
         if o is not None and not (isinstance(o, dict) and len(o) <= MAX_KY_OBS_KEYS):
             return False, "ky.o"
+        return True, None
+    if t == "social":
+        # the social hour (Living World S2, ZNS_SocialLife): presences, who they are, NPC to NPC deeds. npc = "~social";
+        # social_life.SocialLife.on_line checks each entry itself
+        if not is_str(msg.get("npc"), MAX_ID) or not is_int(msg.get("h")):
+            return False, "social.h"
+        for k in ("p", "who", "e"):
+            v = msg.get(k)
+            if v is not None and not (isinstance(v, list) and len(v) <= MAX_SOCIAL_ROWS):
+                return False, "social." + k
         return True, None
     if t == "squad":
         # NPCs fighting zombies together (lane C, ZNS_FightSquad): who covers whom, hold or fall back. npc = "~sq:<id>"

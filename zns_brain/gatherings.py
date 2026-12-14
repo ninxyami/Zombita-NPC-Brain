@@ -14,7 +14,8 @@ through the real Lua). Nothing here touches danger: the circle's calm check stay
     cands = [ { id, t, sc (the host's liking + trust), ta (taste for this kind, -1..1), new (days here), cast,
                 x = [ids it can't stand], c = [ids it is cold with], tw / tc = [ids of a warm / cold tie] } ],
     inv = [the guests Lua picked] } }
-answer: call "gather" { aid, v = 1, why, guests = [ids], focus = "welcome" | "mend" | "", ft = [ids] } (flat)
+answer: call "gather" { aid, v = 1, why, guests = [ids], focus = "welcome" | "mend", ft = [ids] } (flat; no focus:
+focus and ft are left out)
 
 What we do better than Lua's rule: Lua asks the closest friends, full stop. We build the group: nobody who can't stand
 someone already asked (unless the host is bringing two friends back together), people whose tastes fit the kind,
@@ -417,4 +418,9 @@ class GatherPlanner:
         log.debug("%s gather %s: %s", npc, aid, why)
         out = {"aid": aid, "v": 1, "why": why[:120]}
         out.update(a)
+        # no focus = no field: the bridge refuses an empty string (protocol.flat_args, Lua's B.isStr), so focus ""
+        # lost the whole answer (lane BRIDGE-DECIDE 12-14); Lua reads a missing focus as none (GG.fromEngine)
+        if not out.get("focus"):
+            out.pop("focus", None)
+            out.pop("ft", None)
         return out

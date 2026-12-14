@@ -737,6 +737,34 @@ CU_DEATH_SHARE = 0.15      # a fight that kills the one who lost (Lua never kill
 CU_MOVE_PER_DAY = 0.05
 CU_MOVE_TILES = 150
 CU_FRIEND_LIKING = 25
+# Living World C2/C3 (12-14, docs/LANE_LWS3_2026-12-14.md): with Lua's "causes=1" (npcSocialLife on) the trades and
+# clashes come from causes, never the coins above. Mirrors ZNS_CauseRules (tested against it).
+CU_TRADE_FAM, CU_TRADE_TRUST = 10, 5     # = CR.TRADE_FAM / TRADE_TRUST
+CU_TRADE_DANGER, CU_TRADE_BRAVE = 1.2, 1.0   # = CR.TRADE_PRESSURE / TRADE_BRAVE_PRESSURE (the walk's danger)
+CU_CLASH_FEAR, CU_CLASH_BRAVERY = 15, 30  # = CR.CLASH_FEAR / CLASH_BRAVERY
+CU_CLASH_WRONG = -60                     # = CR.CLASH_WRONG_LIKING
+CU_CLASH_GAP_H = 96                      # = CR.CLASH_GAP_H (rel.cx = the hour they last fought)
+CU_WEAPON, CU_SKILL_MUL = 20, 3          # = CR.WEAPON / SKILL_MUL
+CU_SKILLS = ("Axe", "LongBlade", "ShortBlade", "Blunt", "SmallBlunt", "Spear", "Strength", "Fitness")
+CU_WOUND = ((40, "laceration", 35), (15, "laceration", 20), (0, "bruise", 10))   # = CR.WOUND
+CU_WOUND_ARMED = 1.5
+
+
+def cu_fight_score(e):
+    """= ZNS_CauseRules CR.fightScore: health, bravery, its best fighting skill, a weapon."""
+    rec = e.get("rec") or {}
+    sk = rec.get("skills") if isinstance(rec.get("skills"), dict) else {}
+    best = min(10, max([num(sk.get(k), 0) for k in CU_SKILLS] + [0]))
+    fight = rec.get("fight") if isinstance(rec.get("fight"), dict) else {}
+    return e["hp"] + e["brave"] / 2 + best * CU_SKILL_MUL + (CU_WEAPON if fight.get("weapon") else 0)
+
+
+def cu_wound(margin, armed):
+    """= CR.clashWound: the loser's wound from the fight's margin. (kind, damage)"""
+    for at, kind, dmg in CU_WOUND:
+        if margin >= at:
+            return kind, int(math.floor(dmg * (CU_WOUND_ARMED if armed else 1) + 0.5))
+    return "bruise", 10
 
 
 def _group(e):
@@ -766,7 +794,8 @@ class CatchUp:
             self.jobs.pop(0)
             self.stats["dropped"] += 1
         self.jobs.append({"id": int(cid), "from": a, "to": b, "cur": a, "sent": 0, "gt": gt,
-                          "rng": random.Random("%s:%.1f" % (cid, a)), "led": self.ledger(snaps), "pairs": set()})
+                          "rng": random.Random("%s:%.1f" % (cid, a)), "led": self.ledger(snaps), "pairs": set(),
+                          "causes": f.get("causes") == "1"})
         self.stats["slices"] += 1
         return True
 
@@ -789,7 +818,8 @@ class CatchUp:
                         "food": num(off.get("food"), num(sup.get("food"), 0)),
                         "water": num(off.get("water"), num(sup.get("water"), 0)),
                         "hp": num(rec.get("hp"), 100), "brave": num(tr.get("bravery"), 50),
-                        "rel": rec.get("rel") if isinstance(rec.get("rel"), dict) else {}, "rec": rec}
+                        "danger": num(off.get("danger"), 1.0),
+                        "rel": dict(rec["rel"]) if isinstance(rec.get("rel"), dict) else {}, "rec": rec}
             if len(out) >= CU_ACTORS_MAX:
                 break
         return out
@@ -890,11 +920,17 @@ class CatchUp:
             give, get = "water", "food"
         else:
             return None
-        if job["rng"].random() >= CU_TRADE_PER_H * dh:
+        causes = job.get("causes")
+        if not causes and job["rng"].random() >= CU_TRADE_PER_H * dh:
             return None
         for o in self.partners(job, e, CU_TRADE_TILES, used, False):
             knows = self.rel(e, o, "familiarity") > 0 or self.rel(o, e, "familiarity") > 0
             liked = min(self.rel(e, o, "liking"), self.rel(o, e, "liking")) >= 0
+            if causes:
+                # C2 from causes (= CR.tradeOk): they know each other well enough, trust a little, the walk is safe
+                knows = max(self.rel(e, o, "familiarity"), self.rel(o, e, "familiarity")) >= CU_TRADE_FAM and \
+                    max(self.rel(e, o, "trust"), self.rel(o, e, "trust")) >= CU_TRADE_TRUST and \
+                    e["danger"] <= CU_TRADE_DANGER + CU_TRADE_BRAVE * e["brave"] / 100
             if not knows or not liked or o[get] < CU_TRADE_SPARE or o[give] > 1:
                 continue
             n = int(min(2, e[give] - 1))
@@ -911,6 +947,8 @@ class CatchUp:
         """Two people of two groups, one of whom hates the other: a fight. Who loses, and whether it kills."""
         e = job["led"][a]
         rng = job["rng"]
+        if job.get("causes"):
+            return self.try_clash_cause(job, a, h, used)
         if rng.random() >= CU_CLASH_PER_H * dh:
             return None
         for o in self.partners(job, e, CU_CLASH_TILES, used, False):
@@ -931,6 +969,43 @@ class CatchUp:
             self.stats["clashes"] += 1
             return {"k": "clash", "a": a, "b": o["npc"], "x": int((e["hx"] + o["hx"]) / 2),
                     "y": int((e["hy"] + o["hy"]) / 2), "loser": lose["npc"], "dead": dead}
+        return None
+
+    def try_clash_cause(self, job, a, h, used):
+        """C3 from causes (= ZNS_OffLife OL.cuClashCause): a reason to cross (both short, or a grave wrong), the one with
+        the grudge brave and not afraid, not within CU_CLASH_GAP_H of their last fight; the fight by health, weapon,
+        skill and bravery. Nobody dies here: Lua wounds the loser (wk, wd) and ZNS_Health decides."""
+        e = job["led"][a]
+        for o in self.partners(job, e, CU_CLASH_TILES, used, False):
+            short = e["food"] + e["water"] < CU_RUN_LOW and o["food"] + o["water"] < CU_RUN_LOW
+            starter = None
+            for v, w in ((e, o), (o, e)):
+                r = v["rel"].get(w["npc"])
+                r = r if isinstance(r, dict) else {}
+                li = num(r.get("liking"), 0)
+                cx = num(r.get("cx"), None)
+                if not r or li > CU_CLASH_LIKING or not (short or li <= CU_CLASH_WRONG):
+                    continue
+                if (cx is not None and h - cx < CU_CLASH_GAP_H) or num(r.get("fear"), 0) >= CU_CLASH_FEAR or \
+                        v["brave"] < CU_CLASH_BRAVERY:
+                    continue
+                key = (li * 1000 - v["brave"], v["npc"])
+                if starter is None or key < starter[0]:
+                    starter = (key, v)
+            if starter is None:
+                continue
+            sa, sb = cu_fight_score(e), cu_fight_score(o)
+            win, lose = (e, o) if (sa > sb or (sa == sb and e["npc"] < o["npc"])) else (o, e)
+            fight = (win.get("rec") or {}).get("fight")
+            wk, wd = cu_wound(abs(sa - sb), isinstance(fight, dict) and bool(fight.get("weapon")))
+            lose["hp"] = max(0, lose["hp"] - wd)
+            for v, w in ((e, o), (o, e)):          # the ledger remembers the fight for the rest of the slice
+                r = v["rel"].get(w["npc"])
+                if isinstance(r, dict):
+                    v["rel"][w["npc"]] = dict(r, cx=int(h))
+            self.stats["clashes"] += 1
+            return {"k": "clash", "a": a, "b": o["npc"], "x": int((e["hx"] + o["hx"]) / 2),
+                    "y": int((e["hy"] + o["hy"]) / 2), "loser": lose["npc"], "dead": False, "wk": wk, "wd": wd}
         return None
 
     def try_move(self, job, a, h, dh, used):

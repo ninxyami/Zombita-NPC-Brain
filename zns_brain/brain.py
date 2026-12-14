@@ -34,9 +34,11 @@ from .boss_stand import BossStandBrain
 from .priors import Priors
 from .social_feed import SocialFeed, day_of, is_player_name
 from .research import Research
+from .social_life import SocialLife
 from .learning import Learning
 from .knowyou import KnowYou
 from .mind import Mind
+from . import mind as mind_mod
 from . import memory as M
 
 log = logging.getLogger("zns_brain")
@@ -100,6 +102,12 @@ class Brain:
         # Living World P0 (research.py, 12-12): Lua's outcome / world-event / player-act / notice / dice lines filed
         # into the research tables (logging only: nothing here decides anything)
         self.research = Research.open(memory.db) if memory is not None else None
+        # Living World S2 (social_life.py, 12-14): the NPC to NPC social hour from Lua's presences, meetings and couples
+        # from causes. Lua sends its `social` lines only with the mod's npcSocialLife on, and drops its own social coins
+        # only while our hb.decide names "social"
+        self.social_life = SocialLife(memory.db) if memory is not None else None
+        if self.social_life is not None:
+            bridge.decides = list(bridge.decides) + ["social"]
         if self.boss is not None:
             bridge.decides = list(bridge.decides) + ["boss"]
         # crow squads (crows.py, mod API 1.9): the squad tactician; per-player tactical profiles live in the same
@@ -291,6 +299,8 @@ class Brain:
                 self.renamed(npc, msg["text"])
             if msg.get("kind") == "left":
                 self.gone(npc)
+                if self.social_life is not None:
+                    self.guarded("forgetting a social life", self.social_life.forget, npc)
             if msg.get("kind") == "community" and self.community is not None and \
                     str(msg.get("text") or "").startswith("ask:"):
                 ans = self.community.answer(npc, msg["text"], msg.get("who"), self.snaps, msg["gt"])
@@ -378,6 +388,18 @@ class Brain:
             plan = self.guarded("red alert placement", self.defense.on_defense, npc, msg)
             if plan is not None:
                 self._try("call", self.bridge.send_call, npc, "defense", plan)
+        elif t == "social":
+            sl = self.social_life
+            if sl is not None:
+                if sl.life is None:
+                    # the server's world (save) id seeds each pair's chemistry, so couples differ between servers
+                    lw = getattr(self.bridge, "lua_world", None)       # a property: Lua's head names the world
+                    sl.world = (lw if protocol.is_str(lw, protocol.MAX_ID) else None) or \
+                        (self.mem.world() if self.mem is not None else None) or "0"
+                    # an arrangement due ("see you here in two days") is one of the mind's options (L5's source
+                    # hook); registered only once the game runs the social hour (the switch on)
+                    mind_mod.add_source("town_life", sl.options)
+                self.guarded("a social line", sl.on_line, msg)
         elif t == "ky":
             # what an NPC or group observed of a player (KNOWYOU): the long copy only, no answer (gt = game seconds)
             if self.knows is not None:
@@ -421,6 +443,9 @@ class Brain:
         if self.world is not None:
             for target, fn, args in self.guarded("the world catch-up", self.world.tick) or []:
                 self._try("call", self.bridge.send_call, target, fn, args)
+        if self.social_life is not None and self.social_life.busy:
+            # the social hour (Living World S2): at most turn_budget.SOCIAL_MS a turn, the rest next turn
+            self.guarded("the social hour", self.social_hour, gt)
         if self.mem is not None and (self.forgot_at is None or gt - self.forgot_at >= FORGET_EVERY_S):
             self.forgot_at = gt
             gone = self.guarded("forgetting", self.mem.forget, gt)
@@ -440,6 +465,13 @@ class Brain:
             if it is not None:
                 out.append(it)
         return out
+
+    def social_hour(self, gt):
+        calls, facts = self.social_life.tick(gt)
+        for npc, args in calls:
+            self._try("call", self.bridge.send_call, npc, "social", args)
+        for npc, kind, text, who in facts:
+            self.fact(npc, kind, text, who, key="social:" + str(who) + ":" + text[:24], gap_h=24)
 
     def urgent_npc(self, npc):
         """For the turn budget: in live danger now, or urgent by its snapshot (Brain.urgent)."""

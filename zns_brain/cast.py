@@ -271,7 +271,14 @@ def persona_lines(rec, path=None):
     if c.get("item"):
         out.append("- people know you by " + own_words(c["item"]))
     sig = signature_words(c)
-    if sig:
+    hint = signature_hint(c)
+    if sig and hint:
+        # 12-14 (Ruth): a SECRET signature. Nin 12-13: players find it out through hints, missions and what they see,
+        # so the persona keeps it from people the NPC doesn't trust and says only what others notice
+        out.append("- your secret, the one thing only you do: " + sig + " (never tell it to someone you don't trust; "
+                   "people find out from what you do)")
+        out.append("- what people notice about you (as they tell it): " + hint)
+    elif sig:
         out.append("- the one thing only you do (as people tell it): " + sig)
     fam = family_names(c, path)
     if fam:
@@ -289,6 +296,14 @@ def signature_words(c):
     s = c.get("signature") if isinstance(c, dict) else None
     if isinstance(s, dict) and isinstance(s.get("words"), str) and s["words"].strip():
         return s["words"].strip()
+    return None
+
+
+def signature_hint(c):
+    """A secret signature's public hint (cast_data.py SIGNATURE_HINTS, 12-14), or None."""
+    s = c.get("signature") if isinstance(c, dict) else None
+    if isinstance(s, dict) and isinstance(s.get("hint"), str) and s["hint"].strip():
+        return s["hint"].strip()
     return None
 
 
