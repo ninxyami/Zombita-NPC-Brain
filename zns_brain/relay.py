@@ -7,6 +7,8 @@ acknowledgements) work unchanged. The internet round trip adds about 50 to 200 m
 
 Engine side:  ZNS_RELAY_TOKEN=<secret> python -m zns_brain --dir /data/lua --serve 8765
 Game side:    ZNS_RELAY_TOKEN=<secret> python -m zns_brain.relay --dir "C:/Users/<you>/Zomboid/Lua" --url https://...
+              (on game builds from the 12-14 patch on, the game side follows the mod's files into
+              Zomboid/mod_storage/zombitanpcsystem by itself: storage.pick, the same rule as the engine's bridge)
 
 Stdlib only. Put HTTPS in front of --serve (Railway and most hosts do that for you); the token goes in a header,
 never in the address. A managed PZ host that doesn't let you run your own program can run neither the engine nor this.
@@ -24,7 +26,7 @@ import time
 import urllib.error
 import urllib.request
 
-from . import protocol
+from . import protocol, storage
 
 log = logging.getLogger("zns_brain.relay")
 
@@ -119,6 +121,7 @@ class Relay:
 
     def __init__(self, dir_, url, token, opener=None):
         self.dir, self.url, self.token = dir_, url.rstrip("/"), token
+        self.folder = None          # where the game's bridge files are (storage.pick, looked at every round)
         self.open = opener or urllib.request.urlopen
         self.sent = None
         self.got = None
@@ -132,8 +135,13 @@ class Relay:
     def step(self):
         """One round. True if both directions went through (or had nothing to do)."""
         t0 = time.monotonic()
+        folder = storage.pick(self.dir, self.folder)
+        if folder != self.folder:
+            if self.folder is not None:
+                log.info("relay: the game writes its bridge file in %s now (was %s)", folder, self.folder)
+            self.folder, self.sent, self.got = folder, None, None
         try:
-            out = read(os.path.join(self.dir, protocol.OUT_FILE))
+            out = read(os.path.join(folder, protocol.OUT_FILE))
             if out is not None and len(out) <= MAX_BODY:
                 h = hashlib.sha1(out).digest()
                 if h != self.sent:
@@ -144,7 +152,7 @@ class Relay:
                 data = r.read(MAX_BODY + 1) if getattr(r, "status", 200) == 200 else b""
             if data and len(data) <= MAX_BODY:
                 h = hashlib.sha1(data).digest()
-                if h != self.got and write_atomic(os.path.join(self.dir, protocol.IN_FILE), data):
+                if h != self.got and write_atomic(os.path.join(folder, protocol.IN_FILE), data):
                     self.got = h
         except (urllib.error.URLError, OSError) as e:
             self.errors += 1

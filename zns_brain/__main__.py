@@ -53,7 +53,9 @@ def log_uncaught():
 
 def parser():
     ap = argparse.ArgumentParser(prog="zns_brain", description="Zombita NPC System: the NPC Brain engine")
-    ap.add_argument("--dir", default=default_dir(), help="the game's Lua folder (zns_out.txt / zns_in.txt)")
+    ap.add_argument("--dir", default=default_dir(), help="the game's Lua folder (zns_out.txt / zns_in.txt; on game "
+                    "builds from the 12-14 patch on they are in its mod_storage/zombitanpcsystem twin, found by "
+                    "itself)")
     ap.add_argument("--db", default=None, help="long memory database (default: zns_memory.db in --dir)")
     ap.add_argument("--log", default=None, help="log file (default: zns_brain.log in --dir); '-' = screen only")
     ap.add_argument("--config", default=None, help="settings file (default: zns_brain.cfg in --dir)")

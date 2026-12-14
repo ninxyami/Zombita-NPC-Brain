@@ -12,6 +12,7 @@ import time
 
 from . import llm
 from . import protocol
+from . import storage
 from . import settings as S
 from .brain import Brain
 from .bridge import PythonBridge
@@ -66,10 +67,11 @@ def default_dir():
 
 
 def looks_like_game_dir(path):
-    """A Zomboid/Lua folder the game uses (its parent has the game's own folders), or one with our files already."""
+    """A Zomboid/Lua folder the game uses (its parent has the game's own folders), or one with our files already (in
+    it, or in its mod_storage/zombitanpcsystem twin: game builds from the 12-14 patch on, storage.py)."""
     if not os.path.isdir(path):
         return False
-    if os.path.exists(os.path.join(path, "zns_out.txt")):
+    if any(os.path.exists(os.path.join(d, protocol.OUT_FILE)) for d in storage.pair(path)):
         return True
     parent = os.path.dirname(os.path.abspath(path))
     return any(os.path.isdir(os.path.join(parent, d)) for d in ("Saves", "mods", "Logs", "Sandbox Presets"))
@@ -120,7 +122,8 @@ class Engine:
                 # memory open (check_world)
                 self.bridge.tailer.world_check = True
             self.build_brain(None)
-        log.info("brain up, boot %s, watching %s", self.bridge.boot, a.dir)
+        log.info("brain up, boot %s, watching %s%s", self.bridge.boot, a.dir,
+                 "" if self.bridge.folder == a.dir else " (bridge files in %s)" % self.bridge.folder)
         self.started = self.started_loop = self.last_report = time.monotonic()
         return None
 
@@ -246,7 +249,7 @@ class Engine:
             self.told_quiet = True
             log.info("nothing from the game yet in %s: load a save with the NPC System mod on and the "
                      "sandbox option \"Use the NPC Brain engine\" on; this window keeps waiting",
-                     os.path.join(a.dir, protocol.OUT_FILE))
+                     " or ".join(os.path.join(d, protocol.OUT_FILE) for d in storage.pair(a.dir)))
         if time.monotonic() - self.last_report > 600:
             self.last_report = time.monotonic()
             log.info("alive: lua %s, sent %s, bad lines from lua %d, errors caught %d%s",

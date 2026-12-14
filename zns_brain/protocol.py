@@ -16,7 +16,8 @@ MIN_MOD = "0.0.1"               # the oldest mod version this engine works with 
 OUT_FILE = "zns_out.txt"        # Lua -> Python: events, results, snapshots, free-talk lines, heartbeat
 IN_FILE = "zns_in.txt"          # Python -> Lua: intents, memory facts, relationship changes, speech, chat replies, hb
 # the only files the game lets a mod write (LuaManager.ALLOWED_FILE_EXTENSIONS, B42): any other name and Lua's
-# getFileWriter returns nil without a word (zns_out.jsonl, 11-04)
+# getFileWriter returns nil without a word (zns_out.jsonl, 11-04). The 12-14 game patch dropped that list (its
+# ModStorage refuses only program files: exe, bat, js, sh...) and moved the files (storage.py); these names work on both
 GAME_WRITABLE = ("ini", "cfg", "txt", "log", "json")
 
 MAX_LINE_BYTES = 4096           # longer lines are dropped unread, both directions

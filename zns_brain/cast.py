@@ -6,7 +6,8 @@ in models/cast.json, written by docs/cast_src/make_cast.py from the same source 
 what they lost, what they live by, their fear, life goal, kin, the hook people notice, their signature item and the
 people they knew before.
 
-A world may edit its own copy of the cast (Zomboid/Lua/ZNS_roster/); the engine can't see that copy, so a design is
+A world may edit its own copy of the cast (ZNS_roster/ in Zomboid/Lua, or Zomboid/mod_storage/zombitanpcsystem on
+game builds from the 12-14 patch on); the engine can't see that copy, so a design is
 used only while the NPC's name still matches it (a renamed one talks from its plain persona instead).
 
 The fallen (ZNS_Fallen): rec.abandoned = how many times it turned and nobody came to put its zombie down (it walked

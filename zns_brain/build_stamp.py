@@ -5,4 +5,4 @@ shared/ZNS/ZNS_Config.lua, so an engine exe made from the same folder carries th
 player once when the engine and the mod are far apart. Do not edit by hand: run tools/bump_version.py.
 """
 
-MOD_BUILD = "2026.12.14.4"
+MOD_BUILD = "2026.12.14.7"

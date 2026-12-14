@@ -14,7 +14,7 @@ import os
 import secrets
 import time
 
-from . import build_stamp, intents, protocol
+from . import build_stamp, intents, protocol, storage
 
 log = logging.getLogger("zns_brain")
 GT_BACK_S = 3600       # game time this far behind what Lua told us before: another save, or a restored backup
@@ -203,15 +203,22 @@ class JsonlTailer:
 class PythonBridge:
     """Python side: reads zns_out.txt (from Lua), writes zns_in.txt (to Lua).
 
+    Both files live in the folder the game writes zns_out.txt in (storage.pick): Zomboid/Lua on older game builds,
+    Zomboid/mod_storage/zombitanpcsystem since the 12-14 game patch. `folder` is that folder; follow() moves both files
+    when the game moves (looked at every storage.FOLLOW_S real seconds, from tick()).
+
     `clock()` is real seconds (monotonic) for heartbeats and liveness. Game time ("gt", game seconds) only comes from
     Lua's lines; intent expiry is in game seconds, so nothing is sent before the first Lua line has told us the time.
     """
 
     def __init__(self, lua_dir, timeout=protocol.DEFAULT_TIMEOUT_SEC, hb_interval=protocol.HB_INTERVAL_SEC,
                  clock=time.monotonic, boot=None, trim_lines=protocol.TRIM_LINES):
-        self.lua_dir = lua_dir   # the game's Zomboid/Lua folder (the Zombita social feed lives beside our files)
-        self.writer = JsonlWriter(os.path.join(lua_dir, protocol.IN_FILE), "python", boot, trim_lines)
-        self.tailer = JsonlTailer(os.path.join(lua_dir, protocol.OUT_FILE), check=protocol.check_from_lua)
+        self.lua_dir = lua_dir   # the engine's folder, --dir (Zomboid/Lua: the Zombita social feed lives there)
+        self.folder = storage.pick(lua_dir)     # where the bridge files are (the game patch, storage.py)
+        self.writer = JsonlWriter(os.path.join(self.folder, protocol.IN_FILE), "python", boot, trim_lines)
+        self.tailer = JsonlTailer(os.path.join(self.folder, protocol.OUT_FILE), check=protocol.check_from_lua)
+        self.last_follow = None  # clock() of the last look at which folder the game writes
+        self.moves = 0           # times the bridge followed the game to the other folder
         self.timeout = timeout
         self.hb_interval = hb_interval
         self.clock = clock
@@ -286,8 +293,32 @@ class PythonBridge:
             out.append(msg)
         return out
 
+    def follow(self, force=False):
+        """Every storage.FOLLOW_S: when the game now writes zns_out.txt in the other folder of the pair (a game update
+        moved the mod's files), read it there and write zns_in.txt there too. True when it moved."""
+        now = self.clock()
+        if not force and self.last_follow is not None and now - self.last_follow < storage.FOLLOW_S:
+            return False
+        self.last_follow = now
+        folder = storage.pick(self.lua_dir, self.folder)
+        if os.path.abspath(folder) == os.path.abspath(self.folder):
+            return False
+        log.info("the game writes its bridge file in %s now (was %s): the bridge follows", folder, self.folder)
+        self.folder = folder
+        self.moves += 1
+        # the reader starts that file from its head (n still drops lines it has seen from the same Lua boot); the
+        # writer starts a new generation there with every line Lua hasn't acknowledged (Lua re-reads a new gen)
+        self.tailer.path = os.path.join(folder, protocol.OUT_FILE)
+        self.tailer.key = None
+        self.tailer.offset = 0
+        self.tailer.skipping = False
+        self.writer.path = os.path.join(folder, protocol.IN_FILE)
+        self.writer.need_rewrite = True
+        return True
+
     def tick(self):
         """Heartbeat when due (it also carries our ack of Lua's lines) and finish any pending trim."""
+        self.follow()
         now = self.clock()
         if self.last_hb is None or now - self.last_hb >= self.hb_interval:
             self.last_hb = now
