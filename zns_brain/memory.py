@@ -594,7 +594,8 @@ EVENT_WORDS = {
 STORY_KINDS = ("fallenMarked", "fallenReturned", "rosterArrived", "rosterDied")
 # how I came back (ZNS_Fallen "fallenReturned" how=...)
 RETURN_WORDS = {"hunted": "someone put my zombie down and I came back", "waited": "I came back on my own; nobody "
-                "came for me", "healed": "I came back after being left for dead"}
+                "came for me", "healed": "I came back after being left for dead",
+                "asked": "someone asked for me to be brought back, and I came back early"}
 
 
 def kv_text(text):
@@ -640,6 +641,8 @@ def fallen_line(kind, who, f):
         how = f.get("how")
         if how == "hunted" and is_person(who):
             line = who + " put my zombie down and brought me back"
+        elif how == "asked" and is_person(who):  # API 1.15 reviveEarly (ZNS_Fallen): who = the player who asked
+            line = who + " asked for me to be brought back, and I came back early"
         else:
             line = RETURN_WORDS.get(how, EVENT_WORDS[kind])
         try:
